@@ -1371,6 +1371,74 @@
       border-color: var(--success-border);
     }
 
+    .stop-card.highlighted:not(.visited) {
+      border-inline-start: 4px solid var(--accent-blue);
+      box-shadow: var(--shadow-md);
+    }
+
+    .highlight-chip {
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue);
+      border: 1px solid var(--accent-blue-border);
+    }
+
+    .ticket-chip {
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+    }
+
+    .ticket-chip.required {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .ticket-chip.included {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+
+    .ticket-banner {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      line-height: 1.48;
+    }
+
+    .ticket-banner.required {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      border-inline-start: 4px solid var(--danger);
+      color: var(--warn-ink);
+    }
+
+    .ticket-banner.included {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      border-inline-start: 4px solid var(--success);
+      color: var(--success-ink);
+    }
+
+    .ticket-banner-title {
+      font-weight: 800;
+    }
+
+    .ticket-banner-note {
+      margin-top: 3px;
+      font-size: 0.84rem;
+      opacity: 0.92;
+    }
+
     .stop-card-top {
       display: flex;
       flex-direction: column;
@@ -1574,6 +1642,63 @@
     .transit-est-cost {
       font-weight: 700;
       color: var(--text-subtle);
+    }
+
+    .transit-route-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 9px 11px;
+      margin-bottom: 9px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .transit-route-path {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .transit-route-path .route-kicker {
+      color: var(--primary);
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      letter-spacing: 0.03em;
+      margin-right: 5px;
+    }
+
+    .transit-dist-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .dist-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+    }
+
+    .dist-pill.walk {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary-body);
+    }
+
+    .dist-pill.grab {
+      background: var(--accent-blue-soft);
+      border-color: var(--accent-blue-border);
+      color: var(--accent-blue-body);
     }
 
     .transit-cols {
@@ -2431,7 +2556,7 @@
 
       <!-- Live Counters & Progress Bar -->
       <div class="stats-row">
-        <span id="badgeStops" class="stat-badge teal">Itinerary Stops (0/22)</span>
+        <span id="badgeStops" class="stat-badge teal">Itinerary Stops (0/23)</span>
         <span id="badgeDW" class="stat-badge green">Dream World (0/43)</span>
         <span id="badgePretrip" class="stat-badge amber">Pre-Trip (0/20)</span>
         <span id="overallPct" class="pct-label">0%</span>
@@ -2696,7 +2821,7 @@
           <div class="pill-strip" id="cityPillsStrip" role="group" aria-label="Filter Optional Places by City">
             <button type="button" class="sub-pill active" data-city="all" aria-pressed="true">All</button>
             <button type="button" class="sub-pill" data-city="bangkok" aria-pressed="false">Bangkok (14)</button>
-            <button type="button" class="sub-pill" data-city="phuket" aria-pressed="false">Phuket (11)</button>
+            <button type="button" class="sub-pill" data-city="phuket" aria-pressed="false">Phuket (10)</button>
           </div>
         </div>
         <div id="optionalPlacesTables" style="display:flex; flex-direction:column; gap:16px;"></div>
@@ -2902,13 +3027,15 @@
             category: 'self',
             categoryLabel: 'Self-Explore (Budget)',
             transferIncluded: false,
-            title: 'MBK Food Court Lunch, Siam Paragon & CentralWorld (Day Bag Only)',
-            desc: 'Enjoy a budget-friendly Thai lunch at MBK Center Food Court (70–150 THB/pax) and pick up souvenirs or mobile accessories, then stroll the air-conditioned skywalk to Siam Paragon & CentralWorld for cafés, snacks, or branded gifts. Leave Siam by 3:30 PM sharp to reach the hotel by ~4:00 PM.',
+            title: 'MBK Food Court Lunch, Siam Paragon, CentralWorld & Apple Store (Day Bag Only)',
+            highlight: '🍎 Apple CentralWorld + 🏃 Decathlon Nearby',
+            desc: 'Start with a budget-friendly Thai lunch at MBK Center Food Court (70–150 THB/pax) — if you need extra sports/travel gear, Decathlon Samyan Mitrtown is just 1.2 km south of MBK (~15-min walk or 5-min Grab). Then walk the air-conditioned skywalk to Siam Paragon, CentralWorld, and the iconic Apple CentralWorld flagship right out front (bring your passport for VAT Refund on Apple purchases). Leave Siam by 3:30 PM sharp to reach the hotel by ~4:00 PM.',
             cost: '70–150 THB / pax lunch + shopping',
             maps: [
               { label: '📍 MBK Center Maps', dest: 'MBK Center, Bangkok' },
+              { label: '📍 Apple CentralWorld Maps', dest: 'Apple Central World, Bangkok' },
               { label: '📍 Siam Paragon Maps', dest: 'Siam Paragon, Bangkok', secondary: true },
-              { label: '📍 CentralWorld Maps', dest: 'CentralWorld, Bangkok', secondary: true }
+              { label: '📍 Decathlon Samyan Maps', dest: 'Decathlon Samyan Mitrtown, Bangkok', secondary: true }
             ],
             transit: {
               publicWalk: 'Walk 20–30 min via skywalk (0 THB) | BTS to Siam / National Stadium 17–35 THB/pax (34–70 THB for 2 • 15–20 min)',
@@ -2954,13 +3081,16 @@
             category: 'self',
             categoryLabel: 'Self-Explore (Budget)',
             transferIncluded: false,
-            title: 'Siam Paragon, CentralWorld & MBK Center + Food Court Lunch',
-            desc: 'Start at the Siam shopping cluster right at the 10:00 AM mall opening (CentralWorld → Siam Paragon → MBK Center via air-conditioned skywalk). Enjoy a relaxed lunch at MBK Food Court (70–150 THB/pax) and shop for souvenirs, electronics, and gifts before heading back at 2:00 PM.',
+            title: 'Apple CentralWorld, CentralWorld, Siam Paragon & MBK Center + Lunch',
+            highlight: '🍎 Apple CentralWorld + 🏃 Decathlon Nearby',
+            desc: 'Follow the seamless skywalk order starting right at 10:00 AM: Apple CentralWorld (freestanding glass flagship — bring passport for VAT Refund) & CentralWorld → Siam Paragon → MBK Center for lunch at MBK Food Court (70–150 THB/pax). Optional quick add-on: Decathlon Samyan Mitrtown is just 1.2 km south of MBK (~15-min walk or 5-min Grab). Head back to the hotel at 2:00 PM.',
             cost: '70–150 THB / pax lunch + shopping',
             maps: [
-              { label: '📍 Siam Paragon Maps', dest: 'Siam Paragon, Bangkok' },
+              { label: '📍 Apple CentralWorld Maps', dest: 'Apple Central World, Bangkok' },
               { label: '📍 CentralWorld Maps', dest: 'CentralWorld, Bangkok', secondary: true },
-              { label: '📍 MBK Center Maps', dest: 'MBK Center, Bangkok', secondary: true }
+              { label: '📍 Siam Paragon Maps', dest: 'Siam Paragon, Bangkok', secondary: true },
+              { label: '📍 MBK Center Maps', dest: 'MBK Center, Bangkok', secondary: true },
+              { label: '📍 Decathlon Samyan Maps', dest: 'Decathlon Samyan Mitrtown, Bangkok', secondary: true }
             ],
             transit: {
               publicWalk: 'Walk 20–30 min (0 THB) | Bus 13–25 THB/pax | BTS to Siam / National Stadium 17–35 THB/pax (34–70 THB for 2 • 15–20 min)',
@@ -3039,6 +3169,11 @@
         transferIncluded: true,
         title: 'Dream World Super Visa + Snow Town + Go-Kart + Buffet Lunch',
         desc: '6-hour visit; live shows skipped to maximize rides & photo spots.',
+        ticket: {
+          status: 'included',
+          label: '🎟️ Ticket Included: Super Visa + Snow Town + Go-Kart + Buffet Lunch',
+          note: 'Extra-fee rides not in Super Visa: #7 Bicycle Boat, #15 Alien, #16 Fantasy Hall, #21 Haunted Mansion.'
+        },
         cost: 'Included in package',
         maps: [{ label: '📍 Google Maps Directions', dest: 'Dream World Bangkok Thailand' }],
         jumpDreamWorld: true
@@ -3068,7 +3203,7 @@
         id: 'stop-4',
         day: 2,
         dayHeader: 'Day 2 — Sun, Dec 06',
-        daySubtitle: 'Phuket Arrival & Old Town Sunday Market (Karon & Kata Beach skipped)',
+        daySubtitle: 'Phuket Arrival, Decathlon Phuket & Old Town Sunday Market (Karon & Kata Beach skipped)',
         time: '05:30 AM – 11:00 AM',
         category: 'flight',
         categoryLabel: 'Flights & Transfers',
@@ -3079,29 +3214,58 @@
         maps: [{ label: '📍 Google Maps Directions', dest: 'The Ashlee Plaza Patong Hotel & Spa, Phuket' }]
       },
       {
+        id: 'stop-d2-decathlon',
+        day: 2,
+        dayHeader: 'Day 2 — Sun, Dec 06',
+        daySubtitle: 'Phuket Arrival, Decathlon Phuket & Old Town Sunday Market (Karon & Kata Beach skipped)',
+        time: '12:30 PM – 01:45 PM',
+        category: 'self',
+        categoryLabel: 'Self-Explore (Budget)',
+        transferIncluded: false,
+        highlight: '🏃 Decathlon Phuket (Full-Size)',
+        title: 'Decathlon Phuket (Next to Central Phuket Festival — On Way to Old Town)',
+        desc: 'Huge full-size Decathlon warehouse right on the main road between Patong and Phuket Old Town (zero detour). Ideal stop for a waterproof dry bag, swimwear, reef shoes, sunglasses, or travel gear before tomorrow’s Phi Phi Island speedboat tour.',
+        cost: 'Free entry + shopping budget',
+        maps: [
+          { label: '📍 Decathlon Phuket Maps', dest: 'Decathlon Phuket, Wichit, Phuket' },
+          { label: '📍 Central Phuket Maps', dest: 'Central Phuket, Phuket', secondary: true }
+        ],
+        transit: {
+          route: 'The Ashlee Plaza (Patong) → Decathlon Phuket / Central Phuket',
+          walkDist: '~11 km (too far to walk — use Smart Bus R2 or Grab)',
+          grabDist: '~11.5 km by road (~20–25 min)',
+          publicWalk: 'Phuket Smart Bus Route 2 (AC, contactless Visa/Mastercard): 50 THB/pax (100 THB for 2 • ~30–35 min, drops near Central Phuket)',
+          grabTaxi: 'Grab/Bolt Patong → Decathlon Phuket: 220–380 THB per car (~11.5 km • 20–25 min)',
+          rec: 'Stop here on your way to Old Town — Smart Bus R2 passes right by Central Phuket, or Grab saves ~15 min.'
+        }
+      },
+      {
         id: 'stop-5',
         day: 2,
         dayHeader: 'Day 2 — Sun, Dec 06',
-        daySubtitle: 'Phuket Arrival & Old Town Sunday Market (Karon & Kata Beach skipped)',
-        time: '01:30 PM – 04:00 PM',
+        daySubtitle: 'Phuket Arrival, Decathlon Phuket & Old Town Sunday Market (Karon & Kata Beach skipped)',
+        time: '02:00 PM – 04:00 PM',
         category: 'self',
         categoryLabel: 'Self-Explore (Budget)',
         transferIncluded: false,
         title: 'Phuket Old Town Daytime Explore (Soi Romanee & Street Art)',
-        desc: 'Explore colorful Sino-Portuguese shophouses and street art before evening crowds arrive.',
-        cost: 'Free entry + 40–50 THB bus',
+        desc: 'Continue straight from Decathlon / Central Phuket into colorful Sino-Portuguese shophouses and street art before the Sunday evening crowds arrive.',
+        cost: 'Free entry + 50 THB bus / short Grab',
         maps: [{ label: '📍 Google Maps Directions', dest: 'Soi Romanee, Phuket Old Town, Phuket' }],
         transit: {
-          publicWalk: 'Blue Songthaew / Smart Bus R2: 40–50 THB/pax (80–100 THB for 2 • ~50 min)',
-          grabTaxi: 'Grab/Bolt 250–550 THB per car (~15–40 min) | Local Taxi 400–500 THB',
-          rec: 'Grab saves 20–35 min; Blue Bus is ultra-budget for daytime sightseeing.'
+          route: 'Decathlon Phuket (Central Phuket) → Phuket Old Town (Soi Romanee)',
+          walkDist: '~3.5 km (~45 min walk — better by bus or quick Grab)',
+          grabDist: '~3.8 km by road (~10–15 min)',
+          publicWalk: 'Phuket Smart Bus Route 2 / Blue Songthaew: 30–50 THB/pax (60–100 THB for 2 • ~15–20 min)',
+          grabTaxi: 'Grab/Bolt Decathlon Phuket → Old Town: 100–170 THB per car (~3.8 km • 10–15 min)',
+          rec: 'Only 10 min from Decathlon Phuket — quick Grab or Smart Bus R2 drops you right near Thalang Rd.'
         }
       },
       {
         id: 'stop-6',
         day: 2,
         dayHeader: 'Day 2 — Sun, Dec 06',
-        daySubtitle: 'Phuket Arrival & Old Town Sunday Market (Karon & Kata Beach skipped)',
+        daySubtitle: 'Phuket Arrival, Decathlon Phuket & Old Town Sunday Market (Karon & Kata Beach skipped)',
         time: '04:00 PM – 09:30 PM',
         category: 'self',
         categoryLabel: 'Self-Explore (Budget)',
@@ -3129,6 +3293,11 @@
         transferIncluded: true,
         title: 'Phi Phi Island Speedboat Tour',
         desc: 'Pickup 08:00–08:20 to Sea Angel Pier; Maya Bay, Lohsamah Bay, Pileh Lagoon, Viking Cave, Monkey Beach, Tonsai Bay lunch, Khai Nhai Island; National Park fees, snorkeling gear, life jacket & private transfers included.',
+        ticket: {
+          status: 'included',
+          label: '🎟️ Ticket & National Park Fee Included in Package',
+          note: 'Double-check your written voucher confirms the 400 THB/adult Maya Bay National Park fee is covered (some budget operators collect cash at pier).'
+        },
         cost: 'Included in package',
         maps: [{ label: '📍 Google Maps Directions', dest: 'Sea Angel Pier, Phuket' }]
       },
@@ -3200,6 +3369,11 @@
         transferIncluded: true,
         title: 'Chao Phraya Princess Dinner Cruise',
         desc: 'ASIATIQUE Warehouse No. 7 check-in 05:30 PM, cruise 07:15–09:15 PM; buffet dinner, live music/shows, welcome drink & private transfers included.',
+        ticket: {
+          status: 'included',
+          label: '🎟️ Cruise Ticket & Buffet Included (Check-in ASIATIQUE Warehouse #7 at 5:30 PM)',
+          note: 'Show your booking voucher at Warehouse #7 counter; boarding starts ~06:45 PM for 07:15 PM sailing.'
+        },
         cost: 'Included in package',
         maps: [{ label: '📍 Google Maps Directions', dest: 'ASIATIQUE The Riverfront, Bangkok' }]
       },
@@ -3215,15 +3389,23 @@
         categoryLabel: 'Self-Explore (Budget)',
         transferIncluded: false,
         title: 'The Grand Palace, Temple of the Emerald Buddha & Wat Pho',
-        desc: 'Entry: 500 THB + 300 THB; wear shoulders/knees covered. Leave the hotel by ~08:00 to be at the Palace for the 08:30 opening; allow ~2 hrs for Grand Palace & Emerald Buddha, then walk 5 mins to Wat Pho (~1 hr).',
+        desc: 'Leave the hotel by ~08:00 to be at the Palace for the 08:30 opening; allow ~2 hrs for Grand Palace & Emerald Buddha, then walk 5 mins (~400 m) to Wat Pho (~1 hr).',
+        ticket: {
+          status: 'required',
+          label: '🎟️ Entrance Fee Required: 800 THB / adult (1,600 THB for 2)',
+          note: 'Grand Palace & Emerald Buddha: 500 THB/pax • Wat Pho: 300 THB/pax (includes bottled water). Strict dress code: shoulders & knees must be covered.'
+        },
         cost: '800 THB / pax combined entry',
         maps: [
           { label: '📍 Grand Palace Maps', dest: 'The Grand Palace, Bangkok' },
           { label: '📍 Wat Pho Maps', dest: 'Wat Phra Chetuphon, Bangkok', secondary: true }
         ],
         transit: {
-          publicWalk: 'BTS Victory Monument + MRT Blue Line to Sanam Chai ~45–75 THB/pax (90–150 THB for 2 • 40–45 min) + 10-min walk',
-          grabTaxi: 'Grab/Bolt 150–250 THB per car (25–35 min)',
+          route: 'Hotel De Bangkok (Pratunam) → Grand Palace → Wat Pho',
+          walkDist: '~6.8 km direct walk (~1 hr 25 min) • ~1.2 km walk with BTS + MRT (400 m Grand Palace → Wat Pho)',
+          grabDist: '~7.5–8.5 km by road (25–35 min)',
+          publicWalk: 'BTS Victory Monument + MRT Blue Line to Sanam Chai ~45–75 THB/pax (90–150 THB for 2 • 40–45 min) + 10-min walk (~800 m)',
+          grabTaxi: 'Grab/Bolt Hotel De Bangkok → Grand Palace: 150–250 THB per car (~7.5–8.5 km • 25–35 min)',
           rec: 'Grab saves 15–20 min and costs nearly the same as 2 train tickets.'
         }
       },
@@ -3232,18 +3414,27 @@
         day: 5,
         dayHeader: 'Day 5 — Wed, Dec 09',
         daySubtitle: 'Full Free Day in Bangkok: 5-Stop Temple Route, Sampheng & ICONSIAM',
-        time: '11:45 AM – 12:45 PM',
+        time: '11:45 AM – 01:30 PM',
         category: 'self',
         categoryLabel: 'Self-Explore (Budget)',
         transferIncluded: false,
-        title: 'Wat Arun (Temple of Dawn — 200 THB)',
-        desc: 'Iconic riverside temple spires right across the Chao Phraya River from Wat Pho.',
-        cost: '200 THB / pax + ~5 THB ferry',
+        highlight: '📸 Thai Costume Photos',
+        title: 'Wat Arun (Temple of Dawn) + Traditional Thai Costume Photoshoot',
+        desc: 'Iconic riverside temple spires right across the Chao Phraya River from Wat Pho. Traditional Thai costume rental shops line Soi Wang Doem right outside the gate (2–3 hr rental includes outfit, jewelry & dressing assistance; allow ~1 hr 45 min total for dressing, photos, and changing back — return outfits before 6:00 PM).',
+        ticket: {
+          status: 'required',
+          label: '🎟️ Entrance Fee: 200 THB / adult (400 THB for 2 — Cash Only) + Optional Costume Rental',
+          note: 'Temple entry: 200 THB/pax cash (+ ~5 THB ferry cash) • Thai costume rental (2–3 hrs, outfit + jewelry): 150–300 THB/pax walk-in (300–600 THB studio) • Optional hair styling: 50–150 THB (full hair+makeup 300–800 THB) • Optional parasol: ~50 THB • Optional 1-hr photographer: 1,000–2,000 THB per couple (or use your own phone free).'
+        },
+        cost: '200 THB entry + 150–300 THB costume / pax',
         maps: [{ label: '📍 Google Maps Directions', dest: 'Wat Arun, Bangkok' }],
         transit: {
-          publicWalk: 'Tha Tien cross-river ferry ~5 THB/pax (10 THB for 2 • 5 min)',
-          grabTaxi: 'Grab/Bolt 200–300 THB per car (~25–35 min via bridge)',
-          rec: 'Cross-river ferry is 5x faster and 20x cheaper.'
+          route: 'Wat Pho (Tha Tien Pier) → Wat Arun (Across Chao Phraya River)',
+          walkDist: '~300 m walk + ~350 m cross-river ferry (~0.65 km total) • ~4.5 km if walking via bridge (~60 min)',
+          grabDist: '~6.5–8.0 km by road via bridge (~25–35 min)',
+          publicWalk: 'Walk ~300 m to Tha Tien Pier → cross-river ferry ~5 THB/pax (10 THB for 2 • 5 min • cash only)',
+          grabTaxi: 'Grab/Bolt Wat Pho → Wat Arun: 200–300 THB per car (~6.5–8.0 km • ~25–35 min via bridge)',
+          rec: 'Cross-river ferry is 5x faster, 10x shorter, and 20x cheaper.'
         }
       },
       {
@@ -3251,7 +3442,7 @@
         day: 5,
         dayHeader: 'Day 5 — Wed, Dec 09',
         daySubtitle: 'Full Free Day in Bangkok: 5-Stop Temple Route, Sampheng & ICONSIAM',
-        time: '01:15 PM – 03:30 PM',
+        time: '01:45 PM – 03:45 PM',
         category: 'self',
         categoryLabel: 'Self-Explore (Budget)',
         transferIncluded: false,
@@ -3260,8 +3451,11 @@
         cost: 'Lunch 70–150 THB/pax + wholesale cash bargains',
         maps: [{ label: '📍 Google Maps Directions', dest: 'Sampheng Market, Bangkok' }],
         transit: {
-          publicWalk: 'Chao Phraya Boat to Ratchawong Pier 19–40 THB/pax (38–80 THB for 2 • 15 min) + 5-min walk',
-          grabTaxi: 'Grab/Bolt 120–180 THB per car (20–30 min)',
+          route: 'Wat Arun Pier → Sampheng Market (via Ratchawong Pier)',
+          walkDist: '~3.8 km direct walk via bridge (~50 min) • ~400 m walk after ~2.3 km river boat',
+          grabDist: '~5.0–6.0 km by road via bridge (20–30 min)',
+          publicWalk: 'Chao Phraya Boat Wat Arun → Ratchawong Pier (~2.3 km • 19–40 THB/pax • 15 min) + 5-min walk (~400 m)',
+          grabTaxi: 'Grab/Bolt Wat Arun → Sampheng: 120–180 THB per car (~5.0–6.0 km • 20–30 min)',
           rec: 'River boat skips bridge traffic and drops you right by Sampheng.'
         }
       },
@@ -3270,20 +3464,25 @@
         day: 5,
         dayHeader: 'Day 5 — Wed, Dec 09',
         daySubtitle: 'Full Free Day in Bangkok: 5-Stop Temple Route, Sampheng & ICONSIAM',
-        time: '03:45 PM – 05:30 PM',
+        time: '04:00 PM – 05:45 PM',
         category: 'self',
         categoryLabel: 'Self-Explore (Budget)',
         transferIncluded: false,
-        title: 'ICONSIAM & SookSiam (Riverside Mall & Indoor Floating Market)',
-        desc: 'Cool down in Bangkok’s landmark riverside mall (open 10:00 AM – 10:00 PM). Explore SookSiam on the G Floor for indoor floating-market snacks, regional Thai crafts, and souvenirs, plus the River Park promenade for Chao Phraya views before heading to Yaowarat.',
+        highlight: '🍎 Apple ICONSIAM (2nd Floor)',
+        title: 'ICONSIAM, Apple Store & SookSiam (Riverside Mall & Indoor Floating Market)',
+        desc: 'Cool down in Bangkok’s landmark riverside mall (open 10:00 AM – 10:00 PM). Visit Apple ICONSIAM on the 2nd Floor (with its scenic outdoor Chao Phraya terrace — bring your passport for VAT Refund if buying Apple gear), and explore SookSiam on the G Floor for indoor floating-market snacks & regional Thai crafts before heading to Yaowarat.',
         cost: 'Free entry + snacks / shopping (100–250 THB)',
         maps: [
           { label: '📍 ICONSIAM Maps', dest: 'ICONSIAM, Bangkok' },
+          { label: '📍 Apple ICONSIAM Maps', dest: 'Apple Iconsiam, Bangkok' },
           { label: '📍 SookSiam (G Floor) Maps', dest: 'SOOKSIAM at ICONSIAM, Bangkok', secondary: true }
         ],
         transit: {
-          publicWalk: 'Walk 5 min to Ratchawong Pier → Chao Phraya Express / Tourist Boat south to ICONSIAM Pier 16–40 THB/pax (32–80 THB for 2 • ~10 min)',
-          grabTaxi: 'Grab/Bolt Sampheng → ICONSIAM 100–160 THB per car (15–25 min across bridge)',
+          route: 'Sampheng Market (Ratchawong Pier) → ICONSIAM Pier',
+          walkDist: '~4.2 km direct walk via bridge (~55 min) • ~400 m walk + ~1.8 km river boat',
+          grabDist: '~4.5–5.5 km by road across bridge (15–25 min)',
+          publicWalk: 'Walk ~400 m (5 min) to Ratchawong Pier → Chao Phraya Express / Tourist Boat south to ICONSIAM Pier (~1.8 km • 16–40 THB/pax • ~10 min)',
+          grabTaxi: 'Grab/Bolt Sampheng → ICONSIAM: 100–160 THB per car (~4.5–5.5 km • 15–25 min across bridge)',
           rec: 'Take the Chao Phraya boat from Ratchawong Pier — scenic, cheap, and drops you right at ICONSIAM Pier with zero bridge traffic.'
         }
       },
@@ -3292,7 +3491,7 @@
         day: 5,
         dayHeader: 'Day 5 — Wed, Dec 09',
         daySubtitle: 'Full Free Day in Bangkok: 5-Stop Temple Route, Sampheng & ICONSIAM',
-        time: '06:00 PM – 09:30 PM',
+        time: '06:15 PM – 09:30 PM',
         category: 'self',
         categoryLabel: 'Self-Explore (Budget)',
         transferIncluded: false,
@@ -3304,8 +3503,11 @@
           { label: '📍 Big C Ratchadamri Maps', dest: 'Big C Supercenter Ratchadamri, Bangkok', secondary: true }
         ],
         transit: {
-          publicWalk: 'Outbound: Chao Phraya Boat from ICONSIAM Pier → Ratchawong Pier (16–40 THB/pax • ~10 min) + 10-min walk to Yaowarat | Return: MRT Wat Mangkon + BTS ~60–80 THB/pax (120–160 THB for 2 • 35 min), then walk/Grab to Big C Ratchadamri',
-          grabTaxi: 'ICONSIAM → Yaowarat at 6 PM: 100–180 THB (20–35 min rush hour) | Return at 09:30 PM via Grab/Bolt 120–200 THB per car (~20 min)',
+          route: 'ICONSIAM → Yaowarat (Chinatown) → Big C Ratchadamri / Hotel De Bangkok',
+          walkDist: 'Outbound: ~4.0 km walk via bridge (~55 min) or ~650 m walk + ~1.8 km boat | Return: ~5.5 km direct walk (~1 hr 15 min)',
+          grabDist: 'Outbound: ~4.5–5.5 km (20–35 min) | Return: ~5.5–6.5 km (~20 min)',
+          publicWalk: 'Outbound: Chao Phraya Boat ICONSIAM → Ratchawong Pier (~1.8 km • 16–40 THB/pax • ~10 min) + ~650 m (10-min) walk to Yaowarat | Return: MRT Wat Mangkon + BTS ~60–80 THB/pax (120–160 THB for 2 • 35 min), then walk/Grab to Big C Ratchadamri',
+          grabTaxi: 'ICONSIAM → Yaowarat at 6 PM: 100–180 THB (~4.5–5.5 km • 20–35 min rush hour) | Yaowarat → Big C / Hotel at 09:30 PM: 120–200 THB per car (~5.5–6.5 km • ~20 min)',
           rec: 'River boat from ICONSIAM back to Ratchawong Pier skips 6 PM bridge traffic; Grab saves ~15 min returning at night. Big C Ratchadamri is open until midnight.'
         }
       }
@@ -3460,15 +3662,15 @@
 
     const BANGKOK_OPTIONAL = [
       { place: 'Baiyoke Sky Tower', dest: 'Baiyoke Sky Tower, Bangkok', walk: '5–10 min, 0 THB', transit: '—', grab: '—', pick: 'Walk' },
-      { place: 'Talad Neon Night Market', dest: 'Talad Neon Night Market, Bangkok', walk: '5–10 min, 0 THB', transit: '—', grab: '—', pick: 'Walk' },
       { place: 'Platinum Mall / Pratunam Market', dest: 'The Platinum Fashion Mall, Bangkok', walk: '~10 min, 0 THB', transit: '—', grab: '—', pick: 'Walk' },
       { place: 'Erawan Shrine', dest: 'Erawan Shrine, Bangkok', walk: '~20 min, 0 THB', transit: 'BTS Chit Lom, ~17 THB', grab: '60–100 THB, 10–20 min', pick: 'Walk / Grab' },
       { place: 'CentralWorld / Siam Paragon / Siam Discovery', dest: 'Siam Paragon, Bangkok', walk: '20–30 min', transit: 'BTS Chit Lom/Siam, 17–35 THB, 20–25 min', grab: '60–120 THB, 10–25 min', pick: 'BTS / walk' },
       { place: 'MBK Center / Jim Thompson House', dest: 'Jim Thompson House, Bangkok', walk: '25–35 min', transit: 'BTS National Stadium, 17–35 THB, 25–30 min', grab: '80–140 THB, 15–25 min', pick: 'BTS / Grab' },
+      { place: 'Decathlon Samyan Mitrtown (Urban Store)', dest: 'Decathlon Samyan Mitrtown, Bangkok', walk: '15 min from MBK (~1.2 km)', transit: 'MRT Samyan (Exit 2), 25–40 THB, 20–25 min', grab: '70–130 THB, 10–20 min', pick: 'Pair with Day 6 MBK' },
+      { place: 'Decathlon Rama 4 (Lotus’s — Full-Size Mega-Store)', dest: 'Decathlon Rama 4, Bangkok', walk: '—', transit: 'MRT Queen Sirikit + short Grab, ~50–80 THB', grab: '100–160 THB, 15–25 min (~6 km)', pick: 'Grab (full selection)' },
       { place: 'Wat Saket (Golden Mount)', dest: 'Wat Saket (The Golden Mount), Bangkok', walk: '—', transit: 'Saen Saep canal boat, ~10–20 THB, ~15 min + 10 min walk', grab: '100–160 THB, 20–30 min', pick: 'Canal boat' },
       { place: 'Terminal 21 (Asok)', dest: 'Terminal 21 Asok, Bangkok', walk: '—', transit: 'BTS Asok, 30–45 THB, 25–30 min', grab: '100–170 THB, 20–35 min', pick: 'BTS / Grab' },
       { place: 'Mahanakhon SkyWalk', dest: 'King Power Mahanakhon, Bangkok', walk: '—', transit: 'BTS Chong Nonsi/Sala Daeng, 35–45 THB, 35–40 min', grab: '120–200 THB, 25–40 min', pick: 'BTS' },
-      { place: 'Train Night Market Ratchada (Wed–Sun)', dest: 'The One Ratchada, Bangkok', walk: '—', transit: 'MRT Thailand Cultural Centre, 20–35 THB, 25–30 min', grab: '100–180 THB, 20–35 min', pick: 'Grab (night)' },
       { place: 'Pak Khlong Talat (Flower Market)', dest: 'Pak Khlong Talat (Flower Market), Bangkok', walk: '—', transit: 'MRT Sanam Chai/Saphan Phut, 40–60 THB, 35–45 min', grab: '120–200 THB, 30–40 min', pick: 'Pair with Wat Pho' },
       { place: 'Asiatique', dest: 'ASIATIQUE The Riverfront, Bangkok', walk: '—', transit: 'BTS Saphan Taksin + shuttle boat, 35–50 THB, 50–60 min', grab: '200–300 THB, 35–60 min', pick: 'Grab / cruise transfer' },
       { place: 'Bobae Tower (Clothes Wholesale — closes 5 PM)', dest: 'Bobae Tower, Bangkok', walk: '—', transit: 'Saen Saep canal boat, ~12–20 THB, ~15 min', grab: '80–120 THB, 10–20 min', pick: 'Grab / canal boat (optional)' },
@@ -3481,7 +3683,6 @@
       { place: 'Jungceylon Mall', dest: 'Jungceylon, Patong, Phuket', walk: '~10 min, 0 THB', transit: '—', grab: '50–100 THB, ~5 min', pick: 'Walk' },
       { place: 'Banzaan Fresh Market', dest: 'Banzaan Fresh Market, Patong, Phuket', walk: '10–15 min, 0 THB', transit: '—', grab: '50–100 THB, ~5 min', pick: 'Walk / Grab' },
       { place: 'Simon Cabaret', dest: 'Phuket Simon Cabaret, Patong, Phuket', walk: '—', transit: 'Songthaew, 30–50 THB, 15–20 min', grab: '150–250 THB, 10–15 min', pick: 'Grab (night)' },
-      { place: 'Phuket FantaSea (closed Thursdays)', dest: 'Phuket FantaSea, Kamala, Phuket', walk: '—', transit: '—', grab: '300–450 THB, 20–30 min', pick: 'Grab' },
       { place: 'Phuket Naka Weekend Market', dest: 'Naka Weekend Market, Phuket', walk: '—', transit: 'Blue songthaew, 40–50 THB, 60+ min', grab: '300–450 THB, 35–45 min', pick: 'Grab' },
       { place: 'Big Buddha', dest: 'The Big Buddha, Phuket', walk: '—', transit: '—', grab: '450–700 THB, 40–50 min', pick: 'Grab / taxi tour' },
       { place: 'Wat Chalong', dest: 'Wat Chalong, Phuket', walk: '—', transit: '—', grab: '400–600 THB, 35–45 min', pick: 'Grab / taxi tour' },
@@ -4300,12 +4501,25 @@
         </button>
       ` : '';
 
+      const transitRouteBarHTML = stop.transit && (stop.transit.route || stop.transit.walkDist || stop.transit.grabDist) ? `
+        <div class="transit-route-bar">
+          ${stop.transit.route ? `<div class="transit-route-path"><span class="route-kicker">Route:</span>${stop.transit.route}</div>` : ''}
+          ${(stop.transit.walkDist || stop.transit.grabDist) ? `
+            <div class="transit-dist-pills">
+              ${stop.transit.walkDist ? `<span class="dist-pill walk">🚶 Walk: ${stop.transit.walkDist}</span>` : ''}
+              ${stop.transit.grabDist ? `<span class="dist-pill grab">🚗 Grab: ${stop.transit.grabDist}</span>` : ''}
+            </div>
+          ` : ''}
+        </div>
+      ` : '';
+
       const bottomSectionHTML = !stop.transferIncluded && stop.transit ? `
         <div class="transit-box">
           <div class="transit-box-header">
             <span class="transit-box-title">Transit Options (2 Adults)</span>
             <span class="transit-est-cost">Est. Spend: ${stop.cost}</span>
           </div>
+          ${transitRouteBarHTML}
           <div class="transit-cols">
             <div class="transit-col">
               <div class="transit-col-label">Public Transport / Walk</div>
@@ -4328,16 +4542,34 @@
         </div>
       `;
 
+      const highlightChipHTML = stop.highlight
+        ? `<span class="highlight-chip">${stop.highlight}</span>`
+        : '';
+
+      const ticketChipHTML = stop.ticket
+        ? `<span class="ticket-chip ${stop.ticket.status}">${stop.ticket.status === 'required' ? '🎟️ Ticket Required' : '🎟️ Ticket Included'}</span>`
+        : '';
+
+      const ticketBannerHTML = stop.ticket ? `
+        <div class="ticket-banner ${stop.ticket.status}">
+          <div class="ticket-banner-title">${stop.ticket.label}</div>
+          ${stop.ticket.note ? `<div class="ticket-banner-note">${stop.ticket.note}</div>` : ''}
+        </div>
+      ` : '';
+
       return `
-        <article class="stop-card ${isVisited ? 'visited' : ''}">
+        <article class="stop-card ${isVisited ? 'visited' : ''} ${stop.highlight ? 'highlighted' : ''}">
           <div class="stop-card-top">
             <div class="stop-main">
               <div class="stop-meta-row">
                 <span class="time-chip">${stop.time}</span>
                 <span class="cat-chip ${catClass}">${stop.categoryLabel}</span>
+                ${ticketChipHTML}
+                ${highlightChipHTML}
               </div>
               <h3 class="stop-title">${stop.title}</h3>
               <p class="stop-desc">${stop.desc}</p>
+              ${ticketBannerHTML}
               <div class="stop-actions-row">
                 ${mapButtonsHTML}
                 ${dwJumpHTML}
@@ -4686,7 +4918,7 @@
       if (state.cityFilter === 'all' || state.cityFilter === 'phuket') {
         html += `
           <div style="display:flex; flex-direction:column; gap:10px;">
-            <h3 style="font-size:0.98rem; font-weight:800;">Phuket (from The Ashlee Plaza, Patong) — 11 Spots</h3>
+            <h3 style="font-size:0.98rem; font-weight:800;">Phuket (from The Ashlee Plaza, Patong) — 10 Spots</h3>
             <div class="table-wrap" tabindex="0" role="region" aria-label="Phuket Optional Places and Transport">
               <table class="data-table optional-table">
                 <thead>
