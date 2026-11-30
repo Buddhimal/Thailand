@@ -10,14 +10,19 @@ rules_version = '2';
 //   The client derives the document ID as:
 //     SHA-256("thailand-dec-2026:" + normalizedCode) -> ^[a-f0-9]{64}$
 //   Security relies on:
-//     1. Non-enumerability (`allow list: if false;`) + 256-bit hex document IDs.
-//     2. Strict schema, type, enum, server-timestamp, and payload-size validation
-//        on both `create` and `update`.
-//     3. No document deletion (`allow delete: if false;`) and default-deny
-//        everywhere outside `/trips/{tripId}`.
+//     1. Non-enumerability of trips (`allow list: if false;` on `/trips`) +
+//        256-bit hex document IDs. Listing is permitted only inside the nested
+//        `/trips/{tripId}/links` subcollection for a known valid `tripId` so
+//        the client can attach real-time `onSnapshot` listeners.
+//     2. Strict schema, type, enum, URL protocol, timestamp, and payload-size
+//        validation on both `create` and `update`.
+//     3. No trip document deletion (`allow delete: if false;` on `/trips/{tripId}`),
+//        individual link deletion allowed only for valid `tripId`/`linkId`, and
+//        default-deny everywhere outside `/trips/{tripId}` and `/trips/{tripId}/links/{linkId}`.
 //   Note: Because Firebase Auth is not used, anyone who knows or guesses the
-//   Shared Trip Code can read/update that trip's checklist document. Travelers
-//   should use a high-entropy Shared Trip Code and store no PII in documents.
+//   Shared Trip Code can read/update that trip's checklist document and manage
+//   its saved social links. Travelers should use a high-entropy Shared Trip Code
+//   and store no PII in documents.
 //
 // Collection: /trips/{tripId}
 // Document ID: 64-character lowercase hexadecimal SHA-256 digest (^[a-f0-9]{64}$)
@@ -32,6 +37,17 @@ rules_version = '2';
 //   - theme: string (optional, enum: "system" | "light" | "dark") - Synced color theme preference
 //   - updatedAt: timestamp (required, must equal request.time via serverTimestamp())
 //
+// Subcollection: /trips/{tripId}/links/{linkId}
+// Document ID: 4..32 character alphanumeric/underscore/hyphen ID (^[a-zA-Z0-9_-]{4,32}$)
+// Fields (exact set required; no extraneous fields allowed):
+//   - url: string (required, 10..500 chars, ^https?://[^\s]+$) - Saved social/web post URL
+//   - title: string (required, 1..120 chars) - Display title for the saved link
+//   - stopId: string (required, ^(general|stop-[a-zA-Z0-9_-]{1,24})$) - Associated itinerary stop or "general"
+//   - platform: string (required, enum: "youtube" | "tiktok" | "instagram" | "facebook" | "x" | "web")
+//       - Source platform identifier
+//   - thumb: string (required, 0..500 chars, "" or ^https://[^\s]+$) - Optional HTTPS thumbnail URL or empty string
+//   - createdAt: int (required, > 0) - Client creation timestamp (positive integer)
+//
 // ===============================================================
 
 service cloud.firestore {
@@ -44,6 +60,11 @@ service cloud.firestore {
     // Validate 64-char lowercase hex SHA-256 trip document ID
     function isValidTripId(tripId) {
       return tripId is string && tripId.matches('^[a-f0-9]{64}$');
+    }
+
+    // Validate 4..32-char alphanumeric/underscore/hyphen saved link document ID
+    function isValidLinkId(linkId) {
+      return linkId is string && linkId.matches('^[a-zA-Z0-9_-]{4,32}$');
     }
 
     // Enforce exact allowed field set (no extraneous fields)
@@ -117,6 +138,36 @@ service cloud.firestore {
         data.updatedAt == request.time;
     }
 
+    function isValidLink(data) {
+      let requiredFields = [
+        'url',
+        'title',
+        'stopId',
+        'platform',
+        'thumb',
+        'createdAt'
+      ];
+
+      return hasOnlyAllowedFields(data, requiredFields) &&
+        hasRequiredFields(data, requiredFields) &&
+        data.url is string &&
+        data.url.size() >= 10 &&
+        data.url.size() <= 500 &&
+        data.url.matches('^https?://[^\\s]+$') &&
+        data.title is string &&
+        data.title.size() >= 1 &&
+        data.title.size() <= 120 &&
+        data.stopId is string &&
+        data.stopId.matches('^(general|stop-[a-zA-Z0-9_-]{1,24})$') &&
+        data.platform is string &&
+        data.platform in ['youtube', 'tiktok', 'instagram', 'facebook', 'x', 'web'] &&
+        data.thumb is string &&
+        data.thumb.size() <= 500 &&
+        (data.thumb == '' || data.thumb.matches('^https://[^\\s]+$')) &&
+        data.createdAt is int &&
+        data.createdAt > 0;
+    }
+
     // ===============================================================
     // Collection Rules
     // ===============================================================
@@ -134,6 +185,20 @@ service cloud.firestore {
 
       // Disallow deletion; clearing progress writes empty arrays instead
       allow delete: if false;
+
+      // Saved social media post links attached to itinerary stops
+      match /links/{linkId} {
+        // Allow fetching and listing links inside a known 256-bit hex tripId
+        // (required for real-time onSnapshot listeners; top-level /trips list remains false)
+        allow get, list: if isValidTripId(tripId);
+
+        // Enforce identical strict schema, URL protocol, and size validation on create & update
+        allow create: if isValidTripId(tripId) && isValidLinkId(linkId) && isValidLink(request.resource.data);
+        allow update: if isValidTripId(tripId) && isValidLinkId(linkId) && isValidLink(request.resource.data);
+
+        // Allow deleting individual saved social links
+        allow delete: if isValidTripId(tripId) && isValidLinkId(linkId);
+      }
     }
 
     // Explicit default deny for all other paths and nested subcollections

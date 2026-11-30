@@ -2514,6 +2514,513 @@
       visibility: hidden;
       pointer-events: none;
     }
+
+    /* ===================================================================== */
+    /* SAVED SOCIAL MEDIA POSTS & THUMBNAIL PREVIEWS                         */
+    /* ===================================================================== */
+    .social-quick-bar {
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .social-quick-info {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .social-count-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .btn-social-hub {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--primary-border);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-social-hub:hover {
+      background: var(--primary-soft-hover);
+    }
+
+    .btn-add-social {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-add-social:hover {
+      background: var(--surface-hover);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .stop-social-section {
+      margin-top: 13px;
+      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .stop-social-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .stop-social-title {
+      font-size: 0.83rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-social-inline-add {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--primary-border);
+      background: var(--surface);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-social-inline-add:hover {
+      background: var(--primary-soft);
+    }
+
+    .social-strip {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scroll-snap-type: inline proximity;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    @media (min-width: 720px) {
+      .social-strip {
+        flex-wrap: wrap;
+        overflow-x: visible;
+      }
+    }
+
+    .social-card {
+      position: relative;
+      flex: 0 0 220px;
+      max-width: 220px;
+      scroll-snap-align: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .social-card:hover {
+      border-color: var(--primary-border);
+      transform: translateY(-1px);
+    }
+
+    .social-thumb-link {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .social-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      background: linear-gradient(135deg, #0f766e, #0284c7);
+    }
+
+    .social-thumb.platform-youtube {
+      background: linear-gradient(135deg, #b91c1c, #ef4444);
+    }
+
+    .social-thumb.platform-instagram {
+      background: linear-gradient(135deg, #833ab4, #fd1d1d 55%, #f56040);
+    }
+
+    .social-thumb.platform-tiktok {
+      background: linear-gradient(135deg, #111827, #0f766e 60%, #e11d48);
+    }
+
+    .social-thumb.platform-facebook {
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+    }
+
+    .social-thumb.platform-x {
+      background: linear-gradient(135deg, #0f172a, #334155);
+    }
+
+    .social-thumb.platform-web {
+      background: linear-gradient(135deg, #0f766e, #0284c7);
+    }
+
+    .social-thumb-fallback {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      text-align: center;
+      padding: 8px;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .social-thumb-fallback-icon {
+      font-size: 1.5rem;
+      line-height: 1;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+    }
+
+    .social-thumb-fallback-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      opacity: 0.92;
+    }
+
+    .social-thumb img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .social-platform-badge {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      z-index: 2;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      backdrop-filter: blur(4px);
+    }
+
+    .social-watch-pill {
+      position: absolute;
+      right: 6px;
+      bottom: 6px;
+      z-index: 2;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.8);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .social-delete-btn {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      z-index: 3;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(15, 23, 42, 0.78);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease;
+    }
+
+    .social-delete-btn:hover {
+      background: #dc2626;
+    }
+
+    .social-card-body {
+      padding: 8px 10px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .social-card-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .social-card-domain {
+      font-size: 0.75rem;
+      color: var(--text-subtle);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .general-social-card {
+      margin-top: 14px;
+    }
+
+    .general-social-body {
+      padding: 12px 14px 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    dialog.social-dialog {
+      max-width: 520px;
+      max-height: 90dvh;
+      overflow-y: auto;
+    }
+
+    .social-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    .social-input:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    .social-advanced {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      padding: 8px 10px;
+    }
+
+    .social-advanced summary {
+      cursor: pointer;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      user-select: none;
+    }
+
+    .social-advanced-body {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .social-advanced-hint {
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+      line-height: 1.4;
+    }
+
+    .social-manage-wrap {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .social-manage-heading {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .social-manage-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 260px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .social-manage-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .social-manage-thumb {
+      position: relative;
+      width: 68px;
+      height: 44px;
+      border-radius: 6px;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 1rem;
+    }
+
+    .social-manage-thumb img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .social-manage-meta {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .social-manage-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-decoration: none;
+    }
+
+    .social-manage-title:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    .social-manage-place-btn {
+      align-self: flex-start;
+      padding: 1px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--primary-border);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .social-manage-place-btn:hover {
+      background: var(--primary-soft-hover);
+    }
+
+    .social-manage-del {
+      flex-shrink: 0;
+      padding: 6px 9px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--danger-border);
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .social-manage-del:hover {
+      background: var(--danger-bg-hover);
+    }
+
+    .social-manage-empty {
+      font-size: 0.84rem;
+      color: var(--text-subtle);
+      text-align: center;
+      padding: 12px 8px;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+    }
+
+    @media (pointer: coarse) {
+      .btn-add-social,
+      .btn-social-hub,
+      .btn-social-inline-add,
+      .social-manage-del {
+        min-height: 44px;
+      }
+
+      .social-delete-btn {
+        width: 34px;
+        height: 34px;
+      }
+    }
   </style>
 </head>
 
@@ -2657,6 +3164,18 @@
           <button type="button" class="sub-pill" data-type="self" aria-pressed="false">Self-Explore (Budget)</button>
           <button type="button" class="sub-pill" data-type="flight" aria-pressed="false">Flights &amp;
             Transfers</button>
+        </div>
+
+        <!-- Quick Bar for Saved Social Media Posts -->
+        <div class="social-quick-bar">
+          <span class="social-quick-info">
+            <span aria-hidden="true">🎬</span>
+            <span>Saved Social Posts</span>
+            <span id="savedPostsCount" class="social-count-pill">0</span>
+          </span>
+          <button type="button" id="openSocialHubBtn" class="btn-social-hub" onclick="openSocialModal()">
+            🔖 + Add / View Posts
+          </button>
         </div>
       </div>
 
@@ -2858,7 +3377,7 @@
       </div>
 
       <p class="sync-dialog-desc">
-        Enter the same secret <strong>Trip Code</strong> on your phone, laptop, or travel partner’s phone to sync checkmarks, dark/light theme, and your Day 6 plan in real time — including automatic offline queuing.
+        Enter the same secret <strong>Trip Code</strong> on your phone, laptop, or travel partner’s phone to sync checkmarks, saved social posts, dark/light theme, and your Day 6 plan in real time — including automatic offline queuing.
       </p>
 
       <!-- Disconnected Form -->
@@ -2898,6 +3417,82 @@
       </div>
 
       <p id="syncStatusMessage" class="sync-status-msg" aria-live="polite"></p>
+    </div>
+  </dialog>
+
+  <!-- Native Modal Dialog for Saving & Managing Social Media Links -->
+  <dialog id="socialDialog" class="sync-dialog social-dialog" closedby="any" aria-labelledby="socialDialogTitle">
+    <div class="sync-dialog-inner">
+      <div class="sync-dialog-head">
+        <h1 id="socialDialogTitle" class="sync-dialog-title">Save Social Media Post</h1>
+        <form method="dialog">
+          <button type="submit" class="sync-dialog-close" aria-label="Close saved posts dialog">✕</button>
+        </form>
+      </div>
+
+      <p class="sync-dialog-desc">
+        Save Instagram Reels, TikToks, YouTube Shorts, or travel posts and link them to an exact itinerary stop. Thumbnail cards appear directly under that place — and sync automatically when Cloud Sync is connected.
+      </p>
+
+      <form id="socialAddForm" style="display:flex; flex-direction:column; gap:10px;">
+        <div>
+          <label for="socialUrlInput" class="sync-field-label">Social Media Post Link (URL)</label>
+          <input
+            id="socialUrlInput"
+            type="url"
+            class="social-input"
+            required
+            maxlength="500"
+            autocomplete="off"
+            placeholder="https://www.instagram.com/reel/... or TikTok / YouTube"
+            autofocus
+          />
+        </div>
+
+        <div>
+          <label for="socialStopSelect" class="sync-field-label">Link to Place (Day &amp; Stop)</label>
+          <select id="socialStopSelect" class="social-input"></select>
+        </div>
+
+        <div>
+          <label for="socialTitleInput" class="sync-field-label">Short Title / Note (optional)</label>
+          <input
+            id="socialTitleInput"
+            type="text"
+            class="social-input"
+            maxlength="120"
+            placeholder="Auto-filled if blank — e.g., Best Wat Arun costume shop"
+          />
+        </div>
+
+        <details id="socialAdvancedDetails" class="social-advanced">
+          <summary>Optional: Custom Thumbnail Image URL</summary>
+          <div class="social-advanced-body">
+            <input
+              id="socialThumbInput"
+              type="url"
+              class="social-input"
+              maxlength="500"
+              placeholder="https://... (auto-fetched for YouTube & TikTok)"
+            />
+            <span class="social-advanced-hint">
+              YouTube &amp; TikTok thumbnails load automatically. Instagram &amp; Facebook block external previews, so they show a sleek branded card unless you paste an HTTPS image link here.
+            </span>
+          </div>
+        </details>
+
+        <button id="socialSaveBtn" type="submit" class="sync-btn-primary">Save Post</button>
+      </form>
+
+      <p id="socialFormStatus" class="sync-status-msg" aria-live="polite"></p>
+
+      <div class="social-manage-wrap">
+        <div class="social-manage-heading">
+          <span>All Saved Posts</span>
+          <span id="socialManageCount" class="social-count-pill">0</span>
+        </div>
+        <div id="socialManageList" class="social-manage-list"></div>
+      </div>
     </div>
   </dialog>
 
@@ -3804,6 +4399,7 @@
       visitedStops: new Set(),
       visitedDW: new Set(),
       checkedPretrip: new Set(),
+      savedLinks: [],
       activeTab: 'itinerary',
       selectedDay: TODAY_TRIP_DAY || '1',
       day6Plan: 'A',
@@ -3867,8 +4463,10 @@
       db: null,
       fs: null,
       tripCode: null,
+      tripId: null,
       docRef: null,
       unsubscribe: null,
+      linksUnsubscribe: null,
       status: 'off' // 'off' | 'syncing' | 'synced' | 'offline' | 'error'
     };
 
@@ -4095,6 +4693,10 @@
           cloudSync.unsubscribe();
           cloudSync.unsubscribe = null;
         }
+        if (cloudSync.linksUnsubscribe) {
+          cloudSync.linksUnsubscribe();
+          cloudSync.linksUnsubscribe = null;
+        }
 
         const docRef = fs.doc(db, 'trips', tripId);
 
@@ -4139,11 +4741,44 @@
         }
 
         cloudSync.tripCode = cleanCode;
+        cloudSync.tripId = tripId;
         cloudSync.docRef = docRef;
         try {
           localStorage.setItem(TRIP_CODE_STORAGE_KEY, cleanCode);
         } catch (e) {}
         updateSyncDialogUI();
+
+        // Sync saved social media links subcollection (/trips/{tripId}/links/{linkId})
+        const linksColRef = fs.collection(db, 'trips', tripId, 'links');
+        const linksSnap = await fs.getDocs(linksColRef);
+        const remoteLinksMap = new Map();
+        linksSnap.forEach(d => {
+          const rec = sanitizeLinkRecord({ id: d.id, ...d.data() });
+          if (rec) remoteLinksMap.set(rec.id, rec);
+        });
+        if (!isAutoReconnect) {
+          const localOnly = state.savedLinks.filter(l => !remoteLinksMap.has(l.id));
+          for (const link of localOnly) {
+            await fs.setDoc(fs.doc(db, 'trips', tripId, 'links', link.id), buildLinkCloudPayload(link));
+            remoteLinksMap.set(link.id, link);
+          }
+        }
+        applySavedLinksFromCloud([...remoteLinksMap.values()]);
+
+        cloudSync.linksUnsubscribe = fs.onSnapshot(
+          linksColRef,
+          liveLinksSnap => {
+            const synced = [];
+            liveLinksSnap.forEach(d => {
+              const rec = sanitizeLinkRecord({ id: d.id, ...d.data() });
+              if (rec) synced.push(rec);
+            });
+            applySavedLinksFromCloud(synced);
+          },
+          err => {
+            console.error('Firestore links listener error:', err);
+          }
+        );
 
         cloudSync.unsubscribe = fs.onSnapshot(
           docRef,
@@ -4185,13 +4820,18 @@
         cloudSync.unsubscribe();
         cloudSync.unsubscribe = null;
       }
+      if (cloudSync.linksUnsubscribe) {
+        cloudSync.linksUnsubscribe();
+        cloudSync.linksUnsubscribe = null;
+      }
       cloudSync.tripCode = null;
+      cloudSync.tripId = null;
       cloudSync.docRef = null;
       try {
         localStorage.removeItem(TRIP_CODE_STORAGE_KEY);
       } catch (e) {}
       updateSyncDialogUI();
-      setSyncStatus('off', 'Disconnected. Your current checkmarks remain saved locally on this device.');
+      setSyncStatus('off', 'Disconnected. Your current checkmarks and saved posts remain stored locally on this device.');
     }
 
     function initCloudSyncUI() {
@@ -4255,7 +4895,10 @@
       }
 
       if (forceBtn) {
-        forceBtn.addEventListener('click', () => pushProgressToCloud());
+        forceBtn.addEventListener('click', async () => {
+          await pushProgressToCloud();
+          await pushAllSavedLinksToCloud();
+        });
       }
 
       if (disconnectBtn) {
@@ -4280,6 +4923,660 @@
           connectTripCode(savedCode, { isAutoReconnect: true });
         }
       } catch (e) {}
+    }
+
+    // -----------------------------------------------------------------------
+    // 5C. SAVED SOCIAL MEDIA LINKS & THUMBNAIL PREVIEWS
+    // -----------------------------------------------------------------------
+    const SAVED_LINKS_STORAGE_KEY = 'thailand_dec2026_saved_links_v1';
+    const ALLOWED_PLATFORMS = ['youtube', 'tiktok', 'instagram', 'facebook', 'x', 'web'];
+    const STOP_ID_REGEX = /^(general|stop-[a-zA-Z0-9_-]{1,24})$/;
+    const LINK_ID_REGEX = /^[a-zA-Z0-9_-]{4,32}$/;
+
+    const PLATFORM_META = {
+      youtube: { label: 'YouTube', badge: '▶ YouTube', icon: '▶', defaultTitle: 'YouTube Video' },
+      tiktok: { label: 'TikTok', badge: '♪ TikTok', icon: '♪', defaultTitle: 'TikTok Video' },
+      instagram: { label: 'Instagram', badge: '◎ Instagram', icon: '◎', defaultTitle: 'Instagram Post' },
+      facebook: { label: 'Facebook', badge: 'f Facebook', icon: 'f', defaultTitle: 'Facebook Post' },
+      x: { label: 'X', badge: '𝕏 Post', icon: '𝕏', defaultTitle: 'X Post' },
+      web: { label: 'Link', badge: '🔗 Link', icon: '🔗', defaultTitle: 'Saved Travel Link' }
+    };
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function detectSocialPlatform(urlObj) {
+      const host = urlObj.hostname.toLowerCase().replace(/^www\./, '');
+      if (host === 'youtu.be' || host === 'youtube.com' || host.endsWith('.youtube.com')) return 'youtube';
+      if (host === 'tiktok.com' || host.endsWith('.tiktok.com')) return 'tiktok';
+      if (host === 'instagram.com' || host.endsWith('.instagram.com') || host === 'instagr.am') return 'instagram';
+      if (host === 'facebook.com' || host.endsWith('.facebook.com') || host === 'fb.watch' || host === 'fb.com') return 'facebook';
+      if (host === 'x.com' || host === 'twitter.com' || host.endsWith('.twitter.com')) return 'x';
+      return 'web';
+    }
+
+    function extractYouTubeId(urlObj) {
+      const host = urlObj.hostname.toLowerCase().replace(/^www\./, '');
+      let id = '';
+      if (host === 'youtu.be') {
+        id = urlObj.pathname.split('/').filter(Boolean)[0] || '';
+      } else if (host === 'youtube.com' || host.endsWith('.youtube.com')) {
+        if (urlObj.searchParams.get('v')) {
+          id = urlObj.searchParams.get('v');
+        } else {
+          const parts = urlObj.pathname.split('/').filter(Boolean);
+          if (['shorts', 'embed', 'live', 'v'].includes(parts[0]) && parts[1]) {
+            id = parts[1];
+          }
+        }
+      }
+      return /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
+    }
+
+    function extractDomain(rawUrl) {
+      try {
+        return new URL(rawUrl).hostname.replace(/^www\./, '');
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function sanitizeThumbUrl(rawThumb) {
+      if (typeof rawThumb !== 'string') return '';
+      let t = rawThumb.trim();
+      if (!t) return '';
+      if (t.startsWith('http://')) {
+        t = 'https://' + t.slice(7);
+      }
+      if (t.length > 500 || !/^https:\/\/[^\s]+$/.test(t)) return '';
+      try {
+        const parsed = new URL(t);
+        return parsed.protocol === 'https:' ? t : '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function sanitizeLinkRecord(raw) {
+      if (!raw || typeof raw !== 'object') return null;
+      const id = typeof raw.id === 'string' && LINK_ID_REGEX.test(raw.id) ? raw.id : null;
+      const url = typeof raw.url === 'string' ? raw.url.trim() : '';
+      if (!id || url.length < 10 || url.length > 500 || !/^https?:\/\/[^\s]+$/.test(url)) return null;
+      let parsedUrl;
+      try {
+        parsedUrl = new URL(url);
+        if (parsedUrl.protocol !== 'http:' && parsedUrl.protocol !== 'https:') return null;
+      } catch (e) {
+        return null;
+      }
+      const platform = ALLOWED_PLATFORMS.includes(raw.platform)
+        ? raw.platform
+        : detectSocialPlatform(parsedUrl);
+      const stopId = typeof raw.stopId === 'string' && STOP_ID_REGEX.test(raw.stopId)
+        ? raw.stopId
+        : 'general';
+      const fallbackTitle = (PLATFORM_META[platform] || PLATFORM_META.web).defaultTitle;
+      const cleanTitle = (typeof raw.title === 'string' ? raw.title.trim() : '').slice(0, 120) || fallbackTitle;
+      const thumb = sanitizeThumbUrl(raw.thumb || '');
+      const createdAt = Number.isInteger(raw.createdAt) && raw.createdAt > 0
+        ? raw.createdAt
+        : Math.floor(Date.now());
+      return { id, url, title: cleanTitle, stopId, platform, thumb, createdAt };
+    }
+
+    function buildLinkCloudPayload(link) {
+      return {
+        url: link.url,
+        title: link.title,
+        stopId: link.stopId,
+        platform: link.platform,
+        thumb: link.thumb,
+        createdAt: link.createdAt
+      };
+    }
+
+    function generateLinkId() {
+      const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+      const bytes = new Uint8Array(12);
+      crypto.getRandomValues(bytes);
+      let suffix = '';
+      for (let i = 0; i < bytes.length; i++) {
+        suffix += chars[bytes[i] % chars.length];
+      }
+      return `lnk_${suffix}`;
+    }
+
+    function loadSavedLinks() {
+      try {
+        const raw = localStorage.getItem(SAVED_LINKS_STORAGE_KEY);
+        if (!raw) {
+          state.savedLinks = [];
+          return;
+        }
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) {
+          state.savedLinks = [];
+          return;
+        }
+        state.savedLinks = parsed
+          .map(sanitizeLinkRecord)
+          .filter(Boolean)
+          .sort((a, b) => b.createdAt - a.createdAt);
+      } catch (e) {
+        console.error('Could not load saved social links:', e);
+        state.savedLinks = [];
+      }
+    }
+
+    function saveSavedLinksLocal() {
+      try {
+        localStorage.setItem(SAVED_LINKS_STORAGE_KEY, JSON.stringify(state.savedLinks));
+      } catch (e) {
+        console.error('Could not save social links locally:', e);
+      }
+    }
+
+    function applySavedLinksFromCloud(linksArray) {
+      state.savedLinks = linksArray
+        .map(sanitizeLinkRecord)
+        .filter(Boolean)
+        .sort((a, b) => b.createdAt - a.createdAt);
+      saveSavedLinksLocal();
+      updateSavedPostsBadge();
+      renderSocialManageList();
+      if (state.activeTab === 'itinerary') {
+        renderItinerary();
+      }
+    }
+
+    async function pushAllSavedLinksToCloud() {
+      if (!cloudSync.tripId || !cloudSync.db || !cloudSync.fs) return;
+      try {
+        for (const link of state.savedLinks) {
+          await cloudSync.fs.setDoc(
+            cloudSync.fs.doc(cloudSync.db, 'trips', cloudSync.tripId, 'links', link.id),
+            buildLinkCloudPayload(link)
+          );
+        }
+      } catch (err) {
+        console.error('Could not push saved links to cloud:', err);
+      }
+    }
+
+    async function fetchJsonWithTimeout(endpoint, timeoutMs = 3200) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const resp = await fetch(endpoint, { signal: controller.signal });
+        if (!resp.ok) return null;
+        return await resp.json();
+      } catch (e) {
+        return null;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function resolveLinkPreview(urlObj, platform) {
+      const rawUrl = urlObj.href;
+      let thumb = '';
+      let title = '';
+
+      if (platform === 'youtube') {
+        const ytId = extractYouTubeId(urlObj);
+        if (ytId) {
+          thumb = `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`;
+        }
+        const meta = await fetchJsonWithTimeout(`https://noembed.com/embed?url=${encodeURIComponent(rawUrl)}`);
+        if (meta && typeof meta.title === 'string' && meta.title.trim()) {
+          title = meta.title.trim();
+        }
+        return { thumb, title };
+      }
+
+      if (platform === 'tiktok') {
+        const tt = await fetchJsonWithTimeout(`https://www.tiktok.com/oembed?url=${encodeURIComponent(rawUrl)}`);
+        if (tt) {
+          if (typeof tt.thumbnail_url === 'string') thumb = sanitizeThumbUrl(tt.thumbnail_url);
+          if (typeof tt.title === 'string' && tt.title.trim()) title = tt.title.trim();
+        }
+        if (!thumb || !title) {
+          const fb = await fetchJsonWithTimeout(`https://noembed.com/embed?url=${encodeURIComponent(rawUrl)}`);
+          if (fb) {
+            if (!thumb && typeof fb.thumbnail_url === 'string') thumb = sanitizeThumbUrl(fb.thumbnail_url);
+            if (!title && typeof fb.title === 'string' && fb.title.trim()) title = fb.title.trim();
+          }
+        }
+        return { thumb, title };
+      }
+
+      // Generic oEmbed lookup (works for Vimeo, Reddit, Flickr, etc.; gracefully returns empty for IG/FB/X)
+      const generic = await fetchJsonWithTimeout(`https://noembed.com/embed?url=${encodeURIComponent(rawUrl)}`);
+      if (generic) {
+        if (typeof generic.thumbnail_url === 'string') thumb = sanitizeThumbUrl(generic.thumbnail_url);
+        if (typeof generic.title === 'string' && generic.title.trim()) title = generic.title.trim();
+      }
+      return { thumb, title };
+    }
+
+    function getStopDirectory() {
+      const map = new Map();
+      map.set('general', { id: 'general', day: null, plan: null, shortLabel: 'General / Trip Inspiration' });
+
+      const groups = [];
+      for (let d = 1; d <= 5; d++) {
+        const stops = ITINERARY_STOPS.filter(s => s.day === d);
+        if (!stops.length) continue;
+        const groupLabel = stops[0].dayHeader;
+        const options = stops.map(s => {
+          const shortTitle = s.title.replace(/\s*\([^)]*\)\s*/g, ' ').trim();
+          const info = { id: s.id, day: String(d), plan: null, shortLabel: `Day ${d} • ${shortTitle}` };
+          map.set(s.id, info);
+          return { id: s.id, label: `${s.time.split('–')[0].trim()} — ${s.title}` };
+        });
+        groups.push({ label: groupLabel, options });
+      }
+
+      const sharedIds = new Set(DAY6_SHARED_DEPARTURE_STOPS.map(s => s.id));
+      const d6aUnique = DAY6_PLAN_DATA.A.stops.filter(s => !sharedIds.has(s.id));
+      const d6bUnique = DAY6_PLAN_DATA.B.stops.filter(s => !sharedIds.has(s.id));
+
+      groups.push({
+        label: 'Day 6 (Dec 10) — Plan A (1:00 PM Checkout)',
+        options: d6aUnique.map(s => {
+          const shortTitle = s.title.replace(/\s*\([^)]*\)\s*/g, ' ').trim();
+          map.set(s.id, { id: s.id, day: '6', plan: 'A', shortLabel: `Day 6A • ${shortTitle}` });
+          return { id: s.id, label: `${s.time.split('–')[0].trim()} — ${s.title}` };
+        })
+      });
+
+      groups.push({
+        label: 'Day 6 (Dec 10) — Plan B (3:00 PM Late Checkout)',
+        options: d6bUnique.map(s => {
+          const shortTitle = s.title.replace(/\s*\([^)]*\)\s*/g, ' ').trim();
+          map.set(s.id, { id: s.id, day: '6', plan: 'B', shortLabel: `Day 6B • ${shortTitle}` });
+          return { id: s.id, label: `${s.time.split('–')[0].trim()} — ${s.title}` };
+        })
+      });
+
+      groups.push({
+        label: 'Day 6 (Dec 10) — Airport Departure (Both Plans)',
+        options: DAY6_SHARED_DEPARTURE_STOPS.map(s => {
+          const shortTitle = s.title.replace(/\s*\([^)]*\)\s*/g, ' ').trim();
+          map.set(s.id, { id: s.id, day: '6', plan: null, shortLabel: `Day 6 • ${shortTitle}` });
+          return { id: s.id, label: `${s.time.split('–')[0].trim()} — ${s.title}` };
+        })
+      });
+
+      return { map, groups };
+    }
+
+    const STOP_DIRECTORY = getStopDirectory();
+
+    function populateSocialStopSelect() {
+      const sel = document.getElementById('socialStopSelect');
+      if (!sel || sel.options.length > 0) return;
+
+      const genOpt = document.createElement('option');
+      genOpt.value = 'general';
+      genOpt.textContent = '✨ General / Trip Inspiration (Not linked to one stop)';
+      sel.appendChild(genOpt);
+
+      STOP_DIRECTORY.groups.forEach(g => {
+        const og = document.createElement('optgroup');
+        og.label = g.label;
+        g.options.forEach(o => {
+          const opt = document.createElement('option');
+          opt.value = o.id;
+          opt.textContent = o.label;
+          og.appendChild(opt);
+        });
+        sel.appendChild(og);
+      });
+    }
+
+    function updateSavedPostsBadge() {
+      const count = state.savedLinks.length;
+      const badge = document.getElementById('savedPostsCount');
+      const modalBadge = document.getElementById('socialManageCount');
+      if (badge) badge.textContent = String(count);
+      if (modalBadge) modalBadge.textContent = String(count);
+    }
+
+    function renderSocialCard(link) {
+      const meta = PLATFORM_META[link.platform] || PLATFORM_META.web;
+      const safeUrl = escapeHtml(link.url);
+      const safeTitle = escapeHtml(link.title);
+      const safeDomain = escapeHtml(extractDomain(link.url));
+      const safeId = escapeHtml(link.id);
+      const thumbImg = link.thumb
+        ? `<img src="${escapeHtml(link.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" />`
+        : '';
+
+      return `
+        <div class="social-card">
+          <button
+            type="button"
+            class="social-delete-btn"
+            onclick="deleteSocialLink('${safeId}')"
+            aria-label="Remove saved post: ${safeTitle}"
+            title="Remove post"
+          >✕</button>
+          <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="social-thumb-link">
+            <div class="social-thumb platform-${link.platform}">
+              <div class="social-thumb-fallback" aria-hidden="true">
+                <span class="social-thumb-fallback-icon">${meta.icon}</span>
+                <span class="social-thumb-fallback-label">${meta.label}</span>
+              </div>
+              ${thumbImg}
+              <span class="social-platform-badge">${meta.badge}</span>
+              <span class="social-watch-pill">Watch ↗</span>
+            </div>
+            <div class="social-card-body">
+              <div class="social-card-title">${safeTitle}</div>
+              <div class="social-card-domain">${safeDomain}</div>
+            </div>
+          </a>
+        </div>
+      `;
+    }
+
+    function renderStopSocialSection(stopId) {
+      const links = state.savedLinks.filter(l => l.stopId === stopId);
+      if (links.length === 0) return '';
+      return `
+        <div class="stop-social-section">
+          <div class="stop-social-header">
+            <span class="stop-social-title">🎬 Saved Posts (${links.length})</span>
+            <button type="button" class="btn-social-inline-add" onclick="openSocialModal('${escapeHtml(stopId)}')">+ Add</button>
+          </div>
+          <div class="social-strip">
+            ${links.map(renderSocialCard).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderGeneralSocialSection() {
+      const generalLinks = state.savedLinks.filter(l => l.stopId === 'general');
+      if (generalLinks.length === 0) return '';
+      return `
+        <details open class="essentials-card general-social-card">
+          <summary>
+            <span>🎬 General Saved Posts &amp; Inspiration (${generalLinks.length})</span>
+            <span class="summary-toggle-hint">Tap to toggle</span>
+          </summary>
+          <div class="general-social-body">
+            <div class="social-strip">
+              ${generalLinks.map(renderSocialCard).join('')}
+            </div>
+          </div>
+        </details>
+      `;
+    }
+
+    function renderSocialManageList() {
+      const listEl = document.getElementById('socialManageList');
+      if (!listEl) return;
+      updateSavedPostsBadge();
+
+      if (state.savedLinks.length === 0) {
+        listEl.innerHTML = `<div class="social-manage-empty">No saved posts yet. Paste any Instagram, TikTok, or YouTube link above to pin it under a place!</div>`;
+        return;
+      }
+
+      listEl.innerHTML = state.savedLinks.map(link => {
+        const meta = PLATFORM_META[link.platform] || PLATFORM_META.web;
+        const placeInfo = STOP_DIRECTORY.map.get(link.stopId) || { shortLabel: 'General / Trip Inspiration', day: null };
+        const safeUrl = escapeHtml(link.url);
+        const safeTitle = escapeHtml(link.title);
+        const safeId = escapeHtml(link.id);
+        const safePlace = escapeHtml(placeInfo.shortLabel);
+        const thumbImg = link.thumb
+          ? `<img src="${escapeHtml(link.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" />`
+          : '';
+
+        return `
+          <div class="social-manage-item">
+            <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="social-manage-thumb platform-${link.platform}" aria-label="Open ${safeTitle}">
+              <span aria-hidden="true">${meta.icon}</span>
+              ${thumbImg}
+            </a>
+            <div class="social-manage-meta">
+              <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="social-manage-title">${safeTitle}</a>
+              <button type="button" class="social-manage-place-btn" onclick="jumpToStopDay('${escapeHtml(link.stopId)}')">${safePlace}</button>
+            </div>
+            <button type="button" class="social-manage-del" onclick="deleteSocialLink('${safeId}')">Remove</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openSocialModal(prefillStopId = null) {
+      const dialog = document.getElementById('socialDialog');
+      if (!dialog) return;
+      populateSocialStopSelect();
+
+      const sel = document.getElementById('socialStopSelect');
+      const statusEl = document.getElementById('socialFormStatus');
+      if (sel) {
+        if (prefillStopId && STOP_DIRECTORY.map.has(prefillStopId)) {
+          sel.value = prefillStopId;
+        } else {
+          sel.value = 'general';
+        }
+      }
+      if (statusEl) {
+        statusEl.textContent = '';
+        statusEl.className = 'sync-status-msg';
+      }
+      renderSocialManageList();
+      dialog.showModal();
+    }
+
+    function jumpToStopDay(stopId) {
+      const dialog = document.getElementById('socialDialog');
+      const info = STOP_DIRECTORY.map.get(stopId);
+      if (dialog && dialog.open) dialog.close();
+      if (!info) return;
+      switchTab('itinerary');
+      if (info.day) {
+        state.selectedDay = info.day;
+        if (info.day === '6' && (info.plan === 'A' || info.plan === 'B')) {
+          state.day6Plan = info.plan;
+          saveProgress();
+        }
+        syncDayPills();
+        renderItinerary();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    async function addSocialLink({ rawUrl, customTitle, stopId, customThumb }) {
+      const statusEl = document.getElementById('socialFormStatus');
+      const saveBtn = document.getElementById('socialSaveBtn');
+      const setFormMsg = (msg, cls = '') => {
+        if (!statusEl) return;
+        statusEl.textContent = msg;
+        statusEl.className = 'sync-status-msg' + (cls ? ` ${cls}` : '');
+      };
+
+      const trimmedUrl = (rawUrl || '').trim();
+      if (trimmedUrl.length < 10 || trimmedUrl.length > 500 || /\s/.test(trimmedUrl)) {
+        setFormMsg('Please paste a valid http:// or https:// link (10–500 characters, no spaces).', 'error');
+        return false;
+      }
+
+      let urlObj;
+      try {
+        urlObj = new URL(trimmedUrl);
+        if (urlObj.protocol !== 'http:' && urlObj.protocol !== 'https:') {
+          throw new Error('Unsupported protocol');
+        }
+      } catch (e) {
+        setFormMsg('Invalid URL. Make sure it starts with https:// or http://.', 'error');
+        return false;
+      }
+
+      const trimmedCustomThumb = (customThumb || '').trim();
+      let finalThumb = '';
+      if (trimmedCustomThumb) {
+        finalThumb = sanitizeThumbUrl(trimmedCustomThumb);
+        if (!finalThumb) {
+          setFormMsg('Custom thumbnail must be a valid https:// image URL (under 500 chars).', 'error');
+          return false;
+        }
+      }
+
+      const platform = detectSocialPlatform(urlObj);
+      const validStopId = STOP_ID_REGEX.test(stopId) ? stopId : 'general';
+
+      if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.textContent = 'Fetching preview…';
+      }
+      setFormMsg('Checking thumbnail & post title…');
+
+      let autoMeta = { thumb: '', title: '' };
+      try {
+        autoMeta = await resolveLinkPreview(urlObj, platform);
+      } catch (e) {
+        autoMeta = { thumb: '', title: '' };
+      }
+
+      const meta = PLATFORM_META[platform] || PLATFORM_META.web;
+      const finalTitle = ((customTitle || '').trim() || autoMeta.title || `${meta.defaultTitle} (${extractDomain(trimmedUrl)})`).slice(0, 120);
+      if (!finalThumb) {
+        finalThumb = autoMeta.thumb || '';
+      }
+
+      const record = sanitizeLinkRecord({
+        id: generateLinkId(),
+        url: trimmedUrl,
+        title: finalTitle,
+        stopId: validStopId,
+        platform,
+        thumb: finalThumb,
+        createdAt: Math.floor(Date.now())
+      });
+
+      if (saveBtn) {
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'Save Post';
+      }
+
+      if (!record) {
+        setFormMsg('Could not validate this post link. Please check the URL and try again.', 'error');
+        return false;
+      }
+
+      state.savedLinks = [record, ...state.savedLinks];
+      saveSavedLinksLocal();
+      updateSavedPostsBadge();
+      renderSocialManageList();
+      if (state.activeTab === 'itinerary') {
+        renderItinerary();
+      }
+
+      if (cloudSync.tripId && cloudSync.db && cloudSync.fs) {
+        try {
+          await cloudSync.fs.setDoc(
+            cloudSync.fs.doc(cloudSync.db, 'trips', cloudSync.tripId, 'links', record.id),
+            buildLinkCloudPayload(record)
+          );
+          setFormMsg('Saved & synced across your devices!', 'success');
+        } catch (err) {
+          console.error('Could not sync new social link to Firestore:', err);
+          setFormMsg('Saved locally (cloud sync will retry when online).', 'success');
+        }
+      } else {
+        setFormMsg('Saved under that place! Connect Cloud Sync anytime to share across devices.', 'success');
+      }
+
+      return true;
+    }
+
+    async function deleteSocialLink(linkId) {
+      if (!LINK_ID_REGEX.test(linkId)) return;
+      state.savedLinks = state.savedLinks.filter(l => l.id !== linkId);
+      saveSavedLinksLocal();
+      updateSavedPostsBadge();
+      renderSocialManageList();
+      if (state.activeTab === 'itinerary') {
+        renderItinerary();
+      }
+
+      if (cloudSync.tripId && cloudSync.db && cloudSync.fs) {
+        try {
+          await cloudSync.fs.deleteDoc(
+            cloudSync.fs.doc(cloudSync.db, 'trips', cloudSync.tripId, 'links', linkId)
+          );
+        } catch (err) {
+          console.error('Could not delete social link from Firestore:', err);
+        }
+      }
+    }
+
+    function initSocialLinksUI() {
+      populateSocialStopSelect();
+      updateSavedPostsBadge();
+
+      const dialog = document.getElementById('socialDialog');
+      const form = document.getElementById('socialAddForm');
+      const urlInput = document.getElementById('socialUrlInput');
+      const stopSelect = document.getElementById('socialStopSelect');
+      const titleInput = document.getElementById('socialTitleInput');
+      const thumbInput = document.getElementById('socialThumbInput');
+      const advDetails = document.getElementById('socialAdvancedDetails');
+
+      if (dialog && !('closedBy' in HTMLDialogElement.prototype)) {
+        const outside = (e, d) => {
+          const r = d.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        let pressedOutside = false;
+        dialog.addEventListener('pointerdown', e => { pressedOutside = outside(e, dialog); });
+        dialog.addEventListener('pointerup', e => { if (pressedOutside && outside(e, dialog)) dialog.close(); });
+      }
+
+      if (dialog) {
+        dialog.addEventListener('close', () => {
+          dialog.returnValue = '';
+        });
+      }
+
+      if (form && urlInput && stopSelect) {
+        form.addEventListener('submit', async e => {
+          e.preventDefault();
+          const ok = await addSocialLink({
+            rawUrl: urlInput.value,
+            customTitle: titleInput ? titleInput.value : '',
+            stopId: stopSelect.value,
+            customThumb: thumbInput ? thumbInput.value : ''
+          });
+          if (ok) {
+            urlInput.value = '';
+            if (titleInput) titleInput.value = '';
+            if (thumbInput) thumbInput.value = '';
+            if (advDetails) advDetails.open = false;
+          }
+        });
+      }
+
+      window.addEventListener('storage', e => {
+        if (e.key === SAVED_LINKS_STORAGE_KEY) {
+          loadSavedLinks();
+          updateSavedPostsBadge();
+          renderSocialManageList();
+          if (state.activeTab === 'itinerary') renderItinerary();
+        }
+      });
     }
 
     function updateProgressUI() {
@@ -4573,6 +5870,9 @@
               <div class="stop-actions-row">
                 ${mapButtonsHTML}
                 ${dwJumpHTML}
+                <button type="button" onclick="openSocialModal('${stop.id}')" class="btn-add-social">
+                  🔖 + Post
+                </button>
               </div>
             </div>
             <button
@@ -4584,6 +5884,7 @@
               ${isVisited ? '✓ Visited' : 'Mark as Visited'}
             </button>
           </div>
+          ${renderStopSocialSection(stop.id)}
           ${bottomSectionHTML}
         </article>
       `;
@@ -4747,6 +6048,7 @@
             ${panelsHTML}
           </div>
         </div>
+        ${renderGeneralSocialSection()}
         ${renderDayNavFooter('6')}
       `;
 
@@ -4804,6 +6106,7 @@
         </div>
         ${day5RouteBanner}
         <div class="stops-stack">${cardsHTML}</div>
+        ${renderGeneralSocialSection()}
         ${renderDayNavFooter(state.selectedDay)}
       `;
     }
@@ -5022,11 +6325,13 @@
     document.addEventListener('DOMContentLoaded', () => {
       loadThemeState();
       loadProgress();
+      loadSavedLinks();
       updateProgressUI();
       syncDayPills();
       syncTypePills();
       renderItinerary();
       initPillScrollHints();
+      initSocialLinksUI();
       initCloudSyncUI();
 
       // Theme Toggle + Cross-Tab Sync
