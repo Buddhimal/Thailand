@@ -21,7 +21,7 @@ rules_version = '2';
 //
 // Collection: /trips/{tripId}
 // Document ID: 64-character lowercase hexadecimal SHA-256 digest (^[a-f0-9]{64}$)
-// Fields (all required; no extraneous fields allowed):
+// Fields (no extraneous fields allowed):
 //   - visitedStops: list<string> (required, max 40 items, each ^[a-zA-Z0-9_-]{1,32}$,
 //       joined length <= 1024 chars) - Itinerary stop IDs (e.g., "stop-1", "stop-d6a-1")
 //   - visitedDW: list<int> (required, max 50 items, each integer in 1..50)
@@ -29,6 +29,7 @@ rules_version = '2';
 //   - checkedPretrip: list<string> (required, max 30 items, each ^[a-zA-Z0-9_-]{1,32}$,
 //       joined length <= 768 chars) - Pre-trip checklist IDs (e.g., "pre-1")
 //   - day6Plan: string (required, enum: "A" | "B") - Selected Day 6 checkout plan
+//   - theme: string (optional, enum: "system" | "light" | "dark") - Synced color theme preference
 //   - updatedAt: timestamp (required, must equal request.time via serverTimestamp())
 //
 // ===============================================================
@@ -93,16 +94,25 @@ service cloud.firestore {
         'visitedDW',
         'checkedPretrip',
         'day6Plan',
+        'theme',
+        'updatedAt'
+      ];
+      let requiredFields = [
+        'visitedStops',
+        'visitedDW',
+        'checkedPretrip',
+        'day6Plan',
         'updatedAt'
       ];
 
       return hasOnlyAllowedFields(data, allowedFields) &&
-        hasRequiredFields(data, allowedFields) &&
+        hasRequiredFields(data, requiredFields) &&
         isValidStringIdList(data.visitedStops, 40, 1024) &&
         isValidDreamWorldList(data.visitedDW) &&
         isValidStringIdList(data.checkedPretrip, 30, 768) &&
         data.day6Plan is string &&
         data.day6Plan in ['A', 'B'] &&
+        (!('theme' in data) || (data.theme is string && data.theme in ['system', 'light', 'dark'])) &&
         data.updatedAt is timestamp &&
         data.updatedAt == request.time;
     }

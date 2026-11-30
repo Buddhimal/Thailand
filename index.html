@@ -2733,7 +2733,7 @@
       </div>
 
       <p class="sync-dialog-desc">
-        Enter the same secret <strong>Trip Code</strong> on your phone, laptop, or travel partner’s phone to sync checkmarks and your Day 6 plan in real time — including automatic offline queuing.
+        Enter the same secret <strong>Trip Code</strong> on your phone, laptop, or travel partner’s phone to sync checkmarks, dark/light theme, and your Day 6 plan in real time — including automatic offline queuing.
       </p>
 
       <!-- Disconnected Form -->
@@ -3606,6 +3606,7 @@
       activeTab: 'itinerary',
       selectedDay: TODAY_TRIP_DAY || '1',
       day6Plan: 'A',
+      theme: 'system',
       typeFilter: 'all',
       dwZone: 'all',
       dwUnvisitedOnly: false,
@@ -3792,6 +3793,7 @@
           .filter(id => typeof id === 'string' && /^[a-zA-Z0-9_-]{1,32}$/.test(id))
           .slice(0, 30),
         day6Plan: state.day6Plan === 'B' ? 'B' : 'A',
+        theme: (state.theme === 'light' || state.theme === 'dark') ? state.theme : 'system',
         updatedAt: serverTimestampFn()
       };
     }
@@ -3845,6 +3847,9 @@
       state.visitedDW = nextDW;
       state.checkedPretrip = nextPretrip;
       state.day6Plan = nextPlan;
+      if (data.theme === 'light' || data.theme === 'dark' || data.theme === 'system') {
+        applyThemePreference(data.theme);
+      }
 
       saveProgress({ skipCloud: true });
       updateProgressUI();
@@ -3903,16 +3908,23 @@
             const mergedDW = new Set([...(remote.visitedDW || []).map(Number), ...state.visitedDW]);
             const mergedPretrip = new Set([...(remote.checkedPretrip || []), ...state.checkedPretrip]);
             const mergedPlan = (remote.day6Plan === 'A' || remote.day6Plan === 'B') ? remote.day6Plan : state.day6Plan;
+            const remoteTheme = (remote.theme === 'light' || remote.theme === 'dark' || remote.theme === 'system')
+              ? remote.theme
+              : null;
 
             const needsPush =
               mergedStops.size !== (remote.visitedStops || []).length ||
               mergedDW.size !== (remote.visitedDW || []).length ||
-              mergedPretrip.size !== (remote.checkedPretrip || []).length;
+              mergedPretrip.size !== (remote.checkedPretrip || []).length ||
+              remoteTheme === null;
 
             state.visitedStops = mergedStops;
             state.visitedDW = mergedDW;
             state.checkedPretrip = mergedPretrip;
             state.day6Plan = mergedPlan;
+            if (remoteTheme !== null) {
+              applyThemePreference(remoteTheme);
+            }
             saveProgress({ skipCloud: true });
             updateProgressUI();
             renderCurrentView();
@@ -4097,6 +4109,31 @@
       meta.content = (value === 'light' || value === 'dark') ? value : 'light dark';
     }
 
+    function applyThemePreference(themeValue) {
+      if (themeValue === 'light' || themeValue === 'dark') {
+        state.theme = themeValue;
+        try {
+          localStorage.setItem(THEME_STORAGE_KEY, themeValue);
+        } catch (e) { }
+        applyColorSchemeMeta(themeValue);
+      } else {
+        state.theme = 'system';
+        try {
+          localStorage.removeItem(THEME_STORAGE_KEY);
+        } catch (e) { }
+        applyColorSchemeMeta(null);
+      }
+    }
+
+    function loadThemeState() {
+      try {
+        const stored = localStorage.getItem(THEME_STORAGE_KEY);
+        state.theme = (stored === 'light' || stored === 'dark') ? stored : 'system';
+      } catch (e) {
+        state.theme = 'system';
+      }
+    }
+
     function toggleColorScheme() {
       const systemScheme = DARK_MEDIA.matches ? 'dark' : 'light';
       let stored = null;
@@ -4107,16 +4144,14 @@
       const currentRendered = (stored === 'light' || stored === 'dark') ? stored : systemScheme;
       const target = currentRendered === 'dark' ? 'light' : 'dark';
 
-      try {
-        if (target === systemScheme) {
-          localStorage.removeItem(THEME_STORAGE_KEY);
-          applyColorSchemeMeta(null);
-        } else {
-          localStorage.setItem(THEME_STORAGE_KEY, target);
-          applyColorSchemeMeta(target);
-        }
-      } catch (e) {
-        applyColorSchemeMeta(target);
+      if (cloudSync.docRef) {
+        // When synced across devices, explicitly store light/dark so all devices match
+        applyThemePreference(target);
+        pushProgressToCloud();
+      } else if (target === systemScheme) {
+        applyThemePreference('system');
+      } else {
+        applyThemePreference(target);
       }
     }
 
@@ -4753,6 +4788,7 @@
     // 8. INITIALIZATION
     // -----------------------------------------------------------------------
     document.addEventListener('DOMContentLoaded', () => {
+      loadThemeState();
       loadProgress();
       updateProgressUI();
       syncDayPills();
@@ -4768,6 +4804,7 @@
       }
       window.addEventListener('storage', e => {
         if (e.key === THEME_STORAGE_KEY) {
+          state.theme = (e.newValue === 'light' || e.newValue === 'dark') ? e.newValue : 'system';
           applyColorSchemeMeta(e.newValue);
         }
       });
