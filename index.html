@@ -2566,6 +2566,38 @@
       background: var(--primary-soft-hover);
     }
 
+    .social-quick-actions {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .btn-social-clear {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--danger-border);
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-social-clear:hover {
+      background: var(--danger-bg-hover);
+    }
+
+    .social-manage-heading-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
     .btn-add-social {
       display: inline-flex;
       align-items: center;
@@ -3011,6 +3043,7 @@
     @media (pointer: coarse) {
       .btn-add-social,
       .btn-social-hub,
+      .btn-social-clear,
       .btn-social-inline-add,
       .social-manage-del {
         min-height: 44px;
@@ -3054,9 +3087,9 @@
 
       <!-- Inline Confirmation Box (No window.confirm) -->
       <div id="resetConfirmBox" class="reset-confirm-box" role="alert">
-        <span>Clear all Itinerary, Dream World, and Pre-Trip checkmarks?</span>
+        <span>Clear all Itinerary, Dream World, and Pre-Trip checkmarks? <strong>(Saved post links are kept.)</strong></span>
         <div class="reset-actions">
-          <button id="confirmResetYes" type="button" class="btn-confirm-yes">Yes, Reset All</button>
+          <button id="confirmResetYes" type="button" class="btn-confirm-yes">Yes, Reset Checkmarks</button>
           <button id="confirmResetNo" type="button" class="btn-confirm-no">Cancel</button>
         </div>
       </div>
@@ -3173,9 +3206,21 @@
             <span>Saved Social Posts</span>
             <span id="savedPostsCount" class="social-count-pill">0</span>
           </span>
-          <button type="button" id="openSocialHubBtn" class="btn-social-hub" onclick="openSocialModal()">
-            🔖 + Add / View Posts
-          </button>
+          <div class="social-quick-actions">
+            <button type="button" id="openSocialHubBtn" class="btn-social-hub" onclick="openSocialModal()">
+              🔖 + Add / View Posts
+            </button>
+            <button type="button" id="clearLinksTriggerBtn" class="btn-social-clear hidden">
+              Remove All Links
+            </button>
+          </div>
+        </div>
+        <div id="clearLinksConfirmBox" class="reset-confirm-box" role="alert">
+          <span>Remove all saved social media post links? <strong>(Checkmarks are kept.)</strong></span>
+          <div class="reset-actions">
+            <button id="confirmClearLinksYes" type="button" class="btn-confirm-yes">Yes, Remove Links</button>
+            <button id="confirmClearLinksNo" type="button" class="btn-confirm-no">Cancel</button>
+          </div>
         </div>
       </div>
 
@@ -3488,8 +3533,20 @@
 
       <div class="social-manage-wrap">
         <div class="social-manage-heading">
-          <span>All Saved Posts</span>
-          <span id="socialManageCount" class="social-count-pill">0</span>
+          <span class="social-manage-heading-left">
+            <span>All Saved Posts</span>
+            <span id="socialManageCount" class="social-count-pill">0</span>
+          </span>
+          <button type="button" id="modalClearLinksTriggerBtn" class="btn-social-clear hidden">
+            Remove All Links
+          </button>
+        </div>
+        <div id="modalClearLinksConfirmBox" class="reset-confirm-box" role="alert">
+          <span>Remove all saved social post links?</span>
+          <div class="reset-actions">
+            <button id="modalConfirmClearLinksYes" type="button" class="btn-confirm-yes">Yes, Remove All</button>
+            <button id="modalConfirmClearLinksNo" type="button" class="btn-confirm-no">Cancel</button>
+          </div>
         </div>
         <div id="socialManageList" class="social-manage-list"></div>
       </div>
@@ -5245,8 +5302,18 @@
       const count = state.savedLinks.length;
       const badge = document.getElementById('savedPostsCount');
       const modalBadge = document.getElementById('socialManageCount');
+      const clearBtn = document.getElementById('clearLinksTriggerBtn');
+      const modalClearBtn = document.getElementById('modalClearLinksTriggerBtn');
+      const clearBox = document.getElementById('clearLinksConfirmBox');
+      const modalClearBox = document.getElementById('modalClearLinksConfirmBox');
       if (badge) badge.textContent = String(count);
       if (modalBadge) modalBadge.textContent = String(count);
+      if (clearBtn) clearBtn.classList.toggle('hidden', count === 0);
+      if (modalClearBtn) modalClearBtn.classList.toggle('hidden', count === 0);
+      if (count === 0) {
+        if (clearBox) clearBox.classList.remove('active');
+        if (modalClearBox) modalClearBox.classList.remove('active');
+      }
     }
 
     function renderSocialCard(link) {
@@ -5523,6 +5590,36 @@
       }
     }
 
+    async function clearAllSocialLinks() {
+      const idsToDelete = state.savedLinks.map(l => l.id).filter(id => LINK_ID_REGEX.test(id));
+      state.savedLinks = [];
+      saveSavedLinksLocal();
+      updateSavedPostsBadge();
+      renderSocialManageList();
+      if (state.activeTab === 'itinerary') {
+        renderItinerary();
+      }
+
+      const clearBox = document.getElementById('clearLinksConfirmBox');
+      const modalClearBox = document.getElementById('modalClearLinksConfirmBox');
+      if (clearBox) clearBox.classList.remove('active');
+      if (modalClearBox) modalClearBox.classList.remove('active');
+
+      if (idsToDelete.length > 0 && cloudSync.tripId && cloudSync.db && cloudSync.fs) {
+        try {
+          await Promise.allSettled(
+            idsToDelete.map(id =>
+              cloudSync.fs.deleteDoc(
+                cloudSync.fs.doc(cloudSync.db, 'trips', cloudSync.tripId, 'links', id)
+              )
+            )
+          );
+        } catch (err) {
+          console.error('Could not clear all social links from Firestore:', err);
+        }
+      }
+    }
+
     function initSocialLinksUI() {
       populateSocialStopSelect();
       updateSavedPostsBadge();
@@ -5534,6 +5631,33 @@
       const titleInput = document.getElementById('socialTitleInput');
       const thumbInput = document.getElementById('socialThumbInput');
       const advDetails = document.getElementById('socialAdvancedDetails');
+      const clearBtn = document.getElementById('clearLinksTriggerBtn');
+      const clearBox = document.getElementById('clearLinksConfirmBox');
+      const clearYes = document.getElementById('confirmClearLinksYes');
+      const clearNo = document.getElementById('confirmClearLinksNo');
+      const modalClearBtn = document.getElementById('modalClearLinksTriggerBtn');
+      const modalClearBox = document.getElementById('modalClearLinksConfirmBox');
+      const modalClearYes = document.getElementById('modalConfirmClearLinksYes');
+      const modalClearNo = document.getElementById('modalConfirmClearLinksNo');
+
+      if (clearBtn && clearBox) {
+        clearBtn.addEventListener('click', () => clearBox.classList.toggle('active'));
+      }
+      if (clearNo && clearBox) {
+        clearNo.addEventListener('click', () => clearBox.classList.remove('active'));
+      }
+      if (clearYes) {
+        clearYes.addEventListener('click', () => clearAllSocialLinks());
+      }
+      if (modalClearBtn && modalClearBox) {
+        modalClearBtn.addEventListener('click', () => modalClearBox.classList.toggle('active'));
+      }
+      if (modalClearNo && modalClearBox) {
+        modalClearNo.addEventListener('click', () => modalClearBox.classList.remove('active'));
+      }
+      if (modalClearYes) {
+        modalClearYes.addEventListener('click', () => clearAllSocialLinks());
+      }
 
       if (dialog && !('closedBy' in HTMLDialogElement.prototype)) {
         const outside = (e, d) => {
@@ -5548,6 +5672,7 @@
       if (dialog) {
         dialog.addEventListener('close', () => {
           dialog.returnValue = '';
+          if (modalClearBox) modalClearBox.classList.remove('active');
         });
       }
 
