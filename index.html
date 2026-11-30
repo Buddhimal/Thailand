@@ -3,39 +3,348 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <script>
+    try {
+      const savedScheme = localStorage.getItem('color-scheme');
+      if (savedScheme === 'light' || savedScheme === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+      }
+    } catch (e) { }
+  </script>
   <title>Thailand Dec 2026 — Interactive Travel Plan &amp; Checklist</title>
   <style>
+    @property --fade-start {
+      syntax: "<length>";
+      inherits: false;
+      initial-value: 0px;
+    }
+
+    @property --fade-end {
+      syntax: "<length>";
+      inherits: false;
+      initial-value: 0px;
+    }
+
     :root {
-      --bg: #f4f6f9;
-      --surface: #ffffff;
-      --surface-alt: #f8fafc;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --text: #0f172a;
-      --text-muted: #475569;
-      --text-subtle: #64748b;
-      --primary: #0f766e;
-      --primary-hover: #115e59;
-      --primary-soft: #f0fdfa;
-      --primary-border: #99f6e4;
-      --accent-blue: #1d4ed8;
-      --accent-blue-soft: #eff6ff;
-      --accent-blue-border: #bfdbfe;
-      --success: #15803d;
-      --success-bg: #f0fdf4;
-      --success-border: #86efac;
-      --warn: #b45309;
-      --warn-bg: #fffbeb;
-      --warn-border: #fde68a;
-      --danger: #b91c1c;
-      --danger-bg: #fef2f2;
-      --danger-border: #fecaca;
+      color-scheme: light dark;
+      --target-size: 24px;
+
+      /* Light / Dark raw tokens */
+      --bg-light: #f4f6f9;
+      --bg-dark: #0b1120;
+      --surface-light: #ffffff;
+      --surface-dark: #111827;
+      --surface-alt-light: #f8fafc;
+      --surface-alt-dark: #1e293b;
+      --surface-hover-light: #eef2f6;
+      --surface-hover-dark: #283548;
+      --header-bg-light: rgba(255, 255, 255, 0.96);
+      --header-bg-dark: rgba(17, 24, 39, 0.94);
+      --border-light: #e2e8f0;
+      --border-dark: #2d3b4e;
+      --border-strong-light: #cbd5e1;
+      --border-strong-dark: #475569;
+      --row-border-light: #f1f5f9;
+      --row-border-dark: #1f2937;
+      --text-light: #0f172a;
+      --text-dark: #f1f5f9;
+      --text-muted-light: #475569;
+      --text-muted-dark: #cbd5e1;
+      --text-subtle-light: #64748b;
+      --text-subtle-dark: #94a3b8;
+      --inverted-bg-light: #0f172a;
+      --inverted-bg-dark: #14b8a6;
+      --inverted-text-light: #ffffff;
+      --inverted-text-dark: #042f2e;
+      --chip-bg-light: #f1f5f9;
+      --chip-bg-dark: #1e293b;
+      --chip-text-light: #1e293b;
+      --chip-text-dark: #e2e8f0;
+      --primary-light: #0f766e;
+      --primary-dark: #2dd4bf;
+      --primary-hover-light: #115e59;
+      --primary-hover-dark: #5eead4;
+      --primary-soft-light: #f0fdfa;
+      --primary-soft-dark: #0f2926;
+      --primary-soft-hover-light: #ccfbf1;
+      --primary-soft-hover-dark: #133a36;
+      --primary-border-light: #99f6e4;
+      --primary-border-dark: #115e59;
+      --primary-ink-light: #042f2e;
+      --primary-ink-dark: #ccfbf1;
+      --primary-body-light: #134e4a;
+      --primary-body-dark: #99f6e4;
+      --accent-blue-light: #1d4ed8;
+      --accent-blue-dark: #60a5fa;
+      --accent-blue-btn-light: #1d4ed8;
+      --accent-blue-btn-dark: #2563eb;
+      --accent-blue-btn-hover-light: #1e40af;
+      --accent-blue-btn-hover-dark: #3b82f6;
+      --accent-blue-soft-light: #eff6ff;
+      --accent-blue-soft-dark: #172554;
+      --accent-blue-soft-hover-light: #dbeafe;
+      --accent-blue-soft-hover-dark: #1e3a8a;
+      --accent-blue-border-light: #bfdbfe;
+      --accent-blue-border-dark: #1d4ed8;
+      --accent-blue-ink-light: #1e3a8a;
+      --accent-blue-ink-dark: #dbeafe;
+      --accent-blue-body-light: #1e40af;
+      --accent-blue-body-dark: #bfdbfe;
+      --success-light: #15803d;
+      --success-dark: #4ade80;
+      --success-bg-light: #f0fdf4;
+      --success-bg-dark: #0c2617;
+      --success-border-light: #86efac;
+      --success-border-dark: #166534;
+      --success-ink-light: #14532d;
+      --success-ink-dark: #bbf7d0;
+      --warn-light: #b45309;
+      --warn-dark: #fbbf24;
+      --warn-bg-light: #fffbeb;
+      --warn-bg-dark: #2c1e08;
+      --warn-border-light: #fde68a;
+      --warn-border-dark: #92400e;
+      --warn-ink-light: #78350f;
+      --warn-ink-dark: #fde68a;
+      --danger-light: #b91c1c;
+      --danger-dark: #f87171;
+      --danger-bg-light: #fef2f2;
+      --danger-bg-dark: #2e1114;
+      --danger-bg-hover-light: #fee2e2;
+      --danger-bg-hover-dark: #45161b;
+      --danger-border-light: #fecaca;
+      --danger-border-dark: #991b1b;
+      --danger-ink-light: #7f1d1d;
+      --danger-ink-dark: #fecaca;
+      --track-bg-light: #e2e8f0;
+      --track-bg-dark: #1e293b;
+      --shadow-sm-light: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-sm-dark: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md-light: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --shadow-md-dark: 0 4px 14px rgba(0, 0, 0, 0.45);
+
+      /* Default light values (fallback for browsers without light-dark()) */
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-alt: var(--surface-alt-light);
+      --surface-hover: var(--surface-hover-light);
+      --header-bg: var(--header-bg-light);
+      --border: var(--border-light);
+      --border-strong: var(--border-strong-light);
+      --row-border: var(--row-border-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --text-subtle: var(--text-subtle-light);
+      --inverted-bg: var(--inverted-bg-light);
+      --inverted-text: var(--inverted-text-light);
+      --chip-bg: var(--chip-bg-light);
+      --chip-text: var(--chip-text-light);
+      --primary: var(--primary-light);
+      --primary-hover: var(--primary-hover-light);
+      --primary-soft: var(--primary-soft-light);
+      --primary-soft-hover: var(--primary-soft-hover-light);
+      --primary-border: var(--primary-border-light);
+      --primary-ink: var(--primary-ink-light);
+      --primary-body: var(--primary-body-light);
+      --accent-blue: var(--accent-blue-light);
+      --accent-blue-btn: var(--accent-blue-btn-light);
+      --accent-blue-btn-hover: var(--accent-blue-btn-hover-light);
+      --accent-blue-soft: var(--accent-blue-soft-light);
+      --accent-blue-soft-hover: var(--accent-blue-soft-hover-light);
+      --accent-blue-border: var(--accent-blue-border-light);
+      --accent-blue-ink: var(--accent-blue-ink-light);
+      --accent-blue-body: var(--accent-blue-body-light);
+      --success: var(--success-light);
+      --success-bg: var(--success-bg-light);
+      --success-border: var(--success-border-light);
+      --success-ink: var(--success-ink-light);
+      --warn: var(--warn-light);
+      --warn-bg: var(--warn-bg-light);
+      --warn-border: var(--warn-border-light);
+      --warn-ink: var(--warn-ink-light);
+      --danger: var(--danger-light);
+      --danger-bg: var(--danger-bg-light);
+      --danger-bg-hover: var(--danger-bg-hover-light);
+      --danger-border: var(--danger-border-light);
+      --danger-ink: var(--danger-ink-light);
+      --track-bg: var(--track-bg-light);
+      --shadow-sm: var(--shadow-sm-light);
+      --shadow-md: var(--shadow-md-light);
+
       --radius-lg: 16px;
       --radius-md: 12px;
       --radius-sm: 8px;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+
+      accent-color: var(--primary);
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
+    }
+
+    /* Fallback for browsers without light-dark() */
+    @media (prefers-color-scheme: dark) {
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-alt: var(--surface-alt-dark);
+        --surface-hover: var(--surface-hover-dark);
+        --header-bg: var(--header-bg-dark);
+        --border: var(--border-dark);
+        --border-strong: var(--border-strong-dark);
+        --row-border: var(--row-border-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --text-subtle: var(--text-subtle-dark);
+        --inverted-bg: var(--inverted-bg-dark);
+        --inverted-text: var(--inverted-text-dark);
+        --chip-bg: var(--chip-bg-dark);
+        --chip-text: var(--chip-text-dark);
+        --primary: var(--primary-dark);
+        --primary-hover: var(--primary-hover-dark);
+        --primary-soft: var(--primary-soft-dark);
+        --primary-soft-hover: var(--primary-soft-hover-dark);
+        --primary-border: var(--primary-border-dark);
+        --primary-ink: var(--primary-ink-dark);
+        --primary-body: var(--primary-body-dark);
+        --accent-blue: var(--accent-blue-dark);
+        --accent-blue-btn: var(--accent-blue-btn-dark);
+        --accent-blue-btn-hover: var(--accent-blue-btn-hover-dark);
+        --accent-blue-soft: var(--accent-blue-soft-dark);
+        --accent-blue-soft-hover: var(--accent-blue-soft-hover-dark);
+        --accent-blue-border: var(--accent-blue-border-dark);
+        --accent-blue-ink: var(--accent-blue-ink-dark);
+        --accent-blue-body: var(--accent-blue-body-dark);
+        --success: var(--success-dark);
+        --success-bg: var(--success-bg-dark);
+        --success-border: var(--success-border-dark);
+        --success-ink: var(--success-ink-dark);
+        --warn: var(--warn-dark);
+        --warn-bg: var(--warn-bg-dark);
+        --warn-border: var(--warn-border-dark);
+        --warn-ink: var(--warn-ink-dark);
+        --danger: var(--danger-dark);
+        --danger-bg: var(--danger-bg-dark);
+        --danger-bg-hover: var(--danger-bg-hover-dark);
+        --danger-border: var(--danger-border-dark);
+        --danger-ink: var(--danger-ink-dark);
+        --track-bg: var(--track-bg-dark);
+        --shadow-sm: var(--shadow-sm-dark);
+        --shadow-md: var(--shadow-md-dark);
+      }
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+      --bg: var(--bg-dark);
+      --surface: var(--surface-dark);
+      --surface-alt: var(--surface-alt-dark);
+      --surface-hover: var(--surface-hover-dark);
+      --header-bg: var(--header-bg-dark);
+      --border: var(--border-dark);
+      --border-strong: var(--border-strong-dark);
+      --row-border: var(--row-border-dark);
+      --text: var(--text-dark);
+      --text-muted: var(--text-muted-dark);
+      --text-subtle: var(--text-subtle-dark);
+      --inverted-bg: var(--inverted-bg-dark);
+      --inverted-text: var(--inverted-text-dark);
+      --chip-bg: var(--chip-bg-dark);
+      --chip-text: var(--chip-text-dark);
+      --primary: var(--primary-dark);
+      --primary-hover: var(--primary-hover-dark);
+      --primary-soft: var(--primary-soft-dark);
+      --primary-soft-hover: var(--primary-soft-hover-dark);
+      --primary-border: var(--primary-border-dark);
+      --primary-ink: var(--primary-ink-dark);
+      --primary-body: var(--primary-body-dark);
+      --accent-blue: var(--accent-blue-dark);
+      --accent-blue-btn: var(--accent-blue-btn-dark);
+      --accent-blue-btn-hover: var(--accent-blue-btn-hover-dark);
+      --accent-blue-soft: var(--accent-blue-soft-dark);
+      --accent-blue-soft-hover: var(--accent-blue-soft-hover-dark);
+      --accent-blue-border: var(--accent-blue-border-dark);
+      --accent-blue-ink: var(--accent-blue-ink-dark);
+      --accent-blue-body: var(--accent-blue-body-dark);
+      --success: var(--success-dark);
+      --success-bg: var(--success-bg-dark);
+      --success-border: var(--success-border-dark);
+      --success-ink: var(--success-ink-dark);
+      --warn: var(--warn-dark);
+      --warn-bg: var(--warn-bg-dark);
+      --warn-border: var(--warn-border-dark);
+      --warn-ink: var(--warn-ink-dark);
+      --danger: var(--danger-dark);
+      --danger-bg: var(--danger-bg-dark);
+      --danger-bg-hover: var(--danger-bg-hover-dark);
+      --danger-border: var(--danger-border-dark);
+      --danger-ink: var(--danger-ink-dark);
+      --track-bg: var(--track-bg-dark);
+      --shadow-sm: var(--shadow-sm-dark);
+      --shadow-md: var(--shadow-md-dark);
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-alt: light-dark(var(--surface-alt-light), var(--surface-alt-dark));
+        --surface-hover: light-dark(var(--surface-hover-light), var(--surface-hover-dark));
+        --header-bg: light-dark(var(--header-bg-light), var(--header-bg-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+        --row-border: light-dark(var(--row-border-light), var(--row-border-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --text-subtle: light-dark(var(--text-subtle-light), var(--text-subtle-dark));
+        --inverted-bg: light-dark(var(--inverted-bg-light), var(--inverted-bg-dark));
+        --inverted-text: light-dark(var(--inverted-text-light), var(--inverted-text-dark));
+        --chip-bg: light-dark(var(--chip-bg-light), var(--chip-bg-dark));
+        --chip-text: light-dark(var(--chip-text-light), var(--chip-text-dark));
+        --primary: light-dark(var(--primary-light), var(--primary-dark));
+        --primary-hover: light-dark(var(--primary-hover-light), var(--primary-hover-dark));
+        --primary-soft: light-dark(var(--primary-soft-light), var(--primary-soft-dark));
+        --primary-soft-hover: light-dark(var(--primary-soft-hover-light), var(--primary-soft-hover-dark));
+        --primary-border: light-dark(var(--primary-border-light), var(--primary-border-dark));
+        --primary-ink: light-dark(var(--primary-ink-light), var(--primary-ink-dark));
+        --primary-body: light-dark(var(--primary-body-light), var(--primary-body-dark));
+        --accent-blue: light-dark(var(--accent-blue-light), var(--accent-blue-dark));
+        --accent-blue-btn: light-dark(var(--accent-blue-btn-light), var(--accent-blue-btn-dark));
+        --accent-blue-btn-hover: light-dark(var(--accent-blue-btn-hover-light), var(--accent-blue-btn-hover-dark));
+        --accent-blue-soft: light-dark(var(--accent-blue-soft-light), var(--accent-blue-soft-dark));
+        --accent-blue-soft-hover: light-dark(var(--accent-blue-soft-hover-light), var(--accent-blue-soft-hover-dark));
+        --accent-blue-border: light-dark(var(--accent-blue-border-light), var(--accent-blue-border-dark));
+        --accent-blue-ink: light-dark(var(--accent-blue-ink-light), var(--accent-blue-ink-dark));
+        --accent-blue-body: light-dark(var(--accent-blue-body-light), var(--accent-blue-body-dark));
+        --success: light-dark(var(--success-light), var(--success-dark));
+        --success-bg: light-dark(var(--success-bg-light), var(--success-bg-dark));
+        --success-border: light-dark(var(--success-border-light), var(--success-border-dark));
+        --success-ink: light-dark(var(--success-ink-light), var(--success-ink-dark));
+        --warn: light-dark(var(--warn-light), var(--warn-dark));
+        --warn-bg: light-dark(var(--warn-bg-light), var(--warn-bg-dark));
+        --warn-border: light-dark(var(--warn-border-light), var(--warn-border-dark));
+        --warn-ink: light-dark(var(--warn-ink-light), var(--warn-ink-dark));
+        --danger: light-dark(var(--danger-light), var(--danger-dark));
+        --danger-bg: light-dark(var(--danger-bg-light), var(--danger-bg-dark));
+        --danger-bg-hover: light-dark(var(--danger-bg-hover-light), var(--danger-bg-hover-dark));
+        --danger-border: light-dark(var(--danger-border-light), var(--danger-border-dark));
+        --danger-ink: light-dark(var(--danger-ink-light), var(--danger-ink-dark));
+        --track-bg: light-dark(var(--track-bg-light), var(--track-bg-dark));
+      }
+    }
+
+    @media (pointer: coarse) {
+      :root {
+        --target-size: 44px;
+      }
     }
 
     * {
@@ -47,14 +356,49 @@
     html {
       scroll-behavior: smooth;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-size: 16px;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
       -webkit-tap-highlight-color: transparent;
+      scroll-padding-top: calc(6.5rem + env(safe-area-inset-top, 0px));
+      scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    @media (min-width: 640px) {
+      html {
+        scroll-padding-bottom: 2rem;
+      }
     }
 
     body {
-      padding-bottom: 56px;
+      padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+      overflow-wrap: break-word;
+    }
+
+    @media (min-width: 640px) {
+      body {
+        padding-bottom: 56px;
+      }
+    }
+
+    h1,
+    h2,
+    h3 {
+      text-wrap: balance;
+    }
+
+    p,
+    li {
+      text-wrap: pretty;
+    }
+
+    :where(a, code) {
+      overflow-wrap: anywhere;
+    }
+
+    :where(button, [role="tab"], [role="button"], .btn-maps, .mini-map-link, summary) {
+      min-block-size: var(--target-size);
     }
 
     /* Sticky Top Header */
@@ -62,31 +406,43 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(255, 255, 255, 0.96);
+      background: var(--header-bg);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       box-shadow: var(--shadow-sm);
+      padding-top: env(safe-area-inset-top, 0px);
     }
 
     .container {
       max-width: 900px;
       margin: 0 auto;
-      padding: 0 14px;
+      padding-inline: max(14px, env(safe-area-inset-left, 0px)) max(14px, env(safe-area-inset-right, 0px));
     }
 
     .header-inner {
-      padding-top: 12px;
+      padding-top: 10px;
       padding-bottom: 10px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .header-top {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
       gap: 10px;
+    }
+
+    .header-title-group {
+      min-inline-size: 0;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .title-row {
@@ -97,46 +453,376 @@
     }
 
     .app-title {
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--text);
+      line-height: 1.2;
     }
 
-    .version-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 2px 9px;
-      border-radius: 999px;
-      background: #0f172a;
-      color: #ffffff;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
+    @media (min-width: 640px) {
+      .app-title {
+        font-size: 1.28rem;
+      }
     }
 
     .app-subtitle {
-      font-size: 0.78rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
       margin-top: 2px;
       font-weight: 500;
     }
 
+    @media (min-width: 640px) {
+      .app-subtitle {
+        font-size: 0.9rem;
+      }
+    }
+
+    /* Theme Toggle Button (2-state system-aware) */
+    .btn-theme {
+      flex-shrink: 0;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-theme:hover {
+      background: var(--surface-hover);
+    }
+
+    .btn-theme:focus-visible,
+    .btn-sync:focus-visible,
+    .btn-reset:focus-visible,
+    .main-tab-btn:focus-visible,
+    .day-pill:focus-visible,
+    .sub-pill:focus-visible,
+    .btn-visit:focus-visible,
+    .btn-maps:focus-visible,
+    .btn-dw-jump:focus-visible,
+    .pretrip-card:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .btn-theme .theme-label {
+      display: none;
+    }
+
+    @media (min-width: 440px) {
+      .btn-theme .theme-label {
+        display: inline;
+      }
+    }
+
+    .btn-sync {
+      flex-shrink: 0;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-sync:hover {
+      background: var(--surface-hover);
+    }
+
+    .btn-sync[data-status="synced"] {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    .btn-sync[data-status="syncing"] {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn);
+    }
+
+    .btn-sync[data-status="error"],
+    .btn-sync[data-status="offline"] {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--text-subtle);
+      flex-shrink: 0;
+    }
+
+    .btn-sync[data-status="synced"] .sync-dot {
+      background: #16a34a;
+    }
+
+    .btn-sync[data-status="syncing"] .sync-dot {
+      background: #d97706;
+    }
+
+    .btn-sync[data-status="error"] .sync-dot,
+    .btn-sync[data-status="offline"] .sync-dot {
+      background: #dc2626;
+    }
+
+    /* Native Modal Dialog for Cloud Sync */
+    dialog.sync-dialog {
+      margin: auto;
+      padding: 0;
+      width: min(440px, calc(100vw - 24px));
+      max-height: calc(100dvh - 32px);
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-md);
+    }
+
+    dialog.sync-dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog.sync-dialog::backdrop {
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(3px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .sync-dialog-inner {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sync-dialog-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sync-dialog-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .sync-dialog-close {
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sync-dialog-close:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+
+    .sync-dialog-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .sync-field-label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .sync-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .sync-input {
+      flex: 1 1 auto;
+      min-inline-size: 0;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 1rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .sync-input:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    .sync-btn-primary {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      border: none;
+      background: var(--primary);
+      color: var(--inverted-text);
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .sync-btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .sync-btn-primary:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .sync-btn-secondary {
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .sync-btn-secondary:hover {
+      background: var(--surface-hover);
+    }
+
+    .sync-btn-danger {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--danger-border);
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sync-btn-danger:hover {
+      background: var(--danger-bg-hover);
+    }
+
+    .sync-connected-box {
+      padding: 12px 13px;
+      border-radius: var(--radius-md);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sync-code-display {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--primary-ink);
+      word-break: break-all;
+    }
+
+    .sync-status-msg {
+      font-size: 0.86rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+
+    .sync-status-msg.error {
+      color: var(--danger);
+      font-weight: 600;
+    }
+
+    .sync-status-msg.success {
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .sync-actions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-theme .theme-opt-light {
+      display: none;
+    }
+
+    .btn-theme .theme-opt-dark {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .btn-theme .theme-opt-dark {
+        display: none;
+      }
+
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .btn-theme .theme-opt-light {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .btn-theme .theme-opt-dark {
+      display: none;
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .btn-theme .theme-opt-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
     .btn-reset {
       flex-shrink: 0;
-      padding: 6px 12px;
+      padding: 7px 12px;
       border-radius: 999px;
       border: 1px solid var(--danger-border);
       background: var(--danger-bg);
       color: var(--danger);
-      font-size: 0.75rem;
+      font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
       transition: background 0.15s ease;
     }
 
     .btn-reset:hover {
-      background: #fee2e2;
+      background: var(--danger-bg-hover);
     }
 
     /* Inline Reset Confirmation */
@@ -150,8 +836,8 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
-      font-size: 0.78rem;
-      color: #7f1d1d;
+      font-size: 0.9rem;
+      color: var(--danger-ink);
     }
 
     .reset-confirm-box.active {
@@ -160,27 +846,27 @@
 
     .reset-actions {
       display: flex;
-      gap: 6px;
+      gap: 8px;
     }
 
     .btn-confirm-yes {
-      padding: 5px 11px;
+      padding: 7px 13px;
       border-radius: var(--radius-sm);
       border: none;
-      background: var(--danger);
-      color: #fff;
-      font-size: 0.75rem;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
     }
 
     .btn-confirm-no {
-      padding: 5px 11px;
+      padding: 7px 13px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
-      background: #fff;
+      background: var(--surface);
       color: var(--text);
-      font-size: 0.75rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -189,18 +875,34 @@
     .stats-row {
       display: flex;
       align-items: center;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
       gap: 6px;
-      font-size: 0.72rem;
+      font-size: 0.8rem;
+    }
+
+    .stats-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .stats-row {
+        flex-wrap: wrap;
+        font-size: 0.84rem;
+      }
     }
 
     .stat-badge {
+      flex-shrink: 0;
       padding: 3px 9px;
       border-radius: 999px;
       font-weight: 700;
       border: 1px solid var(--border);
       background: var(--surface-alt);
       color: var(--text-muted);
+      white-space: nowrap;
     }
 
     .stat-badge.teal {
@@ -222,7 +924,9 @@
     }
 
     .pct-label {
+      flex-shrink: 0;
       margin-left: auto;
+      padding-left: 4px;
       font-weight: 800;
       color: var(--text-muted);
     }
@@ -230,7 +934,7 @@
     .progress-track {
       width: 100%;
       height: 6px;
-      background: #e2e8f0;
+      background: var(--track-bg);
       border-radius: 999px;
       overflow: hidden;
     }
@@ -243,42 +947,126 @@
       transition: width 0.3s ease;
     }
 
-    /* 4 Main Tabs */
-    .main-tabs {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
+    /* 4 Main Tabs: Fixed Thumb Bottom Bar on Mobile, Top Bar on Desktop */
+    .main-tabs-bar {
+      position: fixed;
+      inset-inline: 0;
+      inset-block-end: 0;
+      z-index: 60;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -2px 12px rgba(15, 23, 42, 0.08);
+      padding: 6px max(8px, env(safe-area-inset-right, 0px)) max(8px, env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px));
     }
 
-    @media (min-width: 640px) {
-      .main-tabs {
-        grid-template-columns: repeat(4, 1fr);
-      }
+    .main-tabs {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
     }
 
     .main-tab-btn {
-      padding: 8px 10px;
+      position: relative;
+      padding: 6px 4px 7px;
       border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
+      border: 1px solid transparent;
+      background: transparent;
       color: var(--text-muted);
-      font-size: 0.76rem;
-      font-weight: 600;
+      font-size: 0.78rem;
+      font-weight: 700;
       cursor: pointer;
       text-align: center;
-      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-block-size: 52px;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .main-tab-btn .tab-icon {
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+
+    .main-tab-btn .tab-label-full {
+      display: none;
+    }
+
+    .main-tab-btn .tab-label-short {
+      display: inline;
+      line-height: 1.15;
     }
 
     .main-tab-btn:hover {
-      background: #eef2f6;
+      background: var(--surface-hover);
       color: var(--text);
     }
 
-    .main-tab-btn.active {
-      background: #0f172a;
-      color: #ffffff;
-      border-color: #0f172a;
-      font-weight: 700;
+    .main-tab-btn[aria-selected="true"] {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+
+    .main-tab-btn[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: 0 10px auto;
+      border-block-start: 3px solid var(--primary);
+      border-radius: 999px;
+    }
+
+    @media (min-width: 640px) {
+      .main-tabs-bar {
+        position: static;
+        background: var(--surface);
+        backdrop-filter: none;
+        border-top: none;
+        border-bottom: 1px solid var(--border);
+        box-shadow: none;
+        padding: 10px 14px;
+      }
+
+      .main-tabs {
+        gap: 8px;
+      }
+
+      .main-tab-btn {
+        flex-direction: row;
+        gap: 6px;
+        padding: 10px 12px;
+        min-block-size: 42px;
+        font-size: 0.88rem;
+        border-color: var(--border);
+        background: var(--surface-alt);
+      }
+
+      .main-tab-btn .tab-icon {
+        font-size: 1rem;
+      }
+
+      .main-tab-btn .tab-label-full {
+        display: inline;
+      }
+
+      .main-tab-btn .tab-label-short {
+        display: none;
+      }
+
+      .main-tab-btn[aria-selected="true"] {
+        background: var(--inverted-bg);
+        color: var(--inverted-text);
+        border-color: var(--inverted-bg);
+      }
+
+      .main-tab-btn[aria-selected="true"]::after {
+        content: none;
+      }
     }
 
     /* Main Content */
@@ -304,12 +1092,13 @@
 
     details.essentials-card summary {
       list-style: none;
-      padding: 12px 16px;
+      padding: 13px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       cursor: pointer;
-      font-size: 0.82rem;
+      font-size: 0.95rem;
       font-weight: 700;
       color: var(--text);
       user-select: none;
@@ -320,9 +1109,10 @@
     }
 
     .summary-toggle-hint {
-      font-size: 0.74rem;
+      font-size: 0.84rem;
       color: var(--primary);
       font-weight: 600;
+      flex-shrink: 0;
     }
 
     .essentials-grid {
@@ -331,7 +1121,7 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 10px;
-      font-size: 0.78rem;
+      font-size: 0.9rem;
       color: var(--text-muted);
     }
 
@@ -345,15 +1135,15 @@
       background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 10px 12px;
+      padding: 11px 13px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
     }
 
     .essentials-box strong.box-heading {
       color: var(--text);
-      font-size: 0.8rem;
+      font-size: 0.94rem;
       margin-bottom: 2px;
     }
 
@@ -372,11 +1162,49 @@
     .pill-strip {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       overflow-x: auto;
       scrollbar-width: none;
       -ms-overflow-style: none;
-      padding-bottom: 2px;
+      scroll-snap-type: inline proximity;
+      scroll-padding-inline: 2.25rem;
+      padding: 4px 3px;
+      --fade-size: 2.25rem;
+      --fade-dir: right;
+      --fade-start-pos: 0;
+      --fade-end-pos: 100%;
+      mask:
+        linear-gradient(black, black) no-clip subtract,
+        linear-gradient(to var(--fade-dir), black, transparent) var(--fade-start-pos) 0 / var(--fade-start) 100% no-repeat no-clip,
+        linear-gradient(to var(--fade-dir), transparent, black) var(--fade-end-pos) 0 / var(--fade-end) 100% no-repeat no-clip;
+      animation: reveal-fade-start linear both, hide-fade-end linear both;
+      animation-timeline: scroll(self inline);
+      animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
+      transition: --fade-start 0.2s, --fade-end 0.2s;
+    }
+
+    .pill-strip.more-start {
+      --fade-start: var(--fade-size);
+    }
+
+    .pill-strip.more-end {
+      --fade-end: var(--fade-size);
+    }
+
+    @keyframes reveal-fade-start {
+      to {
+        --fade-start: var(--fade-size);
+      }
+    }
+
+    @keyframes hide-fade-end {
+      from {
+        --fade-end: var(--fade-size);
+      }
+    }
+
+    .pill-strip>* {
+      scroll-snap-align: start;
     }
 
     .pill-strip::-webkit-scrollbar {
@@ -389,23 +1217,24 @@
     }
 
     .day-pill {
+      position: relative;
       flex-shrink: 0;
-      padding: 7px 13px;
+      padding: 9px 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface-alt);
       color: var(--text-muted);
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.9rem;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: all 0.15s ease;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
     .day-pill:hover {
-      background: #e2e8f0;
+      background: var(--surface-hover);
       color: var(--text);
     }
 
@@ -415,49 +1244,50 @@
       color: var(--primary);
     }
 
-    .day-pill.active {
-      background: #0f172a;
-      border-color: #0f172a;
-      color: #ffffff;
-      font-weight: 700;
+    .day-pill[aria-selected="true"] {
+      background: var(--inverted-bg);
+      border-color: var(--inverted-bg);
+      color: var(--inverted-text);
     }
 
     .today-tag {
-      padding: 1px 6px;
+      padding: 2px 7px;
       border-radius: 999px;
-      font-size: 0.65rem;
+      font-size: 0.75rem;
       font-weight: 800;
       text-transform: uppercase;
       background: var(--primary);
-      color: #fff;
+      color: var(--inverted-text);
     }
 
-    .day-pill.active .today-tag {
-      background: #2dd4bf;
-      color: #042f2e;
+    .day-pill[aria-selected="true"] .today-tag {
+      background: var(--surface);
+      color: var(--text);
     }
 
     .sub-pill {
       flex-shrink: 0;
-      padding: 5px 11px;
+      padding: 7px 12px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       background: var(--surface-alt);
       color: var(--text-muted);
-      font-size: 0.74rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
     .sub-pill:hover {
-      background: #e2e8f0;
+      background: var(--surface-hover);
+      color: var(--text);
     }
 
-    .sub-pill.active {
+    .sub-pill.active,
+    .sub-pill[aria-pressed="true"] {
       background: var(--primary);
       border-color: var(--primary);
-      color: #ffffff;
+      color: var(--inverted-text);
     }
 
     /* Day Heading & Banner */
@@ -466,25 +1296,30 @@
     }
 
     .day-header-block h2 {
-      font-size: 1.05rem;
+      font-size: 1.2rem;
       font-weight: 800;
       color: var(--text);
     }
 
     .day-header-block p {
-      font-size: 0.78rem;
+      font-size: 0.92rem;
       color: var(--text-subtle);
-      margin-top: 2px;
+      margin-top: 3px;
     }
 
     .route-banner {
       background: var(--accent-blue-soft);
       border: 1px solid var(--accent-blue-border);
       border-radius: var(--radius-lg);
-      padding: 13px 15px;
+      padding: 14px 16px;
       display: flex;
       flex-direction: column;
       gap: 10px;
+    }
+
+    .route-banner.teal-banner {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
     }
 
     @media (min-width: 640px) {
@@ -496,15 +1331,23 @@
     }
 
     .route-banner-title {
-      font-size: 0.86rem;
+      font-size: 0.98rem;
       font-weight: 800;
-      color: #1e3a8a;
+      color: var(--accent-blue-ink);
+    }
+
+    .route-banner.teal-banner .route-banner-title {
+      color: var(--primary-ink);
     }
 
     .route-banner-sub {
-      font-size: 0.76rem;
-      color: #1e40af;
-      margin-top: 2px;
+      font-size: 0.88rem;
+      color: var(--accent-blue-body);
+      margin-top: 3px;
+    }
+
+    .route-banner.teal-banner .route-banner-sub {
+      color: var(--primary-body);
     }
 
     /* Stop Cards */
@@ -518,7 +1361,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 15px;
+      padding: 16px;
       box-shadow: var(--shadow-sm);
       transition: background 0.2s ease, border-color 0.2s ease;
     }
@@ -530,13 +1373,21 @@
 
     .stop-card-top {
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
+      flex-direction: column;
+      align-items: stretch;
       gap: 12px;
     }
 
+    @media (min-width: 560px) {
+      .stop-card-top {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: space-between;
+      }
+    }
+
     .stop-main {
-      flex: 1;
+      flex: 1 1 auto;
       min-width: 0;
     }
 
@@ -544,23 +1395,23 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
-      margin-bottom: 6px;
+      gap: 7px;
+      margin-bottom: 7px;
     }
 
     .time-chip {
-      font-size: 0.73rem;
+      font-size: 0.85rem;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 4px 9px;
       border-radius: 6px;
-      background: #f1f5f9;
-      color: #1e293b;
+      background: var(--chip-bg);
+      color: var(--chip-text);
     }
 
     .cat-chip {
-      font-size: 0.7rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 4px 9px;
       border-radius: 6px;
       border: 1px solid transparent;
     }
@@ -584,7 +1435,7 @@
     }
 
     .stop-title {
-      font-size: 0.94rem;
+      font-size: 1.05rem;
       font-weight: 700;
       color: var(--text);
       line-height: 1.35;
@@ -592,19 +1443,19 @@
 
     .stop-card.visited .stop-title {
       text-decoration: line-through;
-      color: #14532d;
-      opacity: 0.82;
+      color: var(--success-ink);
+      opacity: 0.85;
     }
 
     .stop-desc {
-      font-size: 0.81rem;
+      font-size: 0.94rem;
       color: var(--text-muted);
-      margin-top: 6px;
-      line-height: 1.5;
+      margin-top: 7px;
+      line-height: 1.55;
     }
 
     .stop-actions-row {
-      margin-top: 11px;
+      margin-top: 12px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -615,18 +1466,18 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 6px 11px;
+      padding: 8px 13px;
       border-radius: var(--radius-sm);
-      background: var(--accent-blue);
+      background: var(--accent-blue-btn);
       color: #ffffff;
       text-decoration: none;
-      font-size: 0.75rem;
+      font-size: 0.88rem;
       font-weight: 700;
       transition: background 0.15s ease;
     }
 
     .btn-maps:hover {
-      background: #1e40af;
+      background: var(--accent-blue-btn-hover);
     }
 
     .btn-maps.secondary {
@@ -636,42 +1487,52 @@
     }
 
     .btn-maps.secondary:hover {
-      background: #dbeafe;
+      background: var(--accent-blue-soft-hover);
     }
 
     .btn-dw-jump {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 6px 11px;
+      padding: 8px 13px;
       border-radius: var(--radius-sm);
       background: var(--primary-soft);
       color: var(--primary);
       border: 1px solid var(--primary-border);
-      font-size: 0.75rem;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
     }
 
     .btn-dw-jump:hover {
-      background: #ccfbf1;
+      background: var(--primary-soft-hover);
     }
 
     /* Mark as Visited Button */
     .btn-visit {
       flex-shrink: 0;
-      padding: 8px 12px;
+      width: 100%;
+      padding: 10px 14px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-strong);
-      background: #ffffff;
+      background: var(--surface);
       color: var(--text);
-      font-size: 0.75rem;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      transition: all 0.15s ease;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    @media (min-width: 560px) {
+      .btn-visit {
+        width: auto;
+        padding: 9px 14px;
+        font-size: 0.88rem;
+      }
     }
 
     .btn-visit:hover {
@@ -686,8 +1547,8 @@
 
     /* 3-Column Transit Options Box for Self-Explore Stops */
     .transit-box {
-      margin-top: 12px;
-      padding: 11px 12px;
+      margin-top: 13px;
+      padding: 12px 13px;
       border-radius: var(--radius-md);
       background: var(--surface-alt);
       border: 1px solid var(--border);
@@ -699,8 +1560,8 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 8px;
-      font-size: 0.72rem;
+      margin-bottom: 9px;
+      font-size: 0.84rem;
     }
 
     .transit-box-title {
@@ -728,11 +1589,11 @@
     }
 
     .transit-col {
-      background: #ffffff;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 9px 10px;
-      font-size: 0.76rem;
+      padding: 10px 11px;
+      font-size: 0.88rem;
     }
 
     .transit-col.rec {
@@ -743,8 +1604,8 @@
     .transit-col-label {
       font-weight: 800;
       color: var(--text);
-      margin-bottom: 3px;
-      font-size: 0.73rem;
+      margin-bottom: 4px;
+      font-size: 0.86rem;
     }
 
     .transit-col.rec .transit-col-label {
@@ -753,32 +1614,32 @@
 
     .transit-col p {
       color: var(--text-muted);
-      line-height: 1.42;
+      line-height: 1.48;
     }
 
     .transit-col.rec p {
-      color: #134e4a;
+      color: var(--primary-body);
       font-weight: 500;
     }
 
     /* Included Transfer Footer */
     .included-footer {
-      margin-top: 12px;
-      padding-top: 9px;
+      margin-top: 13px;
+      padding-top: 10px;
       border-top: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      font-size: 0.75rem;
+      font-size: 0.88rem;
     }
 
     .included-badge {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 6px;
       background: var(--success-bg);
       border: 1px solid var(--success-border);
@@ -805,23 +1666,26 @@
       background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 10px 12px;
-      font-size: 0.77rem;
+      padding: 11px 13px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
     }
 
     .dw-step-title {
       font-weight: 800;
       color: var(--primary);
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
 
     .dw-controls-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
       padding-top: 8px;
       border-top: 1px solid var(--border);
-      font-size: 0.75rem;
+      font-size: 0.88rem;
       color: var(--text-subtle);
     }
 
@@ -829,12 +1693,20 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 12px 14px;
+      padding: 13px 15px;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
+      align-items: stretch;
       gap: 10px;
       box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 560px) {
+      .dw-item-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
     }
 
     .dw-item-card.visited {
@@ -846,32 +1718,32 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
 
     .dw-num {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.74rem;
+      font-size: 0.86rem;
       font-weight: 800;
       color: var(--text-subtle);
     }
 
     .dw-name {
-      font-size: 0.85rem;
+      font-size: 0.98rem;
       font-weight: 700;
       color: var(--text);
     }
 
     .dw-item-card.visited .dw-name {
       text-decoration: line-through;
-      color: #14532d;
-      opacity: 0.8;
+      color: var(--success-ink);
+      opacity: 0.85;
     }
 
     .tag-pill {
-      font-size: 0.67rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      padding: 1px 7px;
+      padding: 2px 8px;
       border-radius: 5px;
       border: 1px solid transparent;
     }
@@ -895,32 +1767,34 @@
     }
 
     .tag-skipped {
-      background: #f1f5f9;
-      color: #475569;
-      border-color: #cbd5e1;
+      background: var(--chip-bg);
+      color: var(--text-muted);
+      border-color: var(--border-strong);
     }
 
     .mini-map-link {
       display: inline-flex;
       align-items: center;
-      padding: 2px 7px;
-      border-radius: 5px;
+      padding: 4px 9px;
+      border-radius: 6px;
       background: var(--accent-blue-soft);
       border: 1px solid var(--accent-blue-border);
       color: var(--accent-blue);
       text-decoration: none;
-      font-size: 0.68rem;
+      font-size: 0.84rem;
       font-weight: 700;
+      white-space: nowrap;
     }
 
     .mini-map-link:hover {
-      background: #dbeafe;
+      background: var(--accent-blue-soft-hover);
     }
 
     .dw-desc {
-      font-size: 0.77rem;
+      font-size: 0.9rem;
       color: var(--text-muted);
-      margin-top: 4px;
+      margin-top: 5px;
+      line-height: 1.48;
     }
 
     /* Tables in Transport & Extra Tab */
@@ -933,6 +1807,7 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
+      container-type: inline-size;
     }
 
     .section-card-head {
@@ -950,15 +1825,15 @@
     }
 
     .section-card h2 {
-      font-size: 0.98rem;
+      font-size: 1.1rem;
       font-weight: 800;
       color: var(--text);
     }
 
     .section-card p.sub {
-      font-size: 0.77rem;
+      font-size: 0.9rem;
       color: var(--text-subtle);
-      margin-top: 2px;
+      margin-top: 3px;
     }
 
     .payment-tip-box {
@@ -966,15 +1841,16 @@
       border: 1px solid var(--primary-border);
       border-radius: var(--radius-lg);
       padding: 14px 16px;
-      font-size: 0.8rem;
-      color: #134e4a;
+      font-size: 0.92rem;
+      color: var(--primary-body);
+      line-height: 1.5;
     }
 
     .payment-tip-box strong.tip-title {
       display: block;
-      font-size: 0.86rem;
+      font-size: 0.98rem;
       margin-bottom: 4px;
-      color: #042f2e;
+      color: var(--primary-ink);
     }
 
     .table-wrap {
@@ -988,7 +1864,7 @@
       width: 100%;
       border-collapse: collapse;
       text-align: left;
-      font-size: 0.77rem;
+      font-size: 0.88rem;
     }
 
     table.data-table thead {
@@ -998,23 +1874,26 @@
     }
 
     table.data-table th {
-      padding: 9px 11px;
+      padding: 10px 12px;
       font-weight: 700;
       white-space: nowrap;
     }
 
-    table.data-table td {
-      padding: 10px 11px;
-      border-bottom: 1px solid #f1f5f9;
+    table.data-table td,
+    table.data-table tbody th {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--row-border);
       vertical-align: top;
       color: var(--text-muted);
+      white-space: normal;
     }
 
-    table.data-table tbody tr:last-child td {
+    table.data-table tbody tr:last-child td,
+    table.data-table tbody tr:last-child th {
       border-bottom: none;
     }
 
-    table.data-table td.place-cell {
+    table.data-table .place-cell {
       font-weight: 700;
       color: var(--text);
     }
@@ -1024,13 +1903,128 @@
       color: var(--primary);
     }
 
+    /* Responsive Stacked Card Layout for Narrow Mobile Screens */
+    @container (width < 600px) {
+      .table-wrap {
+        border: none;
+        overflow: visible;
+      }
+
+      table.data-table,
+      table.data-table thead,
+      table.data-table tbody,
+      table.data-table tr,
+      table.data-table th,
+      table.data-table td {
+        display: block;
+      }
+
+      table.data-table thead {
+        display: none;
+      }
+
+      table.data-table tbody {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      table.data-table tbody tr {
+        background: var(--surface-alt);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+      }
+
+      table.data-table tbody th.place-cell {
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        padding: 11px 13px;
+        font-size: 0.96rem;
+        font-weight: 800;
+        color: var(--text);
+      }
+
+      table.data-table tbody td {
+        padding: 8px 13px;
+        border-bottom: 1px solid var(--row-border);
+        font-size: 0.9rem;
+        line-height: 1.48;
+      }
+
+      table.data-table tbody td::before {
+        display: block;
+        font-size: 0.78rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        color: var(--text-subtle);
+        margin-bottom: 2px;
+      }
+
+      table.wholesale-table td:nth-child(2)::before {
+        content: "Best Buys";
+      }
+
+      table.wholesale-table td:nth-child(3)::before {
+        content: "Open Hours";
+      }
+
+      table.wholesale-table td:nth-child(4)::before {
+        content: "Best Slot";
+      }
+
+      table.wholesale-table td:nth-child(5)::before {
+        content: "Directions";
+      }
+
+      table.routes-table td:nth-child(2)::before {
+        content: "Public Transit / Walk";
+      }
+
+      table.routes-table td:nth-child(3)::before {
+        content: "Grab / Bolt (Per Car)";
+      }
+
+      table.routes-table td:nth-child(4)::before {
+        content: "Recommendation";
+      }
+
+      table.optional-table td:nth-child(2)::before {
+        content: "Walk";
+      }
+
+      table.optional-table td:nth-child(3)::before {
+        content: "Public Transport";
+      }
+
+      table.optional-table td:nth-child(4)::before {
+        content: "Grab / Bolt";
+      }
+
+      table.optional-table td:nth-child(5)::before {
+        content: "Easy Pick";
+      }
+
+      table.optional-table td:nth-child(6)::before {
+        content: "Maps";
+      }
+
+      table.data-table tbody td .mini-map-link {
+        margin-top: 2px;
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
     .combo-note {
-      padding: 10px 12px;
+      padding: 11px 13px;
       border-radius: var(--radius-md);
       background: var(--warn-bg);
       border: 1px solid var(--warn-border);
-      font-size: 0.77rem;
-      color: #78350f;
+      font-size: 0.9rem;
+      color: var(--warn-ink);
+      line-height: 1.5;
     }
 
     /* Pre-Trip Checklist Cards */
@@ -1041,7 +2035,7 @@
     }
 
     .pretrip-group-title {
-      font-size: 0.92rem;
+      font-size: 1.02rem;
       font-weight: 800;
       color: var(--text);
       padding-left: 2px;
@@ -1053,13 +2047,13 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 13px 14px;
+      padding: 14px 15px;
       display: flex;
       align-items: flex-start;
-      gap: 11px;
+      gap: 12px;
       cursor: pointer;
       box-shadow: var(--shadow-sm);
-      transition: all 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
     .pretrip-card:hover {
@@ -1072,18 +2066,18 @@
     }
 
     .pretrip-checkbox {
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
       border-radius: 6px;
       border: 2px solid var(--border-strong);
-      background: #ffffff;
+      background: var(--surface);
       flex-shrink: 0;
-      margin-top: 1px;
+      margin-top: 2px;
       display: flex;
       align-items: center;
       justify-content: center;
       color: #ffffff;
-      font-size: 0.75rem;
+      font-size: 0.85rem;
       font-weight: 900;
     }
 
@@ -1093,22 +2087,22 @@
     }
 
     .pretrip-title {
-      font-size: 0.84rem;
+      font-size: 0.96rem;
       font-weight: 700;
       color: var(--text);
     }
 
     .pretrip-card.checked .pretrip-title {
       text-decoration: line-through;
-      color: #14532d;
-      opacity: 0.82;
+      color: var(--success-ink);
+      opacity: 0.85;
     }
 
     .pretrip-detail {
-      font-size: 0.77rem;
+      font-size: 0.9rem;
       color: var(--text-muted);
-      margin-top: 4px;
-      line-height: 1.45;
+      margin-top: 5px;
+      line-height: 1.5;
     }
 
     .empty-state {
@@ -1117,7 +2111,7 @@
       border-radius: var(--radius-lg);
       padding: 28px 16px;
       text-align: center;
-      font-size: 0.85rem;
+      font-size: 0.95rem;
       color: var(--text-muted);
     }
 
@@ -1125,50 +2119,275 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 12px 14px;
-      margin-bottom: 12px
+      padding: 14px 16px;
+      margin-bottom: 12px;
     }
 
     .plan-box h3 {
-      font-size: 0.9rem;
+      font-size: 1rem;
       font-weight: 800;
-      margin-bottom: 2px
+      color: var(--text);
+      margin-bottom: 3px;
     }
 
     .plan-box .plan-sub {
-      font-size: 0.78rem;
+      font-size: 0.9rem;
       color: var(--text-muted);
-      margin-bottom: 8px
+      margin-bottom: 10px;
     }
 
     .plan-box ol {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 6px
+      gap: 8px;
     }
 
     .plan-box li {
-      font-size: 0.82rem;
-      line-height: 1.45
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.5;
     }
 
     .plan-box li b {
       color: var(--primary);
-      margin-right: 6px
+      margin-right: 6px;
     }
 
     .plan-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 10px;
-      margin-bottom: 12px
+      margin-bottom: 12px;
     }
 
-    @media (min-width:640px) {
+    @media (min-width: 640px) {
       .plan-grid {
-        grid-template-columns: 1fr 1fr
+        grid-template-columns: 1fr 1fr;
       }
+    }
+
+    /* Day 6 Plan A / Plan B Accessible Tab View */
+    .plan-tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .plan-tablist {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      scroll-snap-type: inline proximity;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .plan-tablist::-webkit-scrollbar {
+      display: none;
+    }
+
+    .plan-tab {
+      position: relative;
+      flex: 1 1 0;
+      min-inline-size: 0;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      padding: 11px 12px 13px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      text-align: left;
+      cursor: pointer;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    @media (min-width: 640px) {
+      .plan-tab {
+        padding: 13px 16px 15px;
+      }
+    }
+
+    .plan-tab+.plan-tab {
+      border-inline-start: 1px solid var(--border);
+    }
+
+    .plan-tab:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .plan-tab:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: -3px;
+    }
+
+    .plan-tab[aria-selected="true"] {
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+    }
+
+    .plan-tab[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 3px solid var(--primary);
+    }
+
+    .plan-tab-kicker {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-subtle);
+    }
+
+    .plan-tab[aria-selected="true"] .plan-tab-kicker {
+      color: var(--primary);
+    }
+
+    .plan-tab-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: inherit;
+    }
+
+    .plan-tab-meta {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text-subtle);
+    }
+
+    .plan-tab[aria-selected="true"] .plan-tab-meta {
+      color: var(--primary-body);
+    }
+
+    .plan-panels {
+      display: block;
+    }
+
+    .plan-panel-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .plan-overview-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-inline-start: 4px solid var(--primary);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .plan-overview-banner.plan-b {
+      border-inline-start-color: var(--accent-blue);
+    }
+
+    .plan-overview-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .plan-overview-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .plan-overview-badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .plan-overview-banner.plan-b .plan-overview-badge {
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue);
+      border-color: var(--accent-blue-border);
+    }
+
+    .plan-overview-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .plan-overview-note {
+      margin-top: 9px;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      font-size: 0.88rem;
+      color: var(--warn-ink);
+      line-height: 1.48;
+    }
+
+    /* Quick Day Prev / Next Footer */
+    .day-nav-footer {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-day-nav {
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-day-nav:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn-day-nav.next {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .btn-day-nav.next:hover {
+      background: var(--primary-soft-hover);
+    }
+
+    .btn-day-nav:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .btn-day-nav.spacer {
+      visibility: hidden;
+      pointer-events: none;
     }
   </style>
 </head>
@@ -1181,15 +2400,24 @@
   <header class="sticky-header">
     <div class="container header-inner">
       <div class="header-top">
-        <div>
+        <div class="header-title-group">
           <div class="title-row">
             <h1 class="app-title">Thailand Dec 2026</h1>
-            <span id="versionBadge" class="version-pill">Version: v5</span>
           </div>
-          <p class="app-subtitle">5 Nights / 6 Days • Bangkok &amp; Phuket • 2 Adults</p>
+          <p class="app-subtitle">5 Nights / 6 Days • Bangkok &amp; Phuket</p>
         </div>
 
-        <button id="resetTriggerBtn" type="button" class="btn-reset">Reset Progress</button>
+        <div class="header-controls">
+          <button id="syncTriggerBtn" type="button" class="btn-sync" data-status="off" aria-label="Multi-device cloud sync">
+            <span class="sync-dot" aria-hidden="true"></span>
+            <span id="syncBtnLabel">Sync</span>
+          </button>
+          <button id="themeToggleBtn" type="button" class="btn-theme" aria-label="Toggle color theme">
+            <span class="theme-opt-dark"><span aria-hidden="true">🌙</span> <span class="theme-label">Dark</span></span>
+            <span class="theme-opt-light"><span aria-hidden="true">☀️</span> <span class="theme-label">Light</span></span>
+          </button>
+          <button id="resetTriggerBtn" type="button" class="btn-reset">Reset</button>
+        </div>
       </div>
 
       <!-- Inline Confirmation Box (No window.confirm) -->
@@ -1203,7 +2431,7 @@
 
       <!-- Live Counters & Progress Bar -->
       <div class="stats-row">
-        <span id="badgeStops" class="stat-badge teal">Itinerary Stops (0/19)</span>
+        <span id="badgeStops" class="stat-badge teal">Itinerary Stops (0/22)</span>
         <span id="badgeDW" class="stat-badge green">Dream World (0/43)</span>
         <span id="badgePretrip" class="stat-badge amber">Pre-Trip (0/20)</span>
         <span id="overallPct" class="pct-label">0%</span>
@@ -1211,16 +2439,39 @@
       <div class="progress-track">
         <div id="overallBar" class="progress-fill"></div>
       </div>
-
-      <!-- 4 Main Tabs -->
-      <nav class="main-tabs" aria-label="Dashboard Sections">
-        <button type="button" class="main-tab-btn active" data-tab="itinerary">1. Itinerary (6 Days)</button>
-        <button type="button" class="main-tab-btn" data-tab="dreamworld">2. Dream World (1–43)</button>
-        <button type="button" class="main-tab-btn" data-tab="transport">3. Transport &amp; Extra</button>
-        <button type="button" class="main-tab-btn" data-tab="pretrip">4. Pre-Trip &amp; Findings</button>
-      </nav>
     </div>
   </header>
+
+  <!-- 4 Main Tabs: Fixed Thumb Bottom Bar on Mobile, Top Bar on Desktop -->
+  <div class="main-tabs-bar">
+    <div class="main-tabs" id="mainTabsStrip" role="tablist" focusgroup="tablist nomemory"
+      aria-label="Dashboard Sections">
+      <button type="button" role="tab" id="main-tab-itinerary" class="main-tab-btn" data-tab="itinerary"
+        aria-selected="true" tabindex="0" focusgroupstart>
+        <span class="tab-icon" aria-hidden="true">🗓️</span>
+        <span class="tab-label-full">1. Itinerary (6 Days)</span>
+        <span class="tab-label-short">Itinerary</span>
+      </button>
+      <button type="button" role="tab" id="main-tab-dreamworld" class="main-tab-btn" data-tab="dreamworld"
+        aria-selected="false" tabindex="-1">
+        <span class="tab-icon" aria-hidden="true">🎢</span>
+        <span class="tab-label-full">2. Dream World (1–43)</span>
+        <span class="tab-label-short">Dream World</span>
+      </button>
+      <button type="button" role="tab" id="main-tab-transport" class="main-tab-btn" data-tab="transport"
+        aria-selected="false" tabindex="-1">
+        <span class="tab-icon" aria-hidden="true">🚆</span>
+        <span class="tab-label-full">3. Transport &amp; Extra</span>
+        <span class="tab-label-short">Transport</span>
+      </button>
+      <button type="button" role="tab" id="main-tab-pretrip" class="main-tab-btn" data-tab="pretrip"
+        aria-selected="false" tabindex="-1">
+        <span class="tab-icon" aria-hidden="true">✅</span>
+        <span class="tab-label-full">4. Pre-Trip &amp; Findings</span>
+        <span class="tab-label-short">Pre-Trip</span>
+      </button>
+    </div>
+  </div>
 
   <!-- ===================================================================== -->
   <!-- MAIN CONTENT                                                          -->
@@ -1253,39 +2504,49 @@
     <!-- =================================================================== -->
     <!-- TAB 1: ITINERARY (6 DAYS)                                           -->
     <!-- =================================================================== -->
-    <section id="view-itinerary" style="display:flex; flex-direction:column; gap:14px;">
+    <section id="view-itinerary" role="tabpanel" aria-labelledby="main-tab-itinerary"
+      style="display:flex; flex-direction:column; gap:14px;">
       <div class="filter-card">
         <!-- Day Pills ONLY (No "All Days" pill) -->
-        <div class="pill-strip" id="dayPillsStrip" role="tablist" aria-label="Select Trip Day">
-          <button type="button" class="day-pill" data-day="1">Day 1 (Dec 05)</button>
-          <button type="button" class="day-pill" data-day="2">Day 2 (Dec 06)</button>
-          <button type="button" class="day-pill" data-day="3">Day 3 (Dec 07)</button>
-          <button type="button" class="day-pill" data-day="4">Day 4 (Dec 08)</button>
-          <button type="button" class="day-pill" data-day="5">Day 5 (Dec 09)</button>
-          <button type="button" class="day-pill" data-day="6">Day 6 (Dec 10)</button>
+        <div class="pill-strip" id="dayPillsStrip" role="tablist" focusgroup="tablist nomemory"
+          aria-label="Select Trip Day">
+          <button type="button" role="tab" id="day-tab-1" class="day-pill" data-day="1" aria-selected="true"
+            tabindex="0" focusgroupstart>Day 1 (Dec 05)</button>
+          <button type="button" role="tab" id="day-tab-2" class="day-pill" data-day="2" aria-selected="false"
+            tabindex="-1">Day 2 (Dec 06)</button>
+          <button type="button" role="tab" id="day-tab-3" class="day-pill" data-day="3" aria-selected="false"
+            tabindex="-1">Day 3 (Dec 07)</button>
+          <button type="button" role="tab" id="day-tab-4" class="day-pill" data-day="4" aria-selected="false"
+            tabindex="-1">Day 4 (Dec 08)</button>
+          <button type="button" role="tab" id="day-tab-5" class="day-pill" data-day="5" aria-selected="false"
+            tabindex="-1">Day 5 (Dec 09)</button>
+          <button type="button" role="tab" id="day-tab-6" class="day-pill" data-day="6" aria-selected="false"
+            tabindex="-1">Day 6 (Dec 10)</button>
         </div>
 
         <!-- Secondary Filter Pills -->
-        <div class="pill-strip divider-top" id="typePillsStrip" aria-label="Filter Stops">
-          <button type="button" class="sub-pill active" data-type="all">All</button>
-          <button type="button" class="sub-pill" data-type="unvisited">Unvisited Only</button>
-          <button type="button" class="sub-pill" data-type="tour">Tour Included</button>
-          <button type="button" class="sub-pill" data-type="self">Self-Explore (Budget)</button>
-          <button type="button" class="sub-pill" data-type="flight">Flights &amp; Transfers</button>
+        <div class="pill-strip divider-top" id="typePillsStrip" role="group" aria-label="Filter Stops">
+          <button type="button" class="sub-pill active" data-type="all" aria-pressed="true">All</button>
+          <button type="button" class="sub-pill" data-type="unvisited" aria-pressed="false">Unvisited Only</button>
+          <button type="button" class="sub-pill" data-type="tour" aria-pressed="false">Tour Included</button>
+          <button type="button" class="sub-pill" data-type="self" aria-pressed="false">Self-Explore (Budget)</button>
+          <button type="button" class="sub-pill" data-type="flight" aria-pressed="false">Flights &amp;
+            Transfers</button>
         </div>
       </div>
 
-      <div id="itineraryContent"></div>
+      <div id="itineraryContent" role="tabpanel" aria-labelledby="day-tab-1"></div>
     </section>
 
     <!-- =================================================================== -->
     <!-- TAB 2: DREAM WORLD (1–43)                                           -->
     <!-- =================================================================== -->
-    <section id="view-dreamworld" class="hidden" style="flex-direction:column; gap:14px;">
-      <div class="route-banner" style="background: var(--primary-soft); border-color: var(--primary-border);">
+    <section id="view-dreamworld" role="tabpanel" aria-labelledby="main-tab-dreamworld" class="hidden" hidden
+      style="flex-direction:column; gap:14px;">
+      <div class="route-banner teal-banner">
         <div>
-          <div class="route-banner-title" style="color: #042f2e;">Dream World Bangkok — Theme Park Navigation</div>
-          <div class="route-banner-sub" style="color: #134e4a;">Day 1 • Sat, Dec 05 • 10:30 AM – 04:30 PM (Private
+          <div class="route-banner-title">Dream World Bangkok — Theme Park Navigation</div>
+          <div class="route-banner-sub">Day 1 • Sat, Dec 05 • 10:30 AM – 04:30 PM (Private
             round-trip transfers included)</div>
         </div>
         <a href="https://www.google.com/maps/dir/?api=1&destination=Dream+World+Bangkok+Thailand" target="_blank"
@@ -1334,15 +2595,15 @@
 
       <!-- Zone Pills + Unvisited Only Toggle -->
       <div class="filter-card">
-        <div class="pill-strip" id="dwZoneStrip">
-          <button type="button" class="sub-pill active" data-zone="all">All (43)</button>
-          <button type="button" class="sub-pill" data-zone="1">Zone 1 (1–11)</button>
-          <button type="button" class="sub-pill" data-zone="2">Zone 2 (12–22)</button>
-          <button type="button" class="sub-pill" data-zone="3">Zone 3 (23–43)</button>
+        <div class="pill-strip" id="dwZoneStrip" role="group" aria-label="Filter Dream World Zones">
+          <button type="button" class="sub-pill active" data-zone="all" aria-pressed="true">All (43)</button>
+          <button type="button" class="sub-pill" data-zone="1" aria-pressed="false">Zone 1 (1–11)</button>
+          <button type="button" class="sub-pill" data-zone="2" aria-pressed="false">Zone 2 (12–22)</button>
+          <button type="button" class="sub-pill" data-zone="3" aria-pressed="false">Zone 3 (23–43)</button>
         </div>
         <div class="dw-controls-footer">
           <span id="dwCountLabel">Showing 43 attractions</span>
-          <button type="button" id="dwUnvisitedBtn" class="sub-pill">Unvisited Only: Off</button>
+          <button type="button" id="dwUnvisitedBtn" class="sub-pill" aria-pressed="false">Unvisited Only: Off</button>
         </div>
       </div>
 
@@ -1368,7 +2629,8 @@
     <!-- =================================================================== -->
     <!-- TAB 3: TRANSPORT & EXTRA                                            -->
     <!-- =================================================================== -->
-    <section id="view-transport" class="hidden" style="flex-direction:column; gap:16px;">
+    <section id="view-transport" role="tabpanel" aria-labelledby="main-tab-transport" class="hidden" hidden
+      style="flex-direction:column; gap:16px;">
       <!-- Contactless Payment Tip Box -->
       <div class="payment-tip-box">
         <strong class="tip-title">Contactless Visa / Mastercard Tap-to-Pay Tip</strong>
@@ -1385,15 +2647,15 @@
             <p class="sub">Best Bangkok markets &amp; malls for low-cost souvenirs, clothes, snacks, and luggage.</p>
           </div>
         </div>
-        <div class="table-wrap">
-          <table class="data-table">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Wholesale and Budget Shopping Quick Matrix">
+          <table class="data-table wholesale-table">
             <thead>
               <tr>
-                <th>Market / Mall</th>
-                <th>Best Buys</th>
-                <th>Open Hours</th>
-                <th>Best Slot</th>
-                <th>Directions</th>
+                <th scope="col">Market / Mall</th>
+                <th scope="col">Best Buys</th>
+                <th scope="col">Open Hours</th>
+                <th scope="col">Best Slot</th>
+                <th scope="col">Directions</th>
               </tr>
             </thead>
             <tbody id="wholesaleTableBody"></tbody>
@@ -1409,14 +2671,14 @@
             <p class="sub">Quick comparison of budget transit vs. private ride-hailing across your main routes.</p>
           </div>
         </div>
-        <div class="table-wrap">
-          <table class="data-table">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Core 7-Route Public Transit vs Grab and Bolt">
+          <table class="data-table routes-table">
             <thead>
               <tr>
-                <th>Route</th>
-                <th>Public Transit / Walk</th>
-                <th>Grab / Bolt (Per Car)</th>
-                <th>Time Saved &amp; Recommendation</th>
+                <th scope="col">Route</th>
+                <th scope="col">Public Transit / Walk</th>
+                <th scope="col">Grab / Bolt (Per Car)</th>
+                <th scope="col">Time Saved &amp; Recommendation</th>
               </tr>
             </thead>
             <tbody id="coreRoutesTableBody"></tbody>
@@ -1431,10 +2693,10 @@
             <h2>Optional Places &amp; Easy-Choice Transport</h2>
             <p class="sub">Estimates from your hotels; check Grab/Bolt app for live fares.</p>
           </div>
-          <div class="pill-strip" id="cityPillsStrip">
-            <button type="button" class="sub-pill active" data-city="all">All</button>
-            <button type="button" class="sub-pill" data-city="bangkok">Bangkok (14)</button>
-            <button type="button" class="sub-pill" data-city="phuket">Phuket (11)</button>
+          <div class="pill-strip" id="cityPillsStrip" role="group" aria-label="Filter Optional Places by City">
+            <button type="button" class="sub-pill active" data-city="all" aria-pressed="true">All</button>
+            <button type="button" class="sub-pill" data-city="bangkok" aria-pressed="false">Bangkok (14)</button>
+            <button type="button" class="sub-pill" data-city="phuket" aria-pressed="false">Phuket (11)</button>
           </div>
         </div>
         <div id="optionalPlacesTables" style="display:flex; flex-direction:column; gap:16px;"></div>
@@ -1444,11 +2706,12 @@
     <!-- =================================================================== -->
     <!-- TAB 4: PRE-TRIP & FINDINGS                                          -->
     <!-- =================================================================== -->
-    <section id="view-pretrip" class="hidden" style="flex-direction:column; gap:16px;">
+    <section id="view-pretrip" role="tabpanel" aria-labelledby="main-tab-pretrip" class="hidden" hidden
+      style="flex-direction:column; gap:16px;">
       <div class="section-card">
         <div class="section-card-head">
           <div>
-            <h2>Pre-Trip &amp; Findings Checklist (12 Items)</h2>
+            <h2>Pre-Trip &amp; Findings Checklist (20 Items)</h2>
             <p class="sub">Public holiday crowd alerts, TDAC arrival card, baggage weight limits, and hotel timing
               checks. Tap any card to check it off.</p>
           </div>
@@ -1459,11 +2722,64 @@
 
   </main>
 
+  <!-- Native Modal Dialog for Shared Trip Code Cloud Sync -->
+  <dialog id="syncDialog" class="sync-dialog" closedby="any" aria-labelledby="syncDialogTitle">
+    <div class="sync-dialog-inner">
+      <div class="sync-dialog-head">
+        <h1 id="syncDialogTitle" class="sync-dialog-title">Cloud Sync (Multi-Device)</h1>
+        <form method="dialog">
+          <button type="submit" class="sync-dialog-close" aria-label="Close sync dialog">✕</button>
+        </form>
+      </div>
+
+      <p class="sync-dialog-desc">
+        Enter the same secret <strong>Trip Code</strong> on your phone, laptop, or travel partner’s phone to sync checkmarks and your Day 6 plan in real time — including automatic offline queuing.
+      </p>
+
+      <!-- Disconnected Form -->
+      <form id="syncConnectForm" style="display:flex; flex-direction:column; gap:10px;">
+        <div>
+          <label for="tripCodeInput" class="sync-field-label">Secret Trip Code (min 8 characters)</label>
+          <div class="sync-input-row">
+            <input
+              id="tripCodeInput"
+              type="text"
+              class="sync-input"
+              minlength="8"
+              maxlength="64"
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+              placeholder="e.g. bkk-phuket-2026"
+              autofocus
+            />
+            <button id="generateCodeBtn" type="button" class="sync-btn-secondary">Generate</button>
+          </div>
+        </div>
+        <button id="connectSyncBtn" type="submit" class="sync-btn-primary">Connect &amp; Sync</button>
+      </form>
+
+      <!-- Connected Panel -->
+      <div id="syncConnectedPanel" class="hidden" style="display:flex; flex-direction:column; gap:10px;">
+        <div class="sync-connected-box">
+          <div style="font-size:0.82rem; font-weight:700; color:var(--primary);">Connected Trip Code</div>
+          <div id="connectedCodeText" class="sync-code-display"></div>
+        </div>
+        <div class="sync-actions-grid">
+          <button id="copyCodeBtn" type="button" class="sync-btn-secondary">Copy Code</button>
+          <button id="forceSyncBtn" type="button" class="sync-btn-secondary">Sync Now</button>
+        </div>
+        <button id="disconnectSyncBtn" type="button" class="sync-btn-danger">Disconnect This Device</button>
+      </div>
+
+      <p id="syncStatusMessage" class="sync-status-msg" aria-live="polite"></p>
+    </div>
+  </dialog>
+
   <!-- ===================================================================== -->
   <!-- JAVASCRIPT                                                            -->
   <!-- ===================================================================== -->
   <script>
-    const APP_VERSION = 5;
     const STORAGE_KEY = 'thailand_dec2026_v5';
 
     function mapsUrl(destination) {
@@ -1474,30 +2790,227 @@
       'https://www.google.com/maps/dir/Hotel+de+Bangkok,+133+48+Ratchaprarop+12+Alley,+Bangkok/The+Grand+Palace,+Bangkok/The+Temple+of+the+Emerald+Buddha,+Bangkok/Wat+Phra+Chetuphon,+Bangkok/Wat+Arun,+Bangkok/';
 
     // -----------------------------------------------------------------------
-    // 1. ALL 19 ITINERARY STOPS
+    // 1. ALL ITINERARY STOPS (DAYS 1–5 + DAY 6 PLAN A / PLAN B)
     // -----------------------------------------------------------------------
-    const DAY6_PLANS = [
+    const DAY6_HEADER = {
+      dayHeader: 'Day 6 — Thu, Dec 10',
+      daySubtitle: 'Last-Minute Shopping & Flight Home (Choose Plan A or Plan B)'
+    };
+
+    const DAY6_SHARED_DEPARTURE_STOPS = [
       {
-        title: 'Plan A: Checkout 1:00 PM', sub: 'Shop near the hotel first, Siam area after checkout with bags held at reception.', steps: [
-          ['09:00', 'Breakfast and pack (each bag 20 kg or less). Keep passports and valuables in your day bag.'],
-          ['09:30', 'Platinum Mall, Pratunam Market, Indra Square (about 10 min walk).'],
-          ['12:45', 'Back to the hotel, check out by 1:00 PM, leave bags at reception.'],
-          ['13:15', 'BTS or Grab to Siam: MBK Food Court lunch, then Siam Paragon / CentralWorld with a day bag only.'],
-          ['15:30', 'Head back, be at the hotel by about 16:00 and collect bags.'],
-          ['16:30', 'Private transfer to DMK T1, flight at 20:10.']
-        ]
+        id: 'stop-18',
+        day: 6,
+        ...DAY6_HEADER,
+        time: '04:00 PM – 05:00 PM',
+        category: 'flight',
+        categoryLabel: 'Flights & Transfers',
+        transferIncluded: true,
+        title: 'Collect Bags at Reception & Private Transfer to DMK T1 (4:30 PM Pickup)',
+        desc: 'Be back at Hotel De Bangkok by 4:00–4:15 PM, collect stored suitcases from reception, and board your 4:30 PM private transfer to DMK Terminal 1. Keep bags <=20 kg each to avoid Best Fly Tours’ 200–300 THB overweight fee (AirAsia allows 25 kg + 20 kg checked on return flight).',
+        cost: 'Included (0 THB if bags <=20 kg)',
+        maps: [{ label: '📍 Google Maps Directions', dest: 'Don Mueang International Airport Terminal 1, Bangkok' }]
       },
       {
-        title: 'Plan B: Late checkout 3:00 PM', sub: 'Siam area first with bags in the room, then a short walk nearby after checkout. Confirm the late checkout and any fee with the hotel; if not possible, use Plan A.', steps: [
-          ['09:00', 'Breakfast, light packing, leave bags in the room.'],
-          ['09:30', 'Siam Paragon, CentralWorld, MBK; lunch at MBK Food Court (70–150 THB).'],
-          ['14:15', 'Back at the hotel, final pack (each bag 20 kg or less).'],
-          ['15:00', 'Check out and leave bags at reception.'],
-          ['15:15', 'Quick walk to Platinum Mall / Indra Square for last items, back by 16:15.'],
-          ['16:30', 'Private transfer to DMK T1, flight at 20:10.']
-        ]
+        id: 'stop-19',
+        day: 6,
+        ...DAY6_HEADER,
+        time: '08:10 PM – 10:00 PM',
+        category: 'flight',
+        categoryLabel: 'Flights & Transfers',
+        transferIncluded: true,
+        title: 'Flight FD 140 Depart Bangkok DMK T1 (20:10) → Arrive Colombo CMB (22:00)',
+        desc: 'Check in at DMK Terminal 1 (target airport arrival by ~5:30 PM; Dec 10 is Constitution Day public holiday so allow traffic buffer). Non-stop return flight to Bandaranaike International Airport (CMB).',
+        cost: 'Included',
+        maps: [{ label: '📍 Google Maps Directions', dest: 'Bandaranaike International Airport, Katunayake' }]
       }
     ];
+
+    const DAY6_PLAN_DATA = {
+      A: {
+        key: 'A',
+        kicker: 'Plan A • Standard Checkout',
+        title: 'Checkout 1:00 PM',
+        shortMeta: 'Pratunam first → Siam after checkout',
+        badge: 'No Late-Checkout Fee',
+        summary: 'Best when using standard 1:00 PM hotel checkout. Shop right around Pratunam in the morning so you can easily drop heavy bags back in your room, check out at 1:00 PM and store luggage at reception, then visit MBK, Siam Paragon & CentralWorld carrying only a light day bag.',
+        note: 'Luggage rule: Keep each checked bag at or under 20 kg when packing before 1:00 PM checkout. Keep passports, cash, and valuables in your day bag.',
+        stops: [
+          {
+            id: 'stop-d6a-1',
+            day: 6,
+            ...DAY6_HEADER,
+            time: '09:00 AM – 09:30 AM',
+            category: 'self',
+            categoryLabel: 'Self-Explore (Budget)',
+            transferIncluded: false,
+            title: 'Breakfast & Main Packing at Hotel De Bangkok',
+            desc: 'Have breakfast and complete your main packing before stepping out so 1:00 PM checkout is quick and smooth. Leave space for Pratunam shopping, keep each bag <=20 kg, and place passports, boarding details, chargers, and valuables in your day bag.',
+            cost: 'Hotel breakfast (0 THB)',
+            maps: [{ label: '📍 Hotel De Bangkok Maps', dest: 'Hotel De Bangkok, Ratchaprarop 12 Alley, Bangkok' }],
+            transit: {
+              publicWalk: 'In-hotel breakfast & room packing (0 THB • 0 min)',
+              grabTaxi: 'Not needed',
+              rec: 'Pack almost everything now so your 12:45 PM return takes only 15 minutes before checkout.'
+            }
+          },
+          {
+            id: 'stop-d6a-2',
+            day: 6,
+            ...DAY6_HEADER,
+            time: '09:30 AM – 12:30 PM',
+            category: 'self',
+            categoryLabel: 'Self-Explore (Budget)',
+            transferIncluded: false,
+            title: 'Platinum Fashion Mall, Pratunam Market & Indra Square',
+            desc: 'Shop near the hotel while you still have your room for packing — trendy fashion, footwear, kids’ wear, luggage & electronics. Buying 3+ pieces unlocks wholesale prices at Platinum/Pratunam; Indra Square is ideal for quick bargaining.',
+            cost: 'Shopping budget + drink (50–100 THB)',
+            maps: [
+              { label: '📍 Platinum Mall Maps', dest: 'The Platinum Fashion Mall, Bangkok' },
+              { label: '📍 Pratunam Market Maps', dest: 'Pratunam Market, Bangkok', secondary: true },
+              { label: '📍 Indra Square Maps', dest: 'Indra Square, Bangkok', secondary: true }
+            ],
+            transit: {
+              publicWalk: 'Walk 5–10 min from Hotel De Bangkok to Indra Square, Pratunam & Platinum (0 THB for 2)',
+              grabTaxi: 'Grab/Bolt 60–100 THB per car (5–10 min, often slower in Pratunam traffic)',
+              rec: 'Walk directly — faster than driving and easy to carry bags back to your room.'
+            }
+          },
+          {
+            id: 'stop-d6a-3',
+            day: 6,
+            ...DAY6_HEADER,
+            time: '12:30 PM – 01:15 PM',
+            category: 'self',
+            categoryLabel: 'Self-Explore (Budget)',
+            transferIncluded: false,
+            title: 'Return to Hotel, Check Out (1:00 PM) & Store Bags at Reception',
+            desc: 'Be back at Hotel De Bangkok by 12:45 PM, pack morning Pratunam finds into your suitcases (<=20 kg each), check out by 1:00 PM, and store checked luggage free at reception until the 4:30 PM transfer. Carry only a light day bag for the afternoon.',
+            cost: '0 THB (standard checkout & free luggage hold)',
+            maps: [{ label: '📍 Hotel De Bangkok Maps', dest: 'Hotel De Bangkok, Ratchaprarop 12 Alley, Bangkok' }],
+            transit: {
+              publicWalk: 'Walk 5–10 min back from Platinum / Pratunam to Hotel De Bangkok (0 THB)',
+              grabTaxi: 'Grab/Bolt 60–100 THB if carrying heavy shopping bags (5–10 min)',
+              rec: 'Collect a reception luggage tag and double-check your 4:30 PM airport transfer pickup.'
+            }
+          },
+          {
+            id: 'stop-d6a-4',
+            day: 6,
+            ...DAY6_HEADER,
+            time: '01:15 PM – 03:30 PM',
+            category: 'self',
+            categoryLabel: 'Self-Explore (Budget)',
+            transferIncluded: false,
+            title: 'MBK Food Court Lunch, Siam Paragon & CentralWorld (Day Bag Only)',
+            desc: 'Enjoy a budget-friendly Thai lunch at MBK Center Food Court (70–150 THB/pax) and pick up souvenirs or mobile accessories, then stroll the air-conditioned skywalk to Siam Paragon & CentralWorld for cafés, snacks, or branded gifts. Leave Siam by 3:30 PM sharp to reach the hotel by ~4:00 PM.',
+            cost: '70–150 THB / pax lunch + shopping',
+            maps: [
+              { label: '📍 MBK Center Maps', dest: 'MBK Center, Bangkok' },
+              { label: '📍 Siam Paragon Maps', dest: 'Siam Paragon, Bangkok', secondary: true },
+              { label: '📍 CentralWorld Maps', dest: 'CentralWorld, Bangkok', secondary: true }
+            ],
+            transit: {
+              publicWalk: 'Walk 20–30 min via skywalk (0 THB) | BTS to Siam / National Stadium 17–35 THB/pax (34–70 THB for 2 • 15–20 min)',
+              grabTaxi: 'Grab/Bolt 60–140 THB per car (10–25 min depending on Ratchaprarop traffic)',
+              rec: 'Take BTS or walk the covered skywalk to avoid afternoon Ratchaprarop road traffic; head back by 3:30 PM.'
+            }
+          },
+          ...DAY6_SHARED_DEPARTURE_STOPS
+        ]
+      },
+      B: {
+        key: 'B',
+        kicker: 'Plan B • Late Checkout',
+        title: 'Late Checkout 3:00 PM',
+        shortMeta: 'Siam first → Pratunam after checkout',
+        badge: 'Confirm Late Checkout & Fee',
+        summary: 'Best if Hotel De Bangkok confirms a 3:00 PM late checkout. Visit the farther Siam malls first while your luggage stays safely in the room, then return at 2:15 PM to shower, pack calmly, check out at 3:00 PM, and do a quick nearby walk to Platinum / Indra Square.',
+        note: 'Confirm late checkout availability and any fee with Hotel De Bangkok in advance (ideally at check-in on Dec 08). If late checkout is not available, follow Plan A.',
+        stops: [
+          {
+            id: 'stop-d6b-1',
+            day: 6,
+            ...DAY6_HEADER,
+            time: '09:00 AM – 09:30 AM',
+            category: 'self',
+            categoryLabel: 'Self-Explore (Budget)',
+            transferIncluded: false,
+            title: 'Breakfast, Light Packing & Confirm 3:00 PM Late Checkout',
+            desc: 'Have breakfast and organize most items neatly inside your room while leaving suitcases there for the morning. Re-confirm your 3:00 PM late checkout and any applicable fee with reception before heading to Siam.',
+            cost: 'Hotel breakfast + any late-checkout fee',
+            maps: [{ label: '📍 Hotel De Bangkok Maps', dest: 'Hotel De Bangkok, Ratchaprarop 12 Alley, Bangkok' }],
+            transit: {
+              publicWalk: 'In-hotel breakfast & light pre-packing (0 THB • 0 min)',
+              grabTaxi: 'Not needed',
+              rec: 'Organize clothes and souvenirs now so final zip-up at 2:15 PM is relaxed and unhurried.'
+            }
+          },
+          {
+            id: 'stop-d6b-2',
+            day: 6,
+            ...DAY6_HEADER,
+            time: '09:30 AM – 02:00 PM',
+            category: 'self',
+            categoryLabel: 'Self-Explore (Budget)',
+            transferIncluded: false,
+            title: 'Siam Paragon, CentralWorld & MBK Center + Food Court Lunch',
+            desc: 'Start at the Siam shopping cluster right at the 10:00 AM mall opening (CentralWorld → Siam Paragon → MBK Center via air-conditioned skywalk). Enjoy a relaxed lunch at MBK Food Court (70–150 THB/pax) and shop for souvenirs, electronics, and gifts before heading back at 2:00 PM.',
+            cost: '70–150 THB / pax lunch + shopping',
+            maps: [
+              { label: '📍 Siam Paragon Maps', dest: 'Siam Paragon, Bangkok' },
+              { label: '📍 CentralWorld Maps', dest: 'CentralWorld, Bangkok', secondary: true },
+              { label: '📍 MBK Center Maps', dest: 'MBK Center, Bangkok', secondary: true }
+            ],
+            transit: {
+              publicWalk: 'Walk 20–30 min (0 THB) | Bus 13–25 THB/pax | BTS to Siam / National Stadium 17–35 THB/pax (34–70 THB for 2 • 15–20 min)',
+              grabTaxi: 'Grab/Bolt 60–140 THB per car (10–25 min)',
+              rec: 'Walk or take BTS in the morning; Grab back to the hotel around 2:00 PM if carrying shopping bags.'
+            }
+          },
+          {
+            id: 'stop-d6b-3',
+            day: 6,
+            ...DAY6_HEADER,
+            time: '02:15 PM – 03:05 PM',
+            category: 'self',
+            categoryLabel: 'Self-Explore (Budget)',
+            transferIncluded: false,
+            title: 'Final Pack, Freshen Up, Late Checkout (3:00 PM) & Store Bags',
+            desc: 'Return to your room by 2:15 PM to pack all Siam purchases, freshen up or shower, and change into comfortable flight clothes. Keep each suitcase <=20 kg (to avoid Best Fly Tours’ 200–300 THB overweight fee), check out at 3:00 PM, and leave bags at reception.',
+            cost: '0 THB bag hold (+ hotel late-checkout fee if charged)',
+            maps: [{ label: '📍 Hotel De Bangkok Maps', dest: 'Hotel De Bangkok, Ratchaprarop 12 Alley, Bangkok' }],
+            transit: {
+              publicWalk: 'BTS + short walk or 20-min skywalk from CentralWorld (0–70 THB for 2)',
+              grabTaxi: 'Grab/Bolt MBK / Siam → Hotel De Bangkok 80–140 THB per car (10–20 min)',
+              rec: 'Keep passports, boarding details, and valuables in your carry-on day bag before handing luggage to reception.'
+            }
+          },
+          {
+            id: 'stop-d6b-4',
+            day: 6,
+            ...DAY6_HEADER,
+            time: '03:15 PM – 04:15 PM',
+            category: 'self',
+            categoryLabel: 'Self-Explore (Budget)',
+            transferIncluded: false,
+            title: 'Quick Walk to Platinum Fashion Mall / Indra Square (Last Items)',
+            desc: 'Use your final hour for a quick, stress-free walk right next to the hotel for any last-minute clothes, gifts, or Thai snacks. Buy only compact items that fit easily into carry-on or suitcase top pockets, and return to the hotel lobby by 4:15 PM.',
+            cost: 'Last-minute shopping / drink',
+            maps: [
+              { label: '📍 Platinum Mall Maps', dest: 'The Platinum Fashion Mall, Bangkok' },
+              { label: '📍 Indra Square Maps', dest: 'Indra Square, Bangkok', secondary: true }
+            ],
+            transit: {
+              publicWalk: 'Walk 5–10 min from Hotel De Bangkok (0 THB for 2 • 5–10 min)',
+              grabTaxi: 'Not recommended — walking is much faster than Pratunam afternoon traffic.',
+              rec: 'Stay within a 10-minute walk of the hotel so you are comfortably back by 4:15 PM for the 4:30 PM pickup.'
+            }
+          },
+          ...DAY6_SHARED_DEPARTURE_STOPS
+        ]
+      }
+    };
 
     const ITINERARY_STOPS = [
       // DAY 1
@@ -1696,7 +3209,7 @@
         id: 'stop-12',
         day: 5,
         dayHeader: 'Day 5 — Wed, Dec 09',
-        daySubtitle: 'Full Free Day in Bangkok: 5-Stop Temple Route & Wholesale Shopping',
+        daySubtitle: 'Full Free Day in Bangkok: 5-Stop Temple Route, Sampheng & ICONSIAM',
         time: '08:30 AM – 11:45 AM',
         category: 'self',
         categoryLabel: 'Self-Explore (Budget)',
@@ -1718,7 +3231,7 @@
         id: 'stop-13',
         day: 5,
         dayHeader: 'Day 5 — Wed, Dec 09',
-        daySubtitle: 'Full Free Day in Bangkok: 5-Stop Temple Route & Wholesale Shopping',
+        daySubtitle: 'Full Free Day in Bangkok: 5-Stop Temple Route, Sampheng & ICONSIAM',
         time: '11:45 AM – 12:45 PM',
         category: 'self',
         categoryLabel: 'Self-Explore (Budget)',
@@ -1737,7 +3250,7 @@
         id: 'stop-14',
         day: 5,
         dayHeader: 'Day 5 — Wed, Dec 09',
-        daySubtitle: 'Full Free Day in Bangkok: 5-Stop Temple Route & Wholesale Shopping',
+        daySubtitle: 'Full Free Day in Bangkok: 5-Stop Temple Route, Sampheng & ICONSIAM',
         time: '01:15 PM – 03:30 PM',
         category: 'self',
         categoryLabel: 'Self-Explore (Budget)',
@@ -1756,29 +3269,29 @@
         id: 'stop-15',
         day: 5,
         dayHeader: 'Day 5 — Wed, Dec 09',
-        daySubtitle: 'Full Free Day in Bangkok: 5-Stop Temple Route & Wholesale Shopping',
-        time: '03:45 PM – 05:00 PM',
+        daySubtitle: 'Full Free Day in Bangkok: 5-Stop Temple Route, Sampheng & ICONSIAM',
+        time: '03:45 PM – 05:30 PM',
         category: 'self',
         categoryLabel: 'Self-Explore (Budget)',
         transferIncluded: false,
-        title: 'Bobae Tower (Clothes Wholesale — closes 5:00 PM)',
-        desc: 'Wholesale T-shirts, dresses, kids’ wear & luggage. Optional swap: skip Bobae and do ICONSIAM + SookSiam instead (Grab roughly 150–250 THB, 30–50 min; estimate).',
-        cost: 'Wholesale shopping',
+        title: 'ICONSIAM & SookSiam (Riverside Mall & Indoor Floating Market)',
+        desc: 'Cool down in Bangkok’s landmark riverside mall (open 10:00 AM – 10:00 PM). Explore SookSiam on the G Floor for indoor floating-market snacks, regional Thai crafts, and souvenirs, plus the River Park promenade for Chao Phraya views before heading to Yaowarat.',
+        cost: 'Free entry + snacks / shopping (100–250 THB)',
         maps: [
-          { label: '📍 Bobae Tower Maps', dest: 'Bobae Tower, Bangkok' },
-          { label: '📍 ICONSIAM Maps (optional swap)', dest: 'ICONSIAM, Bangkok', secondary: true }
+          { label: '📍 ICONSIAM Maps', dest: 'ICONSIAM, Bangkok' },
+          { label: '📍 SookSiam (G Floor) Maps', dest: 'SOOKSIAM at ICONSIAM, Bangkok', secondary: true }
         ],
         transit: {
-          publicWalk: 'Canal boat/MRT possible (~20–40 THB/pax) but slower; allow extra time.',
-          grabTaxi: 'Grab/Bolt Sampheng → Bobae Tower 80–120 THB per car (10–15 min)',
-          rec: 'Take Grab so you reach Bobae well before its 5 PM closing.'
+          publicWalk: 'Walk 5 min to Ratchawong Pier → Chao Phraya Express / Tourist Boat south to ICONSIAM Pier 16–40 THB/pax (32–80 THB for 2 • ~10 min)',
+          grabTaxi: 'Grab/Bolt Sampheng → ICONSIAM 100–160 THB per car (15–25 min across bridge)',
+          rec: 'Take the Chao Phraya boat from Ratchawong Pier — scenic, cheap, and drops you right at ICONSIAM Pier with zero bridge traffic.'
         }
       },
       {
         id: 'stop-16',
         day: 5,
         dayHeader: 'Day 5 — Wed, Dec 09',
-        daySubtitle: 'Full Free Day in Bangkok: 5-Stop Temple Route & Wholesale Shopping',
+        daySubtitle: 'Full Free Day in Bangkok: 5-Stop Temple Route, Sampheng & ICONSIAM',
         time: '06:00 PM – 09:30 PM',
         category: 'self',
         categoryLabel: 'Self-Explore (Budget)',
@@ -1791,71 +3304,16 @@
           { label: '📍 Big C Ratchadamri Maps', dest: 'Big C Supercenter Ratchadamri, Bangkok', secondary: true }
         ],
         transit: {
-          publicWalk: 'Outbound Boat/MRT Wat Mangkon (17–45 THB/pax) | Return MRT + BTS ~60–80 THB/pax (120–160 THB for 2 • 35 min); then a short walk/Grab from the hotel to Big C Ratchadamri',
-          grabTaxi: 'At 6 PM: 120–200 THB (35–50 min rush hour) | Return at 09:30 PM via Grab/Bolt 120–200 THB per car (~20 min)',
-          rec: 'Grab saves ~15 min at night. Big C Ratchadamri is open until midnight (Indra Square closes 8:00 PM, so visit it on Day 4 or Day 6).'
+          publicWalk: 'Outbound: Chao Phraya Boat from ICONSIAM Pier → Ratchawong Pier (16–40 THB/pax • ~10 min) + 10-min walk to Yaowarat | Return: MRT Wat Mangkon + BTS ~60–80 THB/pax (120–160 THB for 2 • 35 min), then walk/Grab to Big C Ratchadamri',
+          grabTaxi: 'ICONSIAM → Yaowarat at 6 PM: 100–180 THB (20–35 min rush hour) | Return at 09:30 PM via Grab/Bolt 120–200 THB per car (~20 min)',
+          rec: 'River boat from ICONSIAM back to Ratchawong Pier skips 6 PM bridge traffic; Grab saves ~15 min returning at night. Big C Ratchadamri is open until midnight.'
         }
-      },
-
-      // DAY 6
-      {
-        id: 'stop-17',
-        day: 6,
-        dayHeader: 'Day 6 — Thu, Dec 10',
-        daySubtitle: 'Last-Minute Shopping & Flight Home',
-        time: '09:00 AM – 04:00 PM',
-        category: 'self',
-        categoryLabel: 'Self-Explore (Budget)',
-        transferIncluded: false,
-        title: 'Siam Paragon, CentralWorld & MBK Center',
-        desc: 'Shopping & MBK Food Court lunch (70–150 THB). Pick Plan A (1:00 PM checkout) or Plan B (3:00 PM late checkout) shown above the stops; bags stay at reception until the 4:30 PM transfer.',
-        cost: '70–150 THB lunch + shopping',
-        maps: [
-          { label: '📍 MBK Center Maps', dest: 'MBK Center, Bangkok' },
-          { label: '📍 CentralWorld Maps', dest: 'CentralWorld, Bangkok', secondary: true },
-          { label: '📍 Siam Paragon Maps', dest: 'Siam Paragon, Bangkok', secondary: true }
-        ],
-        transit: {
-          publicWalk: 'Walk 20–30 min (0 THB) / Bus 13–25 THB/pax / BTS 17–35 THB/pax (34–70 THB for 2)',
-          grabTaxi: 'Grab/Bolt 60–140 THB per car (10–25 min)',
-          rec: 'Walking or BTS avoids Ratchaprarop road traffic.'
-        }
-      },
-      {
-        id: 'stop-18',
-        day: 6,
-        dayHeader: 'Day 6 — Thu, Dec 10',
-        daySubtitle: 'Last-Minute Shopping & Flight Home',
-        time: '04:00 PM – 05:00 PM',
-        category: 'flight',
-        categoryLabel: 'Flights & Transfers',
-        transferIncluded: true,
-        title: 'Hotel Pack-up & Private Transfer to DMK T1',
-        desc: 'Keep bags <=20 kg each to avoid Best Fly Tours’ 200–300 THB overweight fee (AirAsia allows 25 kg + 20 kg checked on return flight).',
-        cost: 'Included (0 THB if bags <=20 kg)',
-        maps: [{ label: '📍 Google Maps Directions', dest: 'Don Mueang International Airport Terminal 1, Bangkok' }]
-      },
-      {
-        id: 'stop-19',
-        day: 6,
-        dayHeader: 'Day 6 — Thu, Dec 10',
-        daySubtitle: 'Last-Minute Shopping & Flight Home',
-        time: '08:10 PM – 10:00 PM',
-        category: 'flight',
-        categoryLabel: 'Flights & Transfers',
-        transferIncluded: true,
-        title: 'Flight FD 140 Depart Bangkok DMK T1 (20:10) → Arrive Colombo CMB (22:00)',
-        desc: 'Non-stop return flight to Bandaranayake International Airport (CMB).',
-        cost: 'Included',
-        maps: [{ label: '📍 Google Maps Directions', dest: 'Bandaranaike International Airport, Katunayake' }]
       }
     ];
 
     // -----------------------------------------------------------------------
     // 2. ALL 43 DREAM WORLD MAP ATTRACTIONS
     // -----------------------------------------------------------------------
-    const DREAM_WORLD_DEST = 'Dream World Bangkok Thailand';
-
     const DREAM_WORLD_ITEMS = [
       // Zone 1 (1–11)
       { num: 1, zone: 1, name: 'Dream World Plaza', desc: 'Main entrance, European-style buildings, ticket counters, lockers, and souvenir shops.', tag: null },
@@ -1919,10 +3377,10 @@
         slot: 'Day 5 after lunch (1:15 PM)'
       },
       {
-        place: 'Bobae Tower',
-        dest: 'Bobae Tower, Bangkok',
-        buys: 'T-shirts, casual wear, dresses, kids’ clothes & travel bags (wholesale)',
-        hours: '7:30 AM – 5:00 PM',
+        place: 'ICONSIAM & SookSiam',
+        dest: 'ICONSIAM, Bangkok',
+        buys: 'Indoor floating market snacks, regional Thai crafts, souvenirs, riverside promenade & branded mall',
+        hours: '10:00 AM – 10:00 PM',
         slot: 'Day 5 after Sampheng (3:45 PM)'
       },
       {
@@ -1987,10 +3445,10 @@
         rec: 'Cross-river ferry is 5x faster and 20x cheaper.'
       },
       {
-        route: 'Bangkok: Sampheng / Bobae Tower → Yaowarat Chinatown (6 PM)',
-        transit: 'Chao Phraya Boat to Ratchawong Pier (19–40 THB/pax) or MRT Wat Mangkon • 15–30 min',
-        grab: '120–200 THB / car • ~30–50 min (Rush hour)',
-        rec: 'River boat or MRT skips bridge and rush-hour traffic.'
+        route: 'Bangkok: Sampheng → ICONSIAM → Yaowarat Chinatown (3:45–6:00 PM)',
+        transit: 'Chao Phraya Boat Ratchawong Pier ↔ ICONSIAM Pier: 16–40 THB/pax (32–80 THB for 2) • ~10 min each way',
+        grab: '100–180 THB / car • ~15–35 min (Bridge & rush hour)',
+        rec: 'River boat connects Sampheng, ICONSIAM, and Yaowarat directly while skipping bridge traffic.'
       },
       {
         route: 'Bangkok: Chinatown → Hotel De Bangkok (9:30 PM Return)',
@@ -2013,7 +3471,7 @@
       { place: 'Train Night Market Ratchada (Wed–Sun)', dest: 'The One Ratchada, Bangkok', walk: '—', transit: 'MRT Thailand Cultural Centre, 20–35 THB, 25–30 min', grab: '100–180 THB, 20–35 min', pick: 'Grab (night)' },
       { place: 'Pak Khlong Talat (Flower Market)', dest: 'Pak Khlong Talat (Flower Market), Bangkok', walk: '—', transit: 'MRT Sanam Chai/Saphan Phut, 40–60 THB, 35–45 min', grab: '120–200 THB, 30–40 min', pick: 'Pair with Wat Pho' },
       { place: 'Asiatique', dest: 'ASIATIQUE The Riverfront, Bangkok', walk: '—', transit: 'BTS Saphan Taksin + shuttle boat, 35–50 THB, 50–60 min', grab: '200–300 THB, 35–60 min', pick: 'Grab / cruise transfer' },
-      { place: 'ICONSIAM', dest: 'ICONSIAM, Bangkok', walk: '—', transit: 'BTS Gold / boat, 40–60 THB, 45–60 min', grab: '150–250 THB, 30–50 min', pick: 'Boat from Wat Arun' },
+      { place: 'Bobae Tower (Clothes Wholesale — closes 5 PM)', dest: 'Bobae Tower, Bangkok', walk: '—', transit: 'Saen Saep canal boat, ~12–20 THB, ~15 min', grab: '80–120 THB, 10–20 min', pick: 'Grab / canal boat (optional)' },
       { place: 'Chatuchak Weekend Market (Sat/Sun only)', dest: 'Chatuchak Weekend Market, Bangkok', walk: '—', transit: 'BTS Mo Chit, 40–50 THB, 30–35 min', grab: '100–180 THB, 25–40 min', pick: 'Does not fit plan dates' }
     ];
 
@@ -2104,8 +3562,8 @@
       {
         id: 'pre-12',
         group: 'Arrival, Hotels & Baggage Logistics',
-        title: 'Day 5 Temple Dress Code & Tuk-Tuk Scam Warning',
-        detail: 'Cover shoulders and knees at Grand Palace & Wat Pho; ignore "closed today" tuk-tuk scams; optionally swap Wat Arun to sunset and ICONSIAM afterward.'
+        title: 'Day 5 Temple Dress Code, River Boat & Tuk-Tuk Scam Warning',
+        detail: 'Cover shoulders and knees at Grand Palace & Wat Pho; ignore "closed today" tuk-tuk scams; use the Chao Phraya boat between Ratchawong Pier (Sampheng/Yaowarat) and ICONSIAM Pier to skip bridge traffic.'
       },
       { id: 'pre-13', group: 'Packing, Money & Safety', title: 'Travel Insurance', detail: 'Buy cover that includes medical, baggage and the Phi Phi boat tour; keep the policy number offline.' },
       { id: 'pre-14', group: 'Packing, Money & Safety', title: 'SIM / eSIM Data', detail: 'Set up a Thailand eSIM or SIM for maps and Grab/Bolt before leaving; airport Wi-Fi is not reliable.' },
@@ -2147,11 +3605,17 @@
       checkedPretrip: new Set(),
       activeTab: 'itinerary',
       selectedDay: TODAY_TRIP_DAY || '1',
+      day6Plan: 'A',
       typeFilter: 'all',
       dwZone: 'all',
       dwUnvisitedOnly: false,
       cityFilter: 'all'
     };
+
+    function getAllActiveStops() {
+      const plan = DAY6_PLAN_DATA[state.day6Plan] || DAY6_PLAN_DATA.A;
+      return [...ITINERARY_STOPS, ...plan.stops];
+    }
 
     function loadProgress() {
       try {
@@ -2161,32 +3625,460 @@
         if (Array.isArray(data.visitedStops)) state.visitedStops = new Set(data.visitedStops);
         if (Array.isArray(data.visitedDW)) state.visitedDW = new Set(data.visitedDW);
         if (Array.isArray(data.checkedPretrip)) state.checkedPretrip = new Set(data.checkedPretrip);
+        if (data.day6Plan === 'A' || data.day6Plan === 'B') state.day6Plan = data.day6Plan;
       } catch (e) {
         console.error('Could not load saved state:', e);
       }
     }
 
-    function saveProgress() {
+    function saveProgress({ skipCloud = false } = {}) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           visitedStops: [...state.visitedStops],
           visitedDW: [...state.visitedDW],
-          checkedPretrip: [...state.checkedPretrip]
+          checkedPretrip: [...state.checkedPretrip],
+          day6Plan: state.day6Plan
         }));
       } catch (e) {
         console.error('Could not save state:', e);
       }
+      if (!skipCloud) {
+        pushProgressToCloud();
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 5B. FIREBASE FIRESTORE REAL-TIME SYNC (SHARED TRIP CODE)
+    // -----------------------------------------------------------------------
+    const TRIP_CODE_STORAGE_KEY = 'thailand_dec2026_trip_code';
+    const FIREBASE_CONFIG = {
+      apiKey: 'AIzaSyBDVaxmVGJbSlWIHYzuVQx8DrNi-3g4AnA',
+      authDomain: 'thailand-dec-2026-bg.firebaseapp.com',
+      projectId: 'thailand-dec-2026-bg',
+      storageBucket: 'thailand-dec-2026-bg.firebasestorage.app',
+      messagingSenderId: '654121832449',
+      appId: '1:654121832449:web:16dbaa446c83d134d2b000'
+    };
+
+    const cloudSync = {
+      sdkPromise: null,
+      db: null,
+      fs: null,
+      tripCode: null,
+      docRef: null,
+      unsubscribe: null,
+      status: 'off' // 'off' | 'syncing' | 'synced' | 'offline' | 'error'
+    };
+
+    function setSyncStatus(status, message = '') {
+      cloudSync.status = status;
+      const btn = document.getElementById('syncTriggerBtn');
+      const label = document.getElementById('syncBtnLabel');
+      const msgEl = document.getElementById('syncStatusMessage');
+      if (btn && label) {
+        btn.dataset.status = status;
+        const labels = {
+          off: 'Sync',
+          syncing: 'Syncing…',
+          synced: 'Synced',
+          offline: 'Offline',
+          error: 'Sync Error'
+        };
+        label.textContent = labels[status] || 'Sync';
+      }
+      if (msgEl && message !== null) {
+        msgEl.textContent = message;
+        msgEl.className = 'sync-status-msg' +
+          (status === 'error' ? ' error' : (status === 'synced' ? ' success' : ''));
+      }
+    }
+
+    function updateSyncDialogUI() {
+      const form = document.getElementById('syncConnectForm');
+      const panel = document.getElementById('syncConnectedPanel');
+      const codeEl = document.getElementById('connectedCodeText');
+      if (!form || !panel) return;
+      const isConnected = Boolean(cloudSync.tripCode);
+      form.classList.toggle('hidden', isConnected);
+      form.style.display = isConnected ? 'none' : 'flex';
+      panel.classList.toggle('hidden', !isConnected);
+      panel.style.display = isConnected ? 'flex' : 'none';
+      if (codeEl && cloudSync.tripCode) {
+        codeEl.textContent = cloudSync.tripCode;
+      }
+    }
+
+    function sha256Fallback(str) {
+      const bytes = new TextEncoder().encode(str);
+      const K = [
+        0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+        0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+        0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+        0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+        0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+        0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+        0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+        0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+      ];
+      let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+      let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+      const bitLen = bytes.length * 8;
+      const padLen = ((bytes.length + 9 + 63) >> 6) << 6;
+      const buf = new Uint8Array(padLen);
+      buf.set(bytes);
+      buf[bytes.length] = 0x80;
+      const view = new DataView(buf.buffer);
+      view.setUint32(padLen - 8, Math.floor(bitLen / 0x100000000), false);
+      view.setUint32(padLen - 4, bitLen >>> 0, false);
+      const w = new Uint32Array(64);
+      const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+      for (let i = 0; i < padLen; i += 64) {
+        for (let j = 0; j < 16; j++) w[j] = view.getUint32(i + j * 4, false);
+        for (let j = 16; j < 64; j++) {
+          const s0 = rotr(w[j - 15], 7) ^ rotr(w[j - 15], 18) ^ (w[j - 15] >>> 3);
+          const s1 = rotr(w[j - 2], 17) ^ rotr(w[j - 2], 19) ^ (w[j - 2] >>> 10);
+          w[j] = (w[j - 16] + s0 + w[j - 7] + s1) >>> 0;
+        }
+        let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+        for (let j = 0; j < 64; j++) {
+          const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+          const ch = (e & f) ^ (~e & g);
+          const t1 = (h + S1 + ch + K[j] + w[j]) >>> 0;
+          const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+          const maj = (a & b) ^ (a & c) ^ (b & c);
+          const t2 = (S0 + maj) >>> 0;
+          h = g; g = f; f = e; e = (d + t1) >>> 0;
+          d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+        }
+        h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
+        h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
+      }
+      return [h0, h1, h2, h3, h4, h5, h6, h7].map(v => v.toString(16).padStart(8, '0')).join('');
+    }
+
+    async function hashTripCode(rawCode) {
+      const normalized = rawCode.trim().toLowerCase();
+      const input = `thailand-dec-2026:${normalized}`;
+      if (window.crypto && window.crypto.subtle) {
+        const bytes = new TextEncoder().encode(input);
+        const digest = await crypto.subtle.digest('SHA-256', bytes);
+        return Array.from(new Uint8Array(digest))
+          .map(b => b.toString(16).padStart(2, '0'))
+          .join('');
+      }
+      return sha256Fallback(input);
+    }
+
+    function generateTripCode() {
+      const words = ['bkk', 'phuket', 'phiphi', 'siam', 'patong', 'arun', 'mango', 'lotus'];
+      const bytes = new Uint32Array(3);
+      crypto.getRandomValues(bytes);
+      const w1 = words[bytes[0] % words.length];
+      const w2 = words[bytes[1] % words.length];
+      const num = String(1000 + (bytes[2] % 9000));
+      return `${w1}-${w2}-${num}`;
+    }
+
+    function buildCloudPayload(serverTimestampFn) {
+      return {
+        visitedStops: [...state.visitedStops]
+          .filter(id => typeof id === 'string' && /^[a-zA-Z0-9_-]{1,32}$/.test(id))
+          .slice(0, 40),
+        visitedDW: [...state.visitedDW]
+          .map(Number)
+          .filter(n => Number.isInteger(n) && n >= 1 && n <= 50)
+          .slice(0, 50),
+        checkedPretrip: [...state.checkedPretrip]
+          .filter(id => typeof id === 'string' && /^[a-zA-Z0-9_-]{1,32}$/.test(id))
+          .slice(0, 30),
+        day6Plan: state.day6Plan === 'B' ? 'B' : 'A',
+        updatedAt: serverTimestampFn()
+      };
+    }
+
+    async function ensureFirestore() {
+      if (cloudSync.db && cloudSync.fs) return { db: cloudSync.db, fs: cloudSync.fs };
+      if (!cloudSync.sdkPromise) {
+        cloudSync.sdkPromise = Promise.all([
+          import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js'),
+          import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js')
+        ]).then(([appMod, fsMod]) => {
+          const app = appMod.initializeApp(FIREBASE_CONFIG);
+          const canUsePersistentCache =
+            location.origin !== 'null' &&
+            (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1');
+          let db;
+          if (canUsePersistentCache) {
+            try {
+              db = fsMod.initializeFirestore(app, {
+                localCache: fsMod.persistentLocalCache({
+                  tabManager: fsMod.persistentMultipleTabManager()
+                })
+              });
+            } catch (e) {
+              db = fsMod.getFirestore(app);
+            }
+          } else {
+            db = fsMod.getFirestore(app);
+          }
+          cloudSync.db = db;
+          cloudSync.fs = fsMod;
+          return { db, fs: fsMod };
+        });
+      }
+      return cloudSync.sdkPromise;
+    }
+
+    function applyCloudSnapshotData(data) {
+      const nextStops = Array.isArray(data.visitedStops)
+        ? new Set(data.visitedStops.filter(id => typeof id === 'string'))
+        : new Set();
+      const nextDW = Array.isArray(data.visitedDW)
+        ? new Set(data.visitedDW.map(Number).filter(n => Number.isInteger(n)))
+        : new Set();
+      const nextPretrip = Array.isArray(data.checkedPretrip)
+        ? new Set(data.checkedPretrip.filter(id => typeof id === 'string'))
+        : new Set();
+      const nextPlan = (data.day6Plan === 'A' || data.day6Plan === 'B') ? data.day6Plan : state.day6Plan;
+
+      state.visitedStops = nextStops;
+      state.visitedDW = nextDW;
+      state.checkedPretrip = nextPretrip;
+      state.day6Plan = nextPlan;
+
+      saveProgress({ skipCloud: true });
+      updateProgressUI();
+      renderCurrentView();
+    }
+
+    async function pushProgressToCloud() {
+      if (!cloudSync.docRef || !cloudSync.fs) return;
+      try {
+        setSyncStatus('syncing', null);
+        await cloudSync.fs.setDoc(
+          cloudSync.docRef,
+          buildCloudPayload(cloudSync.fs.serverTimestamp)
+        );
+        setSyncStatus('synced', 'All changes synced across devices.');
+      } catch (err) {
+        console.error('Firestore push failed:', err);
+        if (!navigator.onLine) {
+          setSyncStatus('offline', 'Offline — changes saved locally and will sync when reconnected.');
+        } else {
+          setSyncStatus('error', `Sync error: ${err.message || 'Check connection and try again.'}`);
+        }
+      }
+    }
+
+    async function connectTripCode(rawCode, { isAutoReconnect = false } = {}) {
+      const cleanCode = rawCode.trim();
+      if (cleanCode.length < 8) {
+        setSyncStatus('error', 'Trip Code must be at least 8 characters.');
+        return false;
+      }
+
+      const connectBtn = document.getElementById('connectSyncBtn');
+      if (connectBtn) connectBtn.disabled = true;
+
+      try {
+        setSyncStatus('syncing', 'Connecting to cloud sync…');
+        const { db, fs } = await ensureFirestore();
+        const tripId = await hashTripCode(cleanCode);
+
+        if (cloudSync.unsubscribe) {
+          cloudSync.unsubscribe();
+          cloudSync.unsubscribe = null;
+        }
+
+        const docRef = fs.doc(db, 'trips', tripId);
+
+        const snap = await fs.getDoc(docRef);
+        if (snap.exists()) {
+          const remote = snap.data();
+          if (isAutoReconnect) {
+            applyCloudSnapshotData(remote);
+          } else {
+            // First connect on this device: union local + cloud checkmarks so nothing is lost
+            const mergedStops = new Set([...(remote.visitedStops || []), ...state.visitedStops]);
+            const mergedDW = new Set([...(remote.visitedDW || []).map(Number), ...state.visitedDW]);
+            const mergedPretrip = new Set([...(remote.checkedPretrip || []), ...state.checkedPretrip]);
+            const mergedPlan = (remote.day6Plan === 'A' || remote.day6Plan === 'B') ? remote.day6Plan : state.day6Plan;
+
+            const needsPush =
+              mergedStops.size !== (remote.visitedStops || []).length ||
+              mergedDW.size !== (remote.visitedDW || []).length ||
+              mergedPretrip.size !== (remote.checkedPretrip || []).length;
+
+            state.visitedStops = mergedStops;
+            state.visitedDW = mergedDW;
+            state.checkedPretrip = mergedPretrip;
+            state.day6Plan = mergedPlan;
+            saveProgress({ skipCloud: true });
+            updateProgressUI();
+            renderCurrentView();
+
+            if (needsPush) {
+              await fs.setDoc(docRef, buildCloudPayload(fs.serverTimestamp));
+            }
+          }
+        } else {
+          await fs.setDoc(docRef, buildCloudPayload(fs.serverTimestamp));
+        }
+
+        cloudSync.tripCode = cleanCode;
+        cloudSync.docRef = docRef;
+        try {
+          localStorage.setItem(TRIP_CODE_STORAGE_KEY, cleanCode);
+        } catch (e) {}
+        updateSyncDialogUI();
+
+        cloudSync.unsubscribe = fs.onSnapshot(
+          docRef,
+          { includeMetadataChanges: true },
+          liveSnap => {
+            if (!liveSnap.exists()) return;
+            if (!liveSnap.metadata.hasPendingWrites) {
+              applyCloudSnapshotData(liveSnap.data());
+            }
+            if (liveSnap.metadata.fromCache && !navigator.onLine) {
+              setSyncStatus('offline', 'Offline — using cached data; changes will sync automatically.');
+            } else {
+              setSyncStatus('synced', 'Connected • Real-time sync active across your devices.');
+            }
+          },
+          err => {
+            console.error('Firestore listener error:', err);
+            setSyncStatus('error', `Sync listener error: ${err.message || 'Check connection.'}`);
+          }
+        );
+
+        setSyncStatus('synced', 'Connected • Real-time sync active across your devices.');
+        return true;
+      } catch (err) {
+        console.error('Cloud sync connect failed:', err);
+        if (!navigator.onLine) {
+          setSyncStatus('offline', 'Offline — local progress is safe. Cloud sync will connect when online.');
+        } else {
+          setSyncStatus('error', `Could not connect: ${err.message || 'Please try again.'}`);
+        }
+        return false;
+      } finally {
+        if (connectBtn) connectBtn.disabled = false;
+      }
+    }
+
+    function disconnectTripCode() {
+      if (cloudSync.unsubscribe) {
+        cloudSync.unsubscribe();
+        cloudSync.unsubscribe = null;
+      }
+      cloudSync.tripCode = null;
+      cloudSync.docRef = null;
+      try {
+        localStorage.removeItem(TRIP_CODE_STORAGE_KEY);
+      } catch (e) {}
+      updateSyncDialogUI();
+      setSyncStatus('off', 'Disconnected. Your current checkmarks remain saved locally on this device.');
+    }
+
+    function initCloudSyncUI() {
+      const dialog = document.getElementById('syncDialog');
+      const triggerBtn = document.getElementById('syncTriggerBtn');
+      const connectForm = document.getElementById('syncConnectForm');
+      const codeInput = document.getElementById('tripCodeInput');
+      const genBtn = document.getElementById('generateCodeBtn');
+      const copyBtn = document.getElementById('copyCodeBtn');
+      const forceBtn = document.getElementById('forceSyncBtn');
+      const disconnectBtn = document.getElementById('disconnectSyncBtn');
+
+      if (!dialog || !triggerBtn) return;
+
+      // Fallback light-dismiss for Safari without <dialog closedby="any">
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        const outside = (e, d) => {
+          const r = d.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        let pressedOutside = false;
+        dialog.addEventListener('pointerdown', e => { pressedOutside = outside(e, dialog); });
+        dialog.addEventListener('pointerup', e => { if (pressedOutside && outside(e, dialog)) dialog.close(); });
+      }
+
+      dialog.addEventListener('close', () => {
+        dialog.returnValue = '';
+      });
+
+      triggerBtn.addEventListener('click', () => {
+        updateSyncDialogUI();
+        dialog.showModal();
+      });
+
+      if (genBtn && codeInput) {
+        genBtn.addEventListener('click', () => {
+          codeInput.value = generateTripCode();
+          codeInput.focus();
+          codeInput.select();
+        });
+      }
+
+      if (connectForm && codeInput) {
+        connectForm.addEventListener('submit', async e => {
+          e.preventDefault();
+          await connectTripCode(codeInput.value, { isAutoReconnect: false });
+        });
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          if (!cloudSync.tripCode) return;
+          try {
+            await navigator.clipboard.writeText(cloudSync.tripCode);
+            copyBtn.textContent = '✓ Copied';
+            setTimeout(() => { copyBtn.textContent = 'Copy Code'; }, 1800);
+          } catch (e) {
+            setSyncStatus('synced', `Trip Code: ${cloudSync.tripCode}`);
+          }
+        });
+      }
+
+      if (forceBtn) {
+        forceBtn.addEventListener('click', () => pushProgressToCloud());
+      }
+
+      if (disconnectBtn) {
+        disconnectBtn.addEventListener('click', () => disconnectTripCode());
+      }
+
+      window.addEventListener('online', () => {
+        if (cloudSync.tripCode && !cloudSync.unsubscribe) {
+          connectTripCode(cloudSync.tripCode, { isAutoReconnect: true });
+        }
+      });
+      window.addEventListener('offline', () => {
+        if (cloudSync.tripCode) {
+          setSyncStatus('offline', 'Offline — changes saved locally and will sync when back online.');
+        }
+      });
+
+      // Auto-reconnect if this device already has a saved Trip Code
+      try {
+        const savedCode = localStorage.getItem(TRIP_CODE_STORAGE_KEY);
+        if (savedCode && savedCode.trim().length >= 8) {
+          connectTripCode(savedCode, { isAutoReconnect: true });
+        }
+      } catch (e) {}
     }
 
     function updateProgressUI() {
-      const sDone = state.visitedStops.size;
+      const activeStops = getAllActiveStops();
+      const sDone = activeStops.filter(s => state.visitedStops.has(s.id)).length;
       const dDone = state.visitedDW.size;
       const pDone = state.checkedPretrip.size;
       const totalDone = sDone + dDone + pDone;
-      const totalItems = ITINERARY_STOPS.length + DREAM_WORLD_ITEMS.length + PRETRIP_ITEMS.length; // 19 + 43 + 12 = 74
+      const totalItems = activeStops.length + DREAM_WORLD_ITEMS.length + PRETRIP_ITEMS.length;
       const pct = Math.round((totalDone / totalItems) * 100);
 
-      document.getElementById('badgeStops').textContent = `Itinerary Stops (${sDone}/${ITINERARY_STOPS.length})`;
+      document.getElementById('badgeStops').textContent = `Itinerary Stops (${sDone}/${activeStops.length})`;
       document.getElementById('badgeDW').textContent = `Dream World (${dDone}/${DREAM_WORLD_ITEMS.length})`;
       document.getElementById('badgePretrip').textContent = `Pre-Trip (${pDone}/${PRETRIP_ITEMS.length})`;
       document.getElementById('overallPct').textContent = `${pct}%`;
@@ -2196,10 +4088,46 @@
     // -----------------------------------------------------------------------
     // 6. INTERACTION HANDLERS
     // -----------------------------------------------------------------------
-    function switchTab(tab) {
+    const THEME_STORAGE_KEY = 'color-scheme';
+    const DARK_MEDIA = window.matchMedia('(prefers-color-scheme: dark)');
+
+    function applyColorSchemeMeta(value) {
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      if (!meta) return;
+      meta.content = (value === 'light' || value === 'dark') ? value : 'light dark';
+    }
+
+    function toggleColorScheme() {
+      const systemScheme = DARK_MEDIA.matches ? 'dark' : 'light';
+      let stored = null;
+      try {
+        stored = localStorage.getItem(THEME_STORAGE_KEY);
+      } catch (e) { }
+
+      const currentRendered = (stored === 'light' || stored === 'dark') ? stored : systemScheme;
+      const target = currentRendered === 'dark' ? 'light' : 'dark';
+
+      try {
+        if (target === systemScheme) {
+          localStorage.removeItem(THEME_STORAGE_KEY);
+          applyColorSchemeMeta(null);
+        } else {
+          localStorage.setItem(THEME_STORAGE_KEY, target);
+          applyColorSchemeMeta(target);
+        }
+      } catch (e) {
+        applyColorSchemeMeta(target);
+      }
+    }
+
+    function switchTab(tab, { focusTab = false } = {}) {
       state.activeTab = tab;
-      document.querySelectorAll('.main-tab-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === tab);
+      document.querySelectorAll('#mainTabsStrip .main-tab-btn').forEach(btn => {
+        const isSelected = btn.dataset.tab === tab;
+        btn.setAttribute('aria-selected', String(isSelected));
+        btn.tabIndex = isSelected ? 0 : -1;
+        btn.toggleAttribute('focusgroupstart', isSelected);
+        if (isSelected && focusTab) btn.focus();
       });
 
       const views = ['itinerary', 'dreamworld', 'transport', 'pretrip'];
@@ -2207,15 +4135,19 @@
         const el = document.getElementById(`view-${v}`);
         if (v === tab) {
           el.classList.remove('hidden');
+          el.hidden = false;
           el.style.display = 'flex';
         } else {
           el.classList.add('hidden');
+          el.hidden = true;
           el.style.display = 'none';
         }
       });
 
       renderCurrentView();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (!focusTab) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
 
     function toggleStop(id) {
@@ -2260,7 +4192,7 @@
     // -----------------------------------------------------------------------
     // 7. RENDERERS
     // -----------------------------------------------------------------------
-    function syncDayPills() {
+    function syncDayPills({ focusTab = false } = {}) {
       const labels = {
         '1': 'Day 1 (Dec 05)',
         '2': 'Day 2 (Dec 06)',
@@ -2276,26 +4208,38 @@
         const isActive = d === state.selectedDay;
 
         btn.classList.toggle('today-highlight', isToday);
-        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', String(isActive));
+        btn.tabIndex = isActive ? 0 : -1;
+        btn.toggleAttribute('focusgroupstart', isActive);
 
         if (isToday) {
           btn.innerHTML = `${labels[d]} <span class="today-tag">Today</span>`;
         } else {
           btn.textContent = labels[d];
         }
+
+        if (isActive) {
+          if (focusTab) btn.focus();
+          btn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        }
       });
+
+      const contentEl = document.getElementById('itineraryContent');
+      if (contentEl) {
+        contentEl.setAttribute('aria-labelledby', `day-tab-${state.selectedDay}`);
+      }
     }
 
     function syncTypePills() {
       document.querySelectorAll('#typePillsStrip .sub-pill').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.type === state.typeFilter);
+        const isActive = btn.dataset.type === state.typeFilter;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', String(isActive));
       });
     }
 
-    function renderItinerary() {
-      const container = document.getElementById('itineraryContent');
-      const dayStops = ITINERARY_STOPS.filter(s => String(s.day) === state.selectedDay);
-      const filteredStops = dayStops.filter(s => {
+    function filterStopsByType(stops) {
+      return stops.filter(s => {
         const isVisited = state.visitedStops.has(s.id);
         if (state.typeFilter === 'unvisited' && isVisited) return false;
         if (state.typeFilter === 'tour' && s.category !== 'tour') return false;
@@ -2303,7 +4247,255 @@
         if (state.typeFilter === 'flight' && s.category !== 'flight') return false;
         return true;
       });
+    }
 
+    function renderStopCard(stop) {
+      const isVisited = state.visitedStops.has(stop.id);
+      const catClass = stop.category === 'tour' ? 'cat-tour' : (stop.category === 'self' ? 'cat-self' : 'cat-flight');
+
+      const mapButtonsHTML = stop.maps.map(m => `
+        <a href="${mapsUrl(m.dest)}" target="_blank" rel="noopener" class="btn-maps ${m.secondary ? 'secondary' : ''}">
+          ${m.label}
+        </a>
+      `).join('');
+
+      const dwJumpHTML = stop.jumpDreamWorld ? `
+        <button type="button" onclick="switchTab('dreamworld')" class="btn-dw-jump">
+          Open Dream World (1–43) Checklist →
+        </button>
+      ` : '';
+
+      const bottomSectionHTML = !stop.transferIncluded && stop.transit ? `
+        <div class="transit-box">
+          <div class="transit-box-header">
+            <span class="transit-box-title">Transit Options (2 Adults)</span>
+            <span class="transit-est-cost">Est. Spend: ${stop.cost}</span>
+          </div>
+          <div class="transit-cols">
+            <div class="transit-col">
+              <div class="transit-col-label">Public Transport / Walk</div>
+              <p>${stop.transit.publicWalk}</p>
+            </div>
+            <div class="transit-col">
+              <div class="transit-col-label">Grab / Bolt / Taxi</div>
+              <p>${stop.transit.grabTaxi}</p>
+            </div>
+            <div class="transit-col rec">
+              <div class="transit-col-label">Time Saved &amp; Recommendation</div>
+              <p>${stop.transit.rec}</p>
+            </div>
+          </div>
+        </div>
+      ` : `
+        <div class="included-footer">
+          <span class="included-badge">✓ Private Transfer Included</span>
+          <span><strong>Cost:</strong> ${stop.cost}</span>
+        </div>
+      `;
+
+      return `
+        <article class="stop-card ${isVisited ? 'visited' : ''}">
+          <div class="stop-card-top">
+            <div class="stop-main">
+              <div class="stop-meta-row">
+                <span class="time-chip">${stop.time}</span>
+                <span class="cat-chip ${catClass}">${stop.categoryLabel}</span>
+              </div>
+              <h3 class="stop-title">${stop.title}</h3>
+              <p class="stop-desc">${stop.desc}</p>
+              <div class="stop-actions-row">
+                ${mapButtonsHTML}
+                ${dwJumpHTML}
+              </div>
+            </div>
+            <button
+              type="button"
+              onclick="toggleStop('${stop.id}')"
+              aria-pressed="${isVisited}"
+              class="btn-visit ${isVisited ? 'checked' : ''}"
+            >
+              ${isVisited ? '✓ Visited' : 'Mark as Visited'}
+            </button>
+          </div>
+          ${bottomSectionHTML}
+        </article>
+      `;
+    }
+
+    function selectDay6Plan(planKey, { focusTab = false } = {}) {
+      if (planKey !== 'A' && planKey !== 'B') return;
+      state.day6Plan = planKey;
+      saveProgress();
+      updateProgressUI();
+
+      const tablist = document.getElementById('day6PlanTablist');
+      if (!tablist) return;
+
+      const tabs = [...tablist.querySelectorAll('[role="tab"]')];
+      tabs.forEach(tab => {
+        const isSelected = tab.dataset.plan === planKey;
+        tab.setAttribute('aria-selected', String(isSelected));
+        tab.tabIndex = isSelected ? 0 : -1;
+        tab.toggleAttribute('focusgroupstart', isSelected);
+        if (isSelected) {
+          if (focusTab) tab.focus();
+          tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        }
+      });
+
+      ['A', 'B'].forEach(k => {
+        const panel = document.getElementById(`day6-panel-${k.toLowerCase()}`);
+        if (!panel) return;
+        panel.hidden = k === planKey ? false : 'until-found';
+      });
+    }
+
+    function bindDay6TabEvents() {
+      const tablist = document.getElementById('day6PlanTablist');
+      if (!tablist) return;
+      const tabs = [...tablist.querySelectorAll('[role="tab"]')];
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => {
+          selectDay6Plan(tab.dataset.plan);
+        });
+
+        tab.addEventListener('keydown', e => {
+          let nextIdx = null;
+          if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') nextIdx = 0;
+          else if (e.key === 'End') nextIdx = tabs.length - 1;
+          if (nextIdx !== null) {
+            e.preventDefault();
+            selectDay6Plan(tabs[nextIdx].dataset.plan, { focusTab: true });
+          }
+        });
+      });
+
+      ['A', 'B'].forEach(k => {
+        const panel = document.getElementById(`day6-panel-${k.toLowerCase()}`);
+        if (!panel) return;
+        panel.addEventListener('beforematch', () => {
+          selectDay6Plan(k);
+        });
+      });
+    }
+
+    function goToDay(dayStr) {
+      state.selectedDay = String(dayStr);
+      syncDayPills();
+      renderItinerary();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderDayNavFooter(dayStr) {
+      const dayNum = Number(dayStr);
+      const shortLabels = {
+        1: 'Day 1 (Dec 05)',
+        2: 'Day 2 (Dec 06)',
+        3: 'Day 3 (Dec 07)',
+        4: 'Day 4 (Dec 08)',
+        5: 'Day 5 (Dec 09)',
+        6: 'Day 6 (Dec 10)'
+      };
+      const prevBtn = dayNum > 1
+        ? `<button type="button" class="btn-day-nav prev" onclick="goToDay(${dayNum - 1})">← ${shortLabels[dayNum - 1]}</button>`
+        : `<span class="btn-day-nav spacer" aria-hidden="true"></span>`;
+      const nextBtn = dayNum < 6
+        ? `<button type="button" class="btn-day-nav next" onclick="goToDay(${dayNum + 1})">${shortLabels[dayNum + 1]} →</button>`
+        : `<span class="btn-day-nav spacer" aria-hidden="true"></span>`;
+      return `<nav class="day-nav-footer" aria-label="Adjacent Trip Days">${prevBtn}${nextBtn}</nav>`;
+    }
+
+    function renderDay6Itinerary(container) {
+      const plans = [DAY6_PLAN_DATA.A, DAY6_PLAN_DATA.B];
+
+      const tabsHTML = plans.map(pl => {
+        const isSelected = state.day6Plan === pl.key;
+        return `
+          <button
+            type="button"
+            role="tab"
+            class="plan-tab"
+            id="day6-tab-${pl.key.toLowerCase()}"
+            data-plan="${pl.key}"
+            aria-selected="${isSelected}"
+            tabindex="${isSelected ? '0' : '-1'}"
+            ${isSelected ? 'focusgroupstart' : ''}
+          >
+            <span class="plan-tab-kicker">${pl.kicker}</span>
+            <span class="plan-tab-title">${pl.title}</span>
+            <span class="plan-tab-meta">${pl.shortMeta}</span>
+          </button>
+        `;
+      }).join('');
+
+      const panelsHTML = plans.map(pl => {
+        const isSelected = state.day6Plan === pl.key;
+        const filteredStops = filterStopsByType(pl.stops);
+        const bodyHTML = filteredStops.length === 0
+          ? `
+            <div class="empty-state">
+              <p><strong>No stops match this filter for ${pl.kicker} (${pl.title}).</strong></p>
+              <button type="button" onclick="resetTypeFilter()" class="sub-pill active" style="margin-top: 10px;">
+                Show All Stops for This Day
+              </button>
+            </div>
+          `
+          : `<div class="stops-stack">${filteredStops.map(renderStopCard).join('')}</div>`;
+
+        return `
+          <div
+            role="tabpanel"
+            id="day6-panel-${pl.key.toLowerCase()}"
+            aria-labelledby="day6-tab-${pl.key.toLowerCase()}"
+            ${isSelected ? '' : 'hidden="until-found"'}
+          >
+            <div class="plan-panel-inner">
+              <div class="plan-overview-banner ${pl.key === 'B' ? 'plan-b' : ''}">
+                <div class="plan-overview-head">
+                  <span class="plan-overview-title">${pl.kicker}: ${pl.title}</span>
+                  <span class="plan-overview-badge">${pl.badge}</span>
+                </div>
+                <p class="plan-overview-desc">${pl.summary}</p>
+                <div class="plan-overview-note">${pl.note}</div>
+              </div>
+              ${bodyHTML}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="day-header-block" style="margin-bottom: 10px;">
+          <h2>${DAY6_HEADER.dayHeader}</h2>
+          <p>${DAY6_HEADER.daySubtitle}</p>
+        </div>
+        <div class="plan-tabs">
+          <div class="plan-tablist" id="day6PlanTablist" role="tablist" focusgroup="tablist nomemory" aria-label="Day 6 Checkout Plan">
+            ${tabsHTML}
+          </div>
+          <div class="plan-panels">
+            ${panelsHTML}
+          </div>
+        </div>
+        ${renderDayNavFooter('6')}
+      `;
+
+      bindDay6TabEvents();
+    }
+
+    function renderItinerary() {
+      const container = document.getElementById('itineraryContent');
+
+      if (state.selectedDay === '6') {
+        renderDay6Itinerary(container);
+        return;
+      }
+
+      const dayStops = ITINERARY_STOPS.filter(s => String(s.day) === state.selectedDay);
+      const filteredStops = filterStopsByType(dayStops);
       const headerInfo = dayStops[0] || { dayHeader: `Day ${state.selectedDay}`, daySubtitle: '' };
 
       const day5RouteBanner = state.selectedDay === '5' ? `
@@ -2318,115 +4510,34 @@
         </div>
       ` : '';
 
-      const day6PlanBanner = state.selectedDay === '6' ? `
-        <div class="plan-grid">
-          ${DAY6_PLANS.map(pl => `
-            <div class="plan-box" style="margin-bottom:0;">
-              <h3>${pl.title}</h3>
-              <div class="plan-sub">${pl.sub}</div>
-              <ol>${pl.steps.map(st => `<li><b>${st[0]}</b>${st[1]}</li>`).join('')}</ol>
-            </div>
-          `).join('')}
-        </div>
-      ` : '';
-
       if (filteredStops.length === 0) {
         container.innerHTML = `
           <div class="day-header-block" style="margin-bottom: 10px;">
             <h2>${headerInfo.dayHeader}</h2>
             <p>${headerInfo.daySubtitle}</p>
           </div>
-          ${day5RouteBanner}${day6PlanBanner}
+          ${day5RouteBanner}
           <div class="empty-state">
             <p><strong>No stops match this filter for ${headerInfo.dayHeader}.</strong></p>
             <button type="button" onclick="resetTypeFilter()" class="sub-pill active" style="margin-top: 10px;">
               Show All Stops for This Day
             </button>
           </div>
+          ${renderDayNavFooter(state.selectedDay)}
         `;
         return;
       }
 
-      const cardsHTML = filteredStops.map(stop => {
-        const isVisited = state.visitedStops.has(stop.id);
-        const catClass = stop.category === 'tour' ? 'cat-tour' : (stop.category === 'self' ? 'cat-self' : 'cat-flight');
-
-        const mapButtonsHTML = stop.maps.map(m => `
-          <a href="${mapsUrl(m.dest)}" target="_blank" rel="noopener" class="btn-maps ${m.secondary ? 'secondary' : ''}">
-            ${m.label}
-          </a>
-        `).join('');
-
-        const dwJumpHTML = stop.jumpDreamWorld ? `
-          <button type="button" onclick="switchTab('dreamworld')" class="btn-dw-jump">
-            Open Dream World (1–43) Checklist →
-          </button>
-        ` : '';
-
-        const bottomSectionHTML = !stop.transferIncluded && stop.transit ? `
-          <div class="transit-box">
-            <div class="transit-box-header">
-              <span class="transit-box-title">Transit Options (2 Adults)</span>
-              <span class="transit-est-cost">Est. Spend: ${stop.cost}</span>
-            </div>
-            <div class="transit-cols">
-              <div class="transit-col">
-                <div class="transit-col-label">Public Transport / Walk</div>
-                <p>${stop.transit.publicWalk}</p>
-              </div>
-              <div class="transit-col">
-                <div class="transit-col-label">Grab / Bolt / Taxi</div>
-                <p>${stop.transit.grabTaxi}</p>
-              </div>
-              <div class="transit-col rec">
-                <div class="transit-col-label">Time Saved &amp; Recommendation</div>
-                <p>${stop.transit.rec}</p>
-              </div>
-            </div>
-          </div>
-        ` : `
-          <div class="included-footer">
-            <span class="included-badge">✓ Private Transfer Included</span>
-            <span><strong>Cost:</strong> ${stop.cost}</span>
-          </div>
-        `;
-
-        return `
-          <article class="stop-card ${isVisited ? 'visited' : ''}">
-            <div class="stop-card-top">
-              <div class="stop-main">
-                <div class="stop-meta-row">
-                  <span class="time-chip">${stop.time}</span>
-                  <span class="cat-chip ${catClass}">${stop.categoryLabel}</span>
-                </div>
-                <h3 class="stop-title">${stop.title}</h3>
-                <p class="stop-desc">${stop.desc}</p>
-                <div class="stop-actions-row">
-                  ${mapButtonsHTML}
-                  ${dwJumpHTML}
-                </div>
-              </div>
-              <button
-                type="button"
-                onclick="toggleStop('${stop.id}')"
-                aria-pressed="${isVisited}"
-                class="btn-visit ${isVisited ? 'checked' : ''}"
-              >
-                ${isVisited ? '✓ Visited' : 'Mark as Visited'}
-              </button>
-            </div>
-            ${bottomSectionHTML}
-          </article>
-        `;
-      }).join('');
+      const cardsHTML = filteredStops.map(renderStopCard).join('');
 
       container.innerHTML = `
         <div class="day-header-block" style="margin-bottom: 10px;">
           <h2>${headerInfo.dayHeader}</h2>
           <p>${headerInfo.daySubtitle}</p>
         </div>
-        ${day5RouteBanner}${day6PlanBanner}
+        ${day5RouteBanner}
         <div class="stops-stack">${cardsHTML}</div>
+        ${renderDayNavFooter(state.selectedDay)}
       `;
     }
 
@@ -2454,12 +4565,11 @@
 
         return `
           <div class="dw-item-card ${isVisited ? 'visited' : ''}">
-            <div style="flex:1; min-width:0;">
+            <div style="flex:1 1 240px; min-width:0;">
               <div class="dw-item-header">
                 <span class="dw-num">#${item.num}</span>
                 <span class="dw-name">${item.name}</span>
                 ${tagHTML}
-                <a href="${mapsUrl(DREAM_WORLD_DEST)}" target="_blank" rel="noopener" class="mini-map-link">📍 Maps</a>
               </div>
               <p class="dw-desc">${item.desc}</p>
             </div>
@@ -2480,7 +4590,7 @@
       // Wholesale Matrix
       document.getElementById('wholesaleTableBody').innerHTML = WHOLESALE_MATRIX.map(w => `
         <tr>
-          <td class="place-cell">${w.place}</td>
+          <th scope="row" class="place-cell">${w.place}</th>
           <td>${w.buys}</td>
           <td style="white-space:nowrap;">${w.hours}</td>
           <td class="pick-cell">${w.slot}</td>
@@ -2493,7 +4603,7 @@
       // Core 7 Routes
       document.getElementById('coreRoutesTableBody').innerHTML = CORE_7_ROUTES.map(r => `
         <tr>
-          <td class="place-cell">${r.route}</td>
+          <th scope="row" class="place-cell">${r.route}</th>
           <td>${r.transit}</td>
           <td>${r.grab}</td>
           <td class="pick-cell">${r.rec}</td>
@@ -2507,23 +4617,23 @@
       if (state.cityFilter === 'all' || state.cityFilter === 'bangkok') {
         html += `
           <div>
-            <h3 style="font-size:0.84rem; font-weight:800; margin-bottom:8px;">Bangkok (from Hotel De Bangkok, Pratunam) — 14 Spots</h3>
-            <div class="table-wrap">
-              <table class="data-table">
+            <h3 style="font-size:0.98rem; font-weight:800; margin-bottom:8px;">Bangkok (from Hotel De Bangkok, Pratunam) — 14 Spots</h3>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Bangkok Optional Places and Transport">
+              <table class="data-table optional-table">
                 <thead>
                   <tr>
-                    <th>Place</th>
-                    <th>Walk</th>
-                    <th>Public Transport</th>
-                    <th>Grab / Bolt</th>
-                    <th>Easy Pick</th>
-                    <th>Maps</th>
+                    <th scope="col">Place</th>
+                    <th scope="col">Walk</th>
+                    <th scope="col">Public Transport</th>
+                    <th scope="col">Grab / Bolt</th>
+                    <th scope="col">Easy Pick</th>
+                    <th scope="col">Maps</th>
                   </tr>
                 </thead>
                 <tbody>
                   ${BANGKOK_OPTIONAL.map(p => `
                     <tr>
-                      <td class="place-cell">${p.place}</td>
+                      <th scope="row" class="place-cell">${p.place}</th>
                       <td>${p.walk}</td>
                       <td>${p.transit}</td>
                       <td>${p.grab}</td>
@@ -2541,23 +4651,23 @@
       if (state.cityFilter === 'all' || state.cityFilter === 'phuket') {
         html += `
           <div style="display:flex; flex-direction:column; gap:10px;">
-            <h3 style="font-size:0.84rem; font-weight:800;">Phuket (from The Ashlee Plaza, Patong) — 11 Spots</h3>
-            <div class="table-wrap">
-              <table class="data-table">
+            <h3 style="font-size:0.98rem; font-weight:800;">Phuket (from The Ashlee Plaza, Patong) — 11 Spots</h3>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Phuket Optional Places and Transport">
+              <table class="data-table optional-table">
                 <thead>
                   <tr>
-                    <th>Place</th>
-                    <th>Walk</th>
-                    <th>Public Transport</th>
-                    <th>Grab / Bolt</th>
-                    <th>Easy Pick</th>
-                    <th>Maps</th>
+                    <th scope="col">Place</th>
+                    <th scope="col">Walk</th>
+                    <th scope="col">Public Transport</th>
+                    <th scope="col">Grab / Bolt</th>
+                    <th scope="col">Easy Pick</th>
+                    <th scope="col">Maps</th>
                   </tr>
                 </thead>
                 <tbody>
                   ${PHUKET_OPTIONAL.map(p => `
                     <tr>
-                      <td class="place-cell">${p.place}</td>
+                      <th scope="row" class="place-cell">${p.place}</th>
                       <td>${p.walk}</td>
                       <td>${p.transit}</td>
                       <td>${p.grab}</td>
@@ -2623,29 +4733,82 @@
       else if (state.activeTab === 'pretrip') renderPretrip();
     }
 
+    function initPillScrollHints() {
+      if (CSS.supports('animation-timeline', 'scroll()') || typeof IntersectionObserver === 'undefined') return;
+      document.querySelectorAll('.pill-strip').forEach(scroller => {
+        const first = scroller.firstElementChild;
+        const last = scroller.lastElementChild;
+        if (!first || !last || first === last) return;
+        const observer = new IntersectionObserver(entries => {
+          for (const { target, intersectionRatio } of entries) {
+            scroller.classList.toggle(target === first ? 'more-start' : 'more-end', intersectionRatio < 1);
+          }
+        }, { root: scroller, threshold: 1, rootMargin: '1px' });
+        observer.observe(first);
+        observer.observe(last);
+      });
+    }
+
     // -----------------------------------------------------------------------
     // 8. INITIALIZATION
     // -----------------------------------------------------------------------
     document.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('versionBadge').textContent = `Version: v${APP_VERSION}`;
-
       loadProgress();
       updateProgressUI();
       syncDayPills();
       syncTypePills();
       renderItinerary();
+      initPillScrollHints();
+      initCloudSyncUI();
 
-      // Main Tabs
-      document.querySelectorAll('.main-tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      // Theme Toggle + Cross-Tab Sync
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', toggleColorScheme);
+      }
+      window.addEventListener('storage', e => {
+        if (e.key === THEME_STORAGE_KEY) {
+          applyColorSchemeMeta(e.newValue);
+        }
       });
 
-      // Day Pills
-      document.querySelectorAll('#dayPillsStrip .day-pill').forEach(btn => {
+      // Main Tabs (click + arrow-key navigation)
+      const mainTabBtns = [...document.querySelectorAll('#mainTabsStrip .main-tab-btn')];
+      mainTabBtns.forEach((btn, idx) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        btn.addEventListener('keydown', e => {
+          let nextIdx = null;
+          if (e.key === 'ArrowRight') nextIdx = (idx + 1) % mainTabBtns.length;
+          else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + mainTabBtns.length) % mainTabBtns.length;
+          else if (e.key === 'Home') nextIdx = 0;
+          else if (e.key === 'End') nextIdx = mainTabBtns.length - 1;
+          if (nextIdx !== null) {
+            e.preventDefault();
+            switchTab(mainTabBtns[nextIdx].dataset.tab, { focusTab: true });
+          }
+        });
+      });
+
+      // Day Pills (click + arrow-key navigation)
+      const dayPillBtns = [...document.querySelectorAll('#dayPillsStrip .day-pill')];
+      dayPillBtns.forEach((btn, idx) => {
         btn.addEventListener('click', () => {
           state.selectedDay = btn.dataset.day;
           syncDayPills();
           renderItinerary();
+        });
+        btn.addEventListener('keydown', e => {
+          let nextIdx = null;
+          if (e.key === 'ArrowRight') nextIdx = (idx + 1) % dayPillBtns.length;
+          else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + dayPillBtns.length) % dayPillBtns.length;
+          else if (e.key === 'Home') nextIdx = 0;
+          else if (e.key === 'End') nextIdx = dayPillBtns.length - 1;
+          if (nextIdx !== null) {
+            e.preventDefault();
+            state.selectedDay = dayPillBtns[nextIdx].dataset.day;
+            syncDayPills({ focusTab: true });
+            renderItinerary();
+          }
         });
       });
 
@@ -2663,7 +4826,9 @@
         btn.addEventListener('click', () => {
           state.dwZone = btn.dataset.zone;
           document.querySelectorAll('#dwZoneStrip .sub-pill').forEach(p => {
-            p.classList.toggle('active', p.dataset.zone === state.dwZone);
+            const isActive = p.dataset.zone === state.dwZone;
+            p.classList.toggle('active', isActive);
+            p.setAttribute('aria-pressed', String(isActive));
           });
           renderDreamWorld();
         });
@@ -2674,6 +4839,7 @@
       dwUnvisitedBtn.addEventListener('click', () => {
         state.dwUnvisitedOnly = !state.dwUnvisitedOnly;
         dwUnvisitedBtn.classList.toggle('active', state.dwUnvisitedOnly);
+        dwUnvisitedBtn.setAttribute('aria-pressed', String(state.dwUnvisitedOnly));
         dwUnvisitedBtn.textContent = `Unvisited Only: ${state.dwUnvisitedOnly ? 'On' : 'Off'}`;
         renderDreamWorld();
       });
@@ -2683,7 +4849,9 @@
         btn.addEventListener('click', () => {
           state.cityFilter = btn.dataset.city;
           document.querySelectorAll('#cityPillsStrip .sub-pill').forEach(p => {
-            p.classList.toggle('active', p.dataset.city === state.cityFilter);
+            const isActive = p.dataset.city === state.cityFilter;
+            p.classList.toggle('active', isActive);
+            p.setAttribute('aria-pressed', String(isActive));
           });
           renderTransportTab();
         });

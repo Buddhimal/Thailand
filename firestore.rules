@@ -1,0 +1,134 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model & Access Architecture
+// ===============================================================
+//
+// Access Model:
+//   Single-page static travel checklist app (GitHub Pages) syncing progress
+//   between travelers via a client-entered Shared Trip Code (no Firebase Auth).
+//   The client derives the document ID as:
+//     SHA-256("thailand-dec-2026:" + normalizedCode) -> ^[a-f0-9]{64}$
+//   Security relies on:
+//     1. Non-enumerability (`allow list: if false;`) + 256-bit hex document IDs.
+//     2. Strict schema, type, enum, server-timestamp, and payload-size validation
+//        on both `create` and `update`.
+//     3. No document deletion (`allow delete: if false;`) and default-deny
+//        everywhere outside `/trips/{tripId}`.
+//   Note: Because Firebase Auth is not used, anyone who knows or guesses the
+//   Shared Trip Code can read/update that trip's checklist document. Travelers
+//   should use a high-entropy Shared Trip Code and store no PII in documents.
+//
+// Collection: /trips/{tripId}
+// Document ID: 64-character lowercase hexadecimal SHA-256 digest (^[a-f0-9]{64}$)
+// Fields (all required; no extraneous fields allowed):
+//   - visitedStops: list<string> (required, max 40 items, each ^[a-zA-Z0-9_-]{1,32}$,
+//       joined length <= 1024 chars) - Itinerary stop IDs (e.g., "stop-1", "stop-d6a-1")
+//   - visitedDW: list<int> (required, max 50 items, each integer in 1..50)
+//       - Dream World attraction numbers (1..43)
+//   - checkedPretrip: list<string> (required, max 30 items, each ^[a-zA-Z0-9_-]{1,32}$,
+//       joined length <= 768 chars) - Pre-trip checklist IDs (e.g., "pre-1")
+//   - day6Plan: string (required, enum: "A" | "B") - Selected Day 6 checkout plan
+//   - updatedAt: timestamp (required, must equal request.time via serverTimestamp())
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Validate 64-char lowercase hex SHA-256 trip document ID
+    function isValidTripId(tripId) {
+      return tripId is string && tripId.matches('^[a-f0-9]{64}$');
+    }
+
+    // Enforce exact allowed field set (no extraneous fields)
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    // Enforce all required fields are present
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    // Validate a bounded list of short alphanumeric/hyphen/underscore string IDs.
+    // Using join(',') also rejects non-string elements and caps total byte size.
+    function isValidStringIdList(items, maxItems, maxJoinedChars) {
+      return items is list &&
+        items.size() <= maxItems &&
+        (
+          items.size() == 0 ||
+          (
+            items.join(',').size() <= maxJoinedChars &&
+            items.join(',').matches('^[a-zA-Z0-9_-]{1,32}(,[a-zA-Z0-9_-]{1,32})*$')
+          )
+        );
+    }
+
+    // Validate a bounded list of Dream World attraction numbers (integers 1..50).
+    // Prevents non-integer elements (e.g. large strings or maps) inside the array.
+    function isValidDreamWorldList(items) {
+      return items is list &&
+        items.size() <= 50 &&
+        items.hasOnly([
+          1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+          11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+          21, 22, 23, 24, 25, 26, 27, 28, 29, 30,
+          31, 32, 33, 34, 35, 36, 37, 38, 39, 40,
+          41, 42, 43, 44, 45, 46, 47, 48, 49, 50
+        ]);
+    }
+
+    // ===============================================================
+    // Domain Validators (called on both create and update)
+    // ===============================================================
+
+    function isValidTrip(data) {
+      let allowedFields = [
+        'visitedStops',
+        'visitedDW',
+        'checkedPretrip',
+        'day6Plan',
+        'updatedAt'
+      ];
+
+      return hasOnlyAllowedFields(data, allowedFields) &&
+        hasRequiredFields(data, allowedFields) &&
+        isValidStringIdList(data.visitedStops, 40, 1024) &&
+        isValidDreamWorldList(data.visitedDW) &&
+        isValidStringIdList(data.checkedPretrip, 30, 768) &&
+        data.day6Plan is string &&
+        data.day6Plan in ['A', 'B'] &&
+        data.updatedAt is timestamp &&
+        data.updatedAt == request.time;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    match /trips/{tripId} {
+      // Allow direct document fetches only for valid 64-char lowercase hex IDs
+      allow get: if isValidTripId(tripId);
+
+      // Never allow collection listing / enumeration of trip IDs
+      allow list: if false;
+
+      // Enforce identical strict schema and size validation on create & update
+      allow create: if isValidTripId(tripId) && isValidTrip(request.resource.data);
+      allow update: if isValidTripId(tripId) && isValidTrip(request.resource.data);
+
+      // Disallow deletion; clearing progress writes empty arrays instead
+      allow delete: if false;
+    }
+
+    // Explicit default deny for all other paths and nested subcollections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
