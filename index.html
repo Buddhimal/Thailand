@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -1119,8 +1120,59 @@
       font-size: 0.85rem;
       color: var(--text-muted);
     }
+
+    .plan-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      margin-bottom: 12px
+    }
+
+    .plan-box h3 {
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 2px
+    }
+
+    .plan-box .plan-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 8px
+    }
+
+    .plan-box ol {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px
+    }
+
+    .plan-box li {
+      font-size: 0.82rem;
+      line-height: 1.45
+    }
+
+    .plan-box li b {
+      color: var(--primary);
+      margin-right: 6px
+    }
+
+    .plan-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 12px
+    }
+
+    @media (min-width:640px) {
+      .plan-grid {
+        grid-template-columns: 1fr 1fr
+      }
+    }
   </style>
 </head>
+
 <body>
 
   <!-- ===================================================================== -->
@@ -1132,7 +1184,7 @@
         <div>
           <div class="title-row">
             <h1 class="app-title">Thailand Dec 2026</h1>
-            <span id="versionBadge" class="version-pill">Version: v2</span>
+            <span id="versionBadge" class="version-pill">Version: v5</span>
           </div>
           <p class="app-subtitle">5 Nights / 6 Days • Bangkok &amp; Phuket • 2 Adults</p>
         </div>
@@ -1153,7 +1205,7 @@
       <div class="stats-row">
         <span id="badgeStops" class="stat-badge teal">Itinerary Stops (0/19)</span>
         <span id="badgeDW" class="stat-badge green">Dream World (0/43)</span>
-        <span id="badgePretrip" class="stat-badge amber">Pre-Trip (0/12)</span>
+        <span id="badgePretrip" class="stat-badge amber">Pre-Trip (0/20)</span>
         <span id="overallPct" class="pct-label">0%</span>
       </div>
       <div class="progress-track">
@@ -1192,7 +1244,8 @@
           <strong class="box-heading">Flights &amp; Entry Requirements</strong>
           <div>• <strong>International (FD 141 / FD 140):</strong> Bangkok DMK Terminal 1</div>
           <div>• <strong>Domestic Phuket (FD 3037 / FD 3035):</strong> Bangkok DMK Terminal 2</div>
-          <div>• <strong>Entry:</strong> Submit TDAC online within 3 days before arrival + 20,000 THB/pax show money.</div>
+          <div>• <strong>Entry:</strong> Submit TDAC online within 3 days before arrival + 20,000 THB/pax show money.
+          </div>
         </div>
       </div>
     </details>
@@ -1232,14 +1285,11 @@
       <div class="route-banner" style="background: var(--primary-soft); border-color: var(--primary-border);">
         <div>
           <div class="route-banner-title" style="color: #042f2e;">Dream World Bangkok — Theme Park Navigation</div>
-          <div class="route-banner-sub" style="color: #134e4a;">Day 1 • Sat, Dec 05 • 10:30 AM – 04:30 PM (Private round-trip transfers included)</div>
+          <div class="route-banner-sub" style="color: #134e4a;">Day 1 • Sat, Dec 05 • 10:30 AM – 04:30 PM (Private
+            round-trip transfers included)</div>
         </div>
-        <a
-          href="https://www.google.com/maps/dir/?api=1&destination=Dream+World+Bangkok+Thailand"
-          target="_blank"
-          rel="noopener"
-          class="btn-maps"
-        >
+        <a href="https://www.google.com/maps/dir/?api=1&destination=Dream+World+Bangkok+Thailand" target="_blank"
+          rel="noopener" class="btn-maps">
           📍 Google Maps Directions
         </a>
       </div>
@@ -1253,11 +1303,13 @@
         <div class="dw-route-grid">
           <div class="dw-step-box">
             <div class="dw-step-title">Step 1 (10:30–11:30 AM) • Entrance &amp; Photo Zones</div>
-            <div>#1 Dream World Plaza, #2 Love Garden, #3 7 Wonders, #10 Dreamy Garden, #12 Photopia, #13 Giant House</div>
+            <div>#1 Dream World Plaza, #2 Love Garden, #3 7 Wonders, #10 Dreamy Garden, #12 Photopia, #13 Giant House
+            </div>
           </div>
           <div class="dw-step-box">
             <div class="dw-step-title">Step 2 (11:30 AM–12:45 PM) • Indoor &amp; Mid-Park Thrills</div>
-            <div>#14 4D Adventure, #17 Hurricane, #23 Antique Car, #24 Sky Coaster, #27 Viking, #28 Bump Car, #29 Black Hole Coaster</div>
+            <div>#14 4D Adventure, #17 Hurricane, #23 Antique Car, #24 Sky Coaster, #27 Viking, #28 Bump Car, #29 Black
+              Hole Coaster</div>
           </div>
           <div class="dw-step-box">
             <div class="dw-step-title">Step 3 (12:45–01:45 PM) • Buffet Lunch</div>
@@ -1265,11 +1317,13 @@
           </div>
           <div class="dw-step-box">
             <div class="dw-step-title">Step 4 (01:45–03:00 PM) • Snow Town, Go-Kart &amp; Thrills</div>
-            <div>#32 Snow Town (-5°C, jackets/boots provided, bring socks), #43 Go-Kart, #42 Tornado, #33 Raptor, #38 Crazy Bus</div>
+            <div>#32 Snow Town (-5°C, jackets/boots provided, bring socks), #43 Go-Kart, #42 Tornado, #33 Raptor, #38
+              Crazy Bus</div>
           </div>
           <div class="dw-step-box">
             <div class="dw-step-title">Step 5 (03:00–03:50 PM) • Water Rides (Wet Zone Last)</div>
-            <div>#41 Grand Canyon, #31 Super Splash, #26 Bump Boat — change into dry clothes afterward before boarding van</div>
+            <div>#41 Grand Canyon, #31 Super Splash, #26 Bump Boat — change into dry clothes afterward before boarding
+              van</div>
           </div>
           <div class="dw-step-box">
             <div class="dw-step-title">Step 6 (03:50–04:30 PM) • Relaxed Return</div>
@@ -1292,6 +1346,22 @@
         </div>
       </div>
 
+      <div class="plan-box">
+        <h3>Saturday Dec 5 visiting order (10:30 AM – 4:30 PM)</h3>
+        <div class="plan-sub">Shows skipped. Water rides last. Cable Car (#5) does not run every day; Monorail (#34) is
+          the backup.</div>
+        <ol>
+          <li><b>10:30–11:30</b> Entrance &amp; photos: #1 Plaza, #2 Love Garden, #3 7 Wonders, #10 Dreamy Garden, #12
+            Photopia, #13 Giant House</li>
+          <li><b>11:30–12:45</b> Indoor &amp; mid-park thrills: #14, #17, #23, #24, #27, #28, #29</li>
+          <li><b>12:45–1:45</b> Buffet lunch at #20 Food Pavilion (optional #18 Animal Farm)</li>
+          <li><b>1:45–3:00</b> #32 Snow Town, #43 Go Kart, #42 Tornado, #33 Raptor, #38 Crazy Bus</li>
+          <li><b>3:00–3:50</b> Water rides last: #41 Grand Canyon, #31 Super Splash, #26 Bump Boat (change into dry
+            clothes after)</li>
+          <li><b>3:50–4:30</b> Return via #34 Monorail or #5 Cable Car; #8 Speedy Mouse or #6 Sightseeing Train if time
+            allows</li>
+        </ol>
+      </div>
       <div id="dreamWorldList" class="stops-stack"></div>
     </section>
 
@@ -1302,7 +1372,9 @@
       <!-- Contactless Payment Tip Box -->
       <div class="payment-tip-box">
         <strong class="tip-title">Contactless Visa / Mastercard Tap-to-Pay Tip</strong>
-        Tap a contactless <strong>Visa or Mastercard</strong> directly at Bangkok <strong>MRT Blue Line</strong> fare gates and on the <strong>Phuket Smart Bus</strong>. Carry small THB cash notes &amp; coins for BTS Skytrain, Chao Phraya river boats, Sampheng wholesale stalls, and street food.
+        Tap a contactless <strong>Visa or Mastercard</strong> directly at Bangkok <strong>MRT Blue Line</strong> fare
+        gates and on the <strong>Phuket Smart Bus</strong>. Carry small THB cash notes &amp; coins for BTS Skytrain,
+        Chao Phraya river boats, Sampheng wholesale stalls, and street food.
       </div>
 
       <!-- Wholesale & Budget Shopping Quick Matrix -->
@@ -1377,7 +1449,8 @@
         <div class="section-card-head">
           <div>
             <h2>Pre-Trip &amp; Findings Checklist (12 Items)</h2>
-            <p class="sub">Public holiday crowd alerts, TDAC arrival card, baggage weight limits, and hotel timing checks. Tap any card to check it off.</p>
+            <p class="sub">Public holiday crowd alerts, TDAC arrival card, baggage weight limits, and hotel timing
+              checks. Tap any card to check it off.</p>
           </div>
         </div>
       </div>
@@ -1390,7 +1463,7 @@
   <!-- JAVASCRIPT                                                            -->
   <!-- ===================================================================== -->
   <script>
-    const APP_VERSION = 2;
+    const APP_VERSION = 5;
     const STORAGE_KEY = 'thailand_dec2026_v5';
 
     function mapsUrl(destination) {
@@ -1403,6 +1476,29 @@
     // -----------------------------------------------------------------------
     // 1. ALL 19 ITINERARY STOPS
     // -----------------------------------------------------------------------
+    const DAY6_PLANS = [
+      {
+        title: 'Plan A: Checkout 1:00 PM', sub: 'Shop near the hotel first, Siam area after checkout with bags held at reception.', steps: [
+          ['09:00', 'Breakfast and pack (each bag 20 kg or less). Keep passports and valuables in your day bag.'],
+          ['09:30', 'Platinum Mall, Pratunam Market, Indra Square (about 10 min walk).'],
+          ['12:45', 'Back to the hotel, check out by 1:00 PM, leave bags at reception.'],
+          ['13:15', 'BTS or Grab to Siam: MBK Food Court lunch, then Siam Paragon / CentralWorld with a day bag only.'],
+          ['15:30', 'Head back, be at the hotel by about 16:00 and collect bags.'],
+          ['16:30', 'Private transfer to DMK T1, flight at 20:10.']
+        ]
+      },
+      {
+        title: 'Plan B: Late checkout 3:00 PM', sub: 'Siam area first with bags in the room, then a short walk nearby after checkout. Confirm the late checkout and any fee with the hotel; if not possible, use Plan A.', steps: [
+          ['09:00', 'Breakfast, light packing, leave bags in the room.'],
+          ['09:30', 'Siam Paragon, CentralWorld, MBK; lunch at MBK Food Court (70–150 THB).'],
+          ['14:15', 'Back at the hotel, final pack (each bag 20 kg or less).'],
+          ['15:00', 'Check out and leave bags at reception.'],
+          ['15:15', 'Quick walk to Platinum Mall / Indra Square for last items, back by 16:15.'],
+          ['16:30', 'Private transfer to DMK T1, flight at 20:10.']
+        ]
+      }
+    ];
+
     const ITINERARY_STOPS = [
       // DAY 1
       {
@@ -1601,12 +1697,12 @@
         day: 5,
         dayHeader: 'Day 5 — Wed, Dec 09',
         daySubtitle: 'Full Free Day in Bangkok: 5-Stop Temple Route & Wholesale Shopping',
-        time: '08:30 AM – 11:00 AM',
+        time: '08:30 AM – 11:45 AM',
         category: 'self',
         categoryLabel: 'Self-Explore (Budget)',
         transferIncluded: false,
         title: 'The Grand Palace, Temple of the Emerald Buddha & Wat Pho',
-        desc: 'Entry: 500 THB + 300 THB; wear shoulders/knees covered. Visit Grand Palace & Emerald Buddha, then walk 5 mins to Wat Pho.',
+        desc: 'Entry: 500 THB + 300 THB; wear shoulders/knees covered. Leave the hotel by ~08:00 to be at the Palace for the 08:30 opening; allow ~2 hrs for Grand Palace & Emerald Buddha, then walk 5 mins to Wat Pho (~1 hr).',
         cost: '800 THB / pax combined entry',
         maps: [
           { label: '📍 Grand Palace Maps', dest: 'The Grand Palace, Bangkok' },
@@ -1623,7 +1719,7 @@
         day: 5,
         dayHeader: 'Day 5 — Wed, Dec 09',
         daySubtitle: 'Full Free Day in Bangkok: 5-Stop Temple Route & Wholesale Shopping',
-        time: '11:00 AM – 12:15 PM',
+        time: '11:45 AM – 12:45 PM',
         category: 'self',
         categoryLabel: 'Self-Explore (Budget)',
         transferIncluded: false,
@@ -1642,13 +1738,13 @@
         day: 5,
         dayHeader: 'Day 5 — Wed, Dec 09',
         daySubtitle: 'Full Free Day in Bangkok: 5-Stop Temple Route & Wholesale Shopping',
-        time: '12:30 PM – 03:30 PM',
+        time: '01:15 PM – 03:30 PM',
         category: 'self',
         categoryLabel: 'Self-Explore (Budget)',
         transferIncluded: false,
-        title: 'Sampheng Market (Chinatown Wholesale Shopping — open until 5:00 PM)',
-        desc: 'Souvenirs, bags, accessories, and gifts at wholesale rates for 3+ items (bring THB cash).',
-        cost: 'Wholesale cash bargains',
+        title: 'Lunch + Sampheng Market (Chinatown Wholesale Shopping — open until 5:00 PM)',
+        desc: 'Lunch first (70–150 THB/pax, food stalls or cafés near Ratchawong Pier), then souvenirs, bags, accessories and gifts at wholesale rates for 3+ items (bring THB cash).',
+        cost: 'Lunch 70–150 THB/pax + wholesale cash bargains',
         maps: [{ label: '📍 Google Maps Directions', dest: 'Sampheng Market, Bangkok' }],
         transit: {
           publicWalk: 'Chao Phraya Boat to Ratchawong Pier 19–40 THB/pax (38–80 THB for 2 • 15 min) + 5-min walk',
@@ -1661,21 +1757,21 @@
         day: 5,
         dayHeader: 'Day 5 — Wed, Dec 09',
         daySubtitle: 'Full Free Day in Bangkok: 5-Stop Temple Route & Wholesale Shopping',
-        time: '03:45 PM – 05:30 PM',
+        time: '03:45 PM – 05:00 PM',
         category: 'self',
         categoryLabel: 'Self-Explore (Budget)',
         transferIncluded: false,
-        title: 'Bobae Tower (Clothes Wholesale, closes 5:00 PM) OR ICONSIAM SookSiam Lunch',
-        desc: 'Wholesale T-shirts, dresses, kids’ wear & luggage at Bobae Tower, OR ground-floor SookSiam indoor floating market lunch at ICONSIAM.',
-        cost: '70–150 THB lunch / wholesale',
+        title: 'Bobae Tower (Clothes Wholesale — closes 5:00 PM)',
+        desc: 'Wholesale T-shirts, dresses, kids’ wear & luggage. Optional swap: skip Bobae and do ICONSIAM + SookSiam instead (Grab roughly 150–250 THB, 30–50 min; estimate).',
+        cost: 'Wholesale shopping',
         maps: [
           { label: '📍 Bobae Tower Maps', dest: 'Bobae Tower, Bangkok' },
-          { label: '📍 ICONSIAM Maps', dest: 'ICONSIAM, Bangkok', secondary: true }
+          { label: '📍 ICONSIAM Maps (optional swap)', dest: 'ICONSIAM, Bangkok', secondary: true }
         ],
         transit: {
-          publicWalk: 'Boat from Wat Arun to ICONSIAM 40 THB/pax (80 THB for 2 • 15–20 min) OR MRT/Canal Boat to Bobae (~20–40 THB/pax)',
+          publicWalk: 'Canal boat/MRT possible (~20–40 THB/pax) but slower; allow extra time.',
           grabTaxi: 'Grab/Bolt Sampheng → Bobae Tower 80–120 THB per car (10–15 min)',
-          rec: 'Grab for Bobae Tower before its 5 PM closing; Boat for ICONSIAM.'
+          rec: 'Take Grab so you reach Bobae well before its 5 PM closing.'
         }
       },
       {
@@ -1687,7 +1783,7 @@
         category: 'self',
         categoryLabel: 'Self-Explore (Budget)',
         transferIncluded: false,
-        title: 'Yaowarat (Chinatown) Street Food Dinner + Big C Ratchadamri / Indra Square',
+        title: 'Yaowarat (Chinatown) Street Food Dinner + Big C Ratchadamri',
         desc: 'Dinner 80–200 THB/pax on Yaowarat Rd; Big C Supercenter Ratchadamri is open until 12:00 AM for snacks & cosmetics.',
         cost: '80–200 THB / pax dinner',
         maps: [
@@ -1695,9 +1791,9 @@
           { label: '📍 Big C Ratchadamri Maps', dest: 'Big C Supercenter Ratchadamri, Bangkok', secondary: true }
         ],
         transit: {
-          publicWalk: 'Outbound Boat/MRT Wat Mangkon (17–45 THB/pax) | Return MRT + BTS ~60–80 THB/pax (120–160 THB for 2 • 35 min) + walk 5–10 min from hotel to Big C/Indra Square',
+          publicWalk: 'Outbound Boat/MRT Wat Mangkon (17–45 THB/pax) | Return MRT + BTS ~60–80 THB/pax (120–160 THB for 2 • 35 min); then a short walk/Grab from the hotel to Big C Ratchadamri',
           grabTaxi: 'At 6 PM: 120–200 THB (35–50 min rush hour) | Return at 09:30 PM via Grab/Bolt 120–200 THB per car (~20 min)',
-          rec: 'Grab saves ~15 min at night; walk 5–10 min from hotel to Big C/Indra Square.'
+          rec: 'Grab saves ~15 min at night. Big C Ratchadamri is open until midnight (Indra Square closes 8:00 PM, so visit it on Day 4 or Day 6).'
         }
       },
 
@@ -1707,16 +1803,17 @@
         day: 6,
         dayHeader: 'Day 6 — Thu, Dec 10',
         daySubtitle: 'Last-Minute Shopping & Flight Home',
-        time: '09:00 AM – 03:30 PM',
+        time: '09:00 AM – 04:00 PM',
         category: 'self',
         categoryLabel: 'Self-Explore (Budget)',
         transferIncluded: false,
         title: 'Siam Paragon, CentralWorld & MBK Center',
-        desc: 'Shopping & MBK Food Court lunch (70–150 THB). Arrange late checkout or luggage hold at Hotel De Bangkok until 4:00 PM.',
+        desc: 'Shopping & MBK Food Court lunch (70–150 THB). Pick Plan A (1:00 PM checkout) or Plan B (3:00 PM late checkout) shown above the stops; bags stay at reception until the 4:30 PM transfer.',
         cost: '70–150 THB lunch + shopping',
         maps: [
           { label: '📍 MBK Center Maps', dest: 'MBK Center, Bangkok' },
-          { label: '📍 CentralWorld Maps', dest: 'centralwOrld, Bangkok', secondary: true }
+          { label: '📍 CentralWorld Maps', dest: 'CentralWorld, Bangkok', secondary: true },
+          { label: '📍 Siam Paragon Maps', dest: 'Siam Paragon, Bangkok', secondary: true }
         ],
         transit: {
           publicWalk: 'Walk 20–30 min (0 THB) / Bus 13–25 THB/pax / BTS 17–35 THB/pax (34–70 THB for 2)',
@@ -1794,13 +1891,13 @@
       { num: 27, zone: 3, name: 'Viking', desc: 'Classic giant swinging pirate ship.', tag: null },
       { num: 28, zone: 3, name: 'Bump Car', desc: 'Electric dodgem bumper cars.', tag: null },
       { num: 29, zone: 3, name: 'Black Hole Coaster', desc: 'Indoor dark roller coaster with neon lights.', tag: null },
-      { num: 30, zone: 3, name: 'Thunder Bird', desc: 'Spinning elevated mini-plane ride.', tag: null },
+      { num: 30, zone: 3, name: 'Thunder Bird', desc: 'Spinning elevated mini-plane ride (unverified: check the ride sign).', tag: null },
       { num: 31, zone: 3, name: 'Super Splash', desc: 'High-drop boat splash ride — gets you soaked.', tag: { text: 'Gets Wet', cls: 'tag-wet' } },
       { num: 32, zone: 3, name: 'Snow Town', desc: '-5°C indoor snow playground with sledding & igloos (jackets/boots provided, bring socks).', tag: { text: 'Included', cls: 'tag-included' } },
       { num: 33, zone: 3, name: 'Raptor', desc: 'Spinning vertical thrill ride.', tag: null },
       { num: 34, zone: 3, name: 'Monorail', desc: 'Elevated monorail across Adventure Land.', tag: null },
-      { num: 35, zone: 3, name: 'Monza', desc: 'Kids mini racing track.', tag: null },
-      { num: 36, zone: 3, name: 'Indian Boat', desc: 'Kids mini canoe ride.', tag: null },
+      { num: 35, zone: 3, name: 'Monza', desc: 'Kids mini racing track (unverified: check the ride sign).', tag: null },
+      { num: 36, zone: 3, name: 'Indian Boat', desc: 'Kids mini canoe ride (unverified: check the ride sign).', tag: null },
       { num: 37, zone: 3, name: 'Flying Fish', desc: 'Up-and-down spinning fish family ride.', tag: null },
       { num: 38, zone: 3, name: 'Crazy Bus', desc: 'Rising and spinning bus family ride.', tag: null },
       { num: 39, zone: 3, name: 'Hollywood Action', desc: 'Live stunt & explosion show (Weekend 12:30, 2:30, 4:30 PM).', tag: { text: 'Skipped Show', cls: 'tag-skipped' } },
@@ -1819,7 +1916,7 @@
         dest: 'Sampheng Market, Bangkok',
         buys: 'Souvenirs, keychains, phone accessories, bags, hair clips, caps & gifts (wholesale rates for 3+ items)',
         hours: '9:00 AM – 5:00 PM',
-        slot: 'Day 5 after Wat Arun (12:30 PM)'
+        slot: 'Day 5 after lunch (1:15 PM)'
       },
       {
         place: 'Bobae Tower',
@@ -1833,7 +1930,7 @@
         dest: 'Indra Square, Bangkok',
         buys: 'Clothes, shoes, electronics & luggage bags (bargain-friendly, 5–10 min walk from hotel)',
         hours: '9:00 AM – 8:00 PM',
-        slot: 'Day 4 / Day 5 / Day 6'
+        slot: 'Day 4 / Day 6 (closes 8:00 PM)'
       },
       {
         place: 'Pratunam Market & Platinum Fashion Mall',
@@ -1890,7 +1987,7 @@
         rec: 'Cross-river ferry is 5x faster and 20x cheaper.'
       },
       {
-        route: 'Bangkok: Wat Arun / ICONSIAM → Sampheng & Chinatown (6 PM)',
+        route: 'Bangkok: Sampheng / Bobae Tower → Yaowarat Chinatown (6 PM)',
         transit: 'Chao Phraya Boat to Ratchawong Pier (19–40 THB/pax) or MRT Wat Mangkon • 15–30 min',
         grab: '120–200 THB / car • ~30–50 min (Rush hour)',
         rec: 'River boat or MRT skips bridge and rush-hour traffic.'
@@ -1972,7 +2069,7 @@
         id: 'pre-6',
         group: 'Public Holidays',
         title: 'Dec 7 (Mon) — Substitute Holiday Check',
-        detail: 'A substitute holiday for Dec 5 applies on Monday, Dec 7; confirm whether tours or transfers are affected.'
+        detail: 'A substitute holiday for Dec 5 may apply on Monday, Dec 7 (not confirmed); check with your tour operator whether tours or transfers are affected.'
       },
       {
         id: 'pre-7',
@@ -1995,8 +2092,8 @@
       {
         id: 'pre-10',
         group: 'Arrival, Hotels & Baggage Logistics',
-        title: 'Day 6 Late Checkout or Luggage Hold Until 3:30 PM Shopping',
-        detail: 'Shopping runs until 03:30 PM before your 04:00–05:00 PM airport transfer; arrange late checkout or reception luggage hold.'
+        title: 'Day 6 Checkout: 1:00 PM (Plan A) or Late 3:00 PM (Plan B)',
+        detail: 'Confirm checkout time and any late-checkout fee with the hotel. Either way, reception holds bags until the 4:30 PM airport transfer. See Plan A / Plan B on Day 6.'
       },
       {
         id: 'pre-11',
@@ -2009,7 +2106,15 @@
         group: 'Arrival, Hotels & Baggage Logistics',
         title: 'Day 5 Temple Dress Code & Tuk-Tuk Scam Warning',
         detail: 'Cover shoulders and knees at Grand Palace & Wat Pho; ignore "closed today" tuk-tuk scams; optionally swap Wat Arun to sunset and ICONSIAM afterward.'
-      }
+      },
+      { id: 'pre-13', group: 'Packing, Money & Safety', title: 'Travel Insurance', detail: 'Buy cover that includes medical, baggage and the Phi Phi boat tour; keep the policy number offline.' },
+      { id: 'pre-14', group: 'Packing, Money & Safety', title: 'SIM / eSIM Data', detail: 'Set up a Thailand eSIM or SIM for maps and Grab/Bolt before leaving; airport Wi-Fi is not reliable.' },
+      { id: 'pre-15', group: 'Packing, Money & Safety', title: 'THB Cash, Show Money & ATM Fees', detail: 'Tour operator notes 20,000 THB per person show money; carry it or proof of funds. Keep small notes for markets, ferries and BTS; check ATM and card fees.' },
+      { id: 'pre-16', group: 'Packing, Money & Safety', title: 'Grab / Bolt App Set Up', detail: 'Install and add a payment card or plan to pay cash before arrival; it is needed on Day 2 night and Day 5.' },
+      { id: 'pre-17', group: 'Packing, Money & Safety', title: 'Universal Power Adapter', detail: 'Thailand sockets are 220 V flat or round two-pin; Sri Lankan three-pin plugs usually will not fit.' },
+      { id: 'pre-18', group: 'Packing, Money & Safety', title: 'Sunscreen & Dry Bag for Phi Phi (Day 3)', detail: 'Reef-safe sunscreen, a dry bag for phone and documents, and swimwear; towels are not always provided.' },
+      { id: 'pre-19', group: 'Packing, Money & Safety', title: 'Offline Copies of Bookings & Documents', detail: 'Save PDFs/screenshots of flights, hotels, tours and TDAC offline; carry one printed copy.' },
+      { id: 'pre-20', group: 'Packing, Money & Safety', title: 'Hotel Address in Thai & Tourist Police 1155', detail: 'Save each hotel address in Thai script for taxi drivers. Tourist Police: 1155.' }
     ];
 
     // -----------------------------------------------------------------------
@@ -2213,13 +2318,25 @@
         </div>
       ` : '';
 
+      const day6PlanBanner = state.selectedDay === '6' ? `
+        <div class="plan-grid">
+          ${DAY6_PLANS.map(pl => `
+            <div class="plan-box" style="margin-bottom:0;">
+              <h3>${pl.title}</h3>
+              <div class="plan-sub">${pl.sub}</div>
+              <ol>${pl.steps.map(st => `<li><b>${st[0]}</b>${st[1]}</li>`).join('')}</ol>
+            </div>
+          `).join('')}
+        </div>
+      ` : '';
+
       if (filteredStops.length === 0) {
         container.innerHTML = `
           <div class="day-header-block" style="margin-bottom: 10px;">
             <h2>${headerInfo.dayHeader}</h2>
             <p>${headerInfo.daySubtitle}</p>
           </div>
-          ${day5RouteBanner}
+          ${day5RouteBanner}${day6PlanBanner}
           <div class="empty-state">
             <p><strong>No stops match this filter for ${headerInfo.dayHeader}.</strong></p>
             <button type="button" onclick="resetTypeFilter()" class="sub-pill active" style="margin-top: 10px;">
@@ -2308,7 +2425,7 @@
           <h2>${headerInfo.dayHeader}</h2>
           <p>${headerInfo.daySubtitle}</p>
         </div>
-        ${day5RouteBanner}
+        ${day5RouteBanner}${day6PlanBanner}
         <div class="stops-stack">${cardsHTML}</div>
       `;
     }
@@ -2476,8 +2593,8 @@
           <div class="pretrip-group">
             <h3 class="pretrip-group-title">${groupName}</h3>
             ${items.map(item => {
-              const checked = state.checkedPretrip.has(item.id);
-              return `
+          const checked = state.checkedPretrip.has(item.id);
+          return `
                 <button
                   type="button"
                   onclick="togglePretrip('${item.id}')"
@@ -2491,7 +2608,7 @@
                   </div>
                 </button>
               `;
-            }).join('')}
+        }).join('')}
           </div>
         `;
       });
@@ -2592,4 +2709,5 @@
     });
   </script>
 </body>
+
 </html>
