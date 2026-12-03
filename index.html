@@ -3054,6 +3054,287 @@
         height: 34px;
       }
     }
+
+    /* ===================================================================== */
+    /* FLIGHT BOARDING PASS SUMMARY & AIRPORT-TO-SEAT STEP GUIDE             */
+    /* ===================================================================== */
+    .flight-guide-box {
+      margin-top: 13px;
+      padding: 12px 13px;
+      border-radius: var(--radius-md);
+      background: var(--surface-alt);
+      border: 1px solid var(--accent-blue-border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .flight-guide-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .flight-guide-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-blue);
+    }
+
+    .flight-status-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      border: 1px solid transparent;
+    }
+
+    .flight-status-pill.warn {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .flight-status-pill.ready {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+
+    .flight-status-pill.bagdrop {
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue);
+      border-color: var(--accent-blue-border);
+    }
+
+    .flight-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 720px) {
+      .flight-meta-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .flight-meta-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .flight-meta-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-subtle);
+    }
+
+    .flight-meta-val {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .flight-guide-alert {
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      line-height: 1.48;
+      border: 1px solid var(--border);
+    }
+
+    .flight-guide-alert.warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      border-inline-start: 4px solid var(--danger);
+      color: var(--warn-ink);
+    }
+
+    .flight-guide-alert.info {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      border-inline-start: 4px solid var(--primary);
+      color: var(--primary-body);
+    }
+
+    .flight-steps-details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .flight-steps-details summary {
+      list-style: none;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text);
+      user-select: none;
+    }
+
+    .flight-steps-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .flight-steps-details summary:hover {
+      background: var(--surface-hover);
+    }
+
+    .flight-steps-list {
+      list-style: none;
+      border-top: 1px solid var(--border);
+      padding: 10px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .flight-step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .flight-step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: var(--inverted-text);
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .flight-step-body {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .flight-step-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.35;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      line-height: 1.3;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .step-badge.weight {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-color: var(--warn-border);
+    }
+
+    .step-badge.scan {
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue);
+      border-color: var(--accent-blue-border);
+    }
+
+    .flight-step-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.48;
+      margin-top: 2px;
+    }
+
+    .flight-step-num.exit {
+      background: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .dutyfree-body {
+      border-top: 1px solid var(--border);
+      padding: 11px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .dutyfree-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 680px) {
+      .dutyfree-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .dutyfree-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.48;
+    }
+
+    .dutyfree-card-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .dutyfree-card ul {
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .dutyfree-warn {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-ink);
+      font-size: 0.83rem;
+      line-height: 1.45;
+    }
   </style>
 </head>
 
@@ -3157,11 +3438,10 @@
           <div>• <strong>Dec 08–10 (2 Nights):</strong> Hotel De Bangkok (Pratunam)</div>
         </div>
         <div class="essentials-box">
-          <strong class="box-heading">Flights &amp; Entry Requirements</strong>
-          <div>• <strong>International (FD 141 / FD 140):</strong> Bangkok DMK Terminal 1</div>
-          <div>• <strong>Domestic Phuket (FD 3037 / FD 3035):</strong> Bangkok DMK Terminal 2</div>
-          <div>• <strong>Entry:</strong> Submit TDAC online within 3 days before arrival + 20,000 THB/pax show money.
-          </div>
+          <strong class="box-heading">Flights, Seats &amp; Entry Requirements</strong>
+          <div>• <strong>International (FD 141 / FD 140 — DMK T1):</strong> Seats <strong>15A &amp; 15B</strong> (Zone 3). FD 141 boards <strong>22:20 Dec 04</strong> (Doc Check required at CMB + pre-booked meals); FD 140 boards <strong>19:25 Dec 10</strong> (25 kg + 20 kg checked + Bag Tag QR).</div>
+          <div>• <strong>Domestic Phuket (FD 3037 / FD 3035 — DMK T2):</strong> Green-check e-boarding passes (straight to gate!). FD 3037 boards <strong>07:40 Dec 06</strong> (18A &amp; 18B, Zone 3); FD 3035 boards <strong>08:40 Dec 08</strong> (23F &amp; 23E, Zone 2).</div>
+          <div>• <strong>Baggage &amp; Entry:</strong> Outbound/domestic carry-on only (Pax 1 Xtra Carry-On <code>CBWT</code>, Pax 2 7 kg); return cabin strictly <strong>7 kg/pax</strong>. Keep offline PDFs, TDAC confirmation &amp; 20,000 THB/pax show money ready.</div>
         </div>
       </div>
     </details>
@@ -3599,7 +3879,59 @@
         title: 'Flight FD 140 Depart Bangkok DMK T1 (20:10) → Arrive Colombo CMB (22:00)',
         desc: 'Check in at DMK Terminal 1 (target airport arrival by ~5:30 PM; Dec 10 is Constitution Day public holiday so allow traffic buffer). Non-stop return flight to Bandaranaike International Airport (CMB).',
         cost: 'Included',
-        maps: [{ label: '📍 Google Maps Directions', dest: 'Bandaranaike International Airport, Katunayake' }]
+        maps: [{ label: '📍 Google Maps Directions', dest: 'Bandaranaike International Airport, Katunayake' }],
+        flightInfo: {
+          flightNo: 'AirAsia FD 140 (DMK T1 → CMB)',
+          statusType: 'bagdrop',
+          statusLabel: '🧳 Bag Tag QR + Bag Drop',
+          boardingTime: '19:25 (Thu, Dec 10)',
+          seatsZone: '15A (Window) & 15B (Middle) • Zone 3',
+          terminalGate: 'Departs DMK T1 (Int’l) • Gate TBA',
+          baggage: 'Checked: 25 kg (PBAC) + 20 kg (PBAB) • Cabin: 7 kg each',
+          alertType: 'warn',
+          alertText: '<strong>Important Baggage Change on Return:</strong> Xtra Carry-On (<code>CBWT</code>) is <strong>NOT</strong> included on FD 140 — keep cabin bags strictly <strong>≤ 7 kg per person</strong> (max 2 pieces) and pack heavy shopping in your checked suitcases (25 kg + 20 kg). Keep power banks & lithium batteries in your cabin bag!',
+          steps: [
+            { title: 'Arrive at DMK Terminal 1 (International) by ~17:00–17:30', desc: 'Private transfer drops you at Departures Level 3, Terminal 1. Have passports, your DMK → CMB e-boarding pass PDF, and any VAT Refund P.P.10 forms ready.' },
+            { title: 'VAT Refund Stamp FIRST (Before Checking Bags)', desc: 'If you bought Apple Store or mall items (≥ 2,000 THB) with yellow P.P.10 VAT Refund forms, visit the Customs VAT Inspection office in the public Departure Hall to get forms stamped before dropping luggage.' },
+            { title: 'Print Bag Tags at AirAsia Self-Tag Kiosk', desc: 'Scan the “QR code for bag tags” on the right side of your DMK → CMB boarding pass PDF at an AirAsia kiosk in Terminal 1. Attach the printed tags to your checked suitcases.' },
+            { title: 'Drop Checked Luggage at AirAsia Bag Drop Counter', tags: [{ type: 'weight', label: '⚖️ Luggage Weight Place (Checked & Cabin)' }, { type: 'scan', label: '📡 Checked Bag X-Ray Scan' }], desc: 'Checked suitcases are weighed on the belt here (25 kg PBAC + 20 kg PBAB) and sent for baggage X-ray scanning; staff may also check your 7 kg cabin bags. Double-check no power banks, spare batteries, or lighters are inside checked suitcases.' },
+            { title: 'International Security & Thailand Exit Immigration', tags: [{ type: 'scan', label: '📡 Body & Cabin Bag Scan Place' }], desc: 'Proceed to International Departures. Remove laptops/tablets and keep liquids ≤ 100 ml in a clear bag for X-ray security screening, then pass Thailand Exit Immigration with passport + boarding pass.' },
+            { title: 'Collect VAT Refund (Airside) & Check Departure Gate', desc: 'If you got Customs stamps in Step 2, collect your cash/card VAT refund at the airside counter past immigration. Check the departure screens for your Gate number (currently TBA) and grab dinner/water.' },
+            { title: 'Board at Gate by 19:25 → Sit in Seats 15A & 15B', tags: [{ type: 'weight', label: '⚖️ Possible Gate Weight Check (7 kg)' }], desc: 'Be at the gate before 19:25 (boarding closes strictly 20 min before departure). Line up when Zone 3 is called, scan passport + boarding pass, stow carry-ons overhead/under-seat, and settle into 15A (Window) & 15B (Middle).' }
+          ],
+          exitTitle: 'Arrival at Colombo BIA (CMB) → Airport Exit',
+          exitSteps: [
+            { title: 'Disembark & Walk to Arrival Immigration (~22:00)', desc: 'Follow “Arrivals / Immigration” signs from the gate concourse down to the Colombo BIA Immigration Hall.' },
+            { title: 'Clear Sri Lanka Immigration (Resident Lanes)', desc: 'Use the Sri Lankan Passport / Resident counters (much faster than foreign visitor lanes) with your passport ready.' },
+            { title: 'Shop at Colombo BIA Arrival Duty-Free (Before Baggage Claim!)', desc: 'Right past Immigration you walk directly into the BIA Arrival Duty-Free Hall (liquor, perfumes, chocolates, electronics & home appliances). Compare shop prices and keep every receipt handy for Customs.' },
+            { title: 'Collect Your Checked Suitcases at Baggage Reclaim', desc: 'Check the overhead monitors for AirAsia FD 140’s carousel and collect your checked bags (25 kg PBAC + 20 kg PBAB).' },
+            { title: 'Pass Sri Lanka Customs (Green vs. Red Channel)', tags: [{ type: 'scan', label: '📡 Customs Bag Scan Place' }], desc: 'Use the Green Channel (“Nothing to Declare”) if strictly within Sri Lanka’s duty-free allowance (1.5 L spirits + 2 bottles wine per adult; USD 187.50 resident goods allowance for stays < 90 days; ZERO cigarettes/vapes). Place bags on the Customs X-ray scanner if directed and keep Duty-Free receipts & bag tags ready.' },
+            { title: 'Exit into Public Arrival Lobby', desc: 'Step out into the BIA Arrival Lobby to meet family/pickup or book PickMe / Uber / official airport taxi home.' }
+          ],
+          dutyFree: {
+            title: 'Duty-Free Shopping Guide (DMK T1 Departure & Colombo BIA Arrival)',
+            cards: [
+              {
+                heading: '🇹🇭 Bangkok DMK T1 Departure (King Power)',
+                items: [
+                  'Located airside past Thailand Exit Immigration — great for Thai snacks, cosmetics, perfumes & gifts.',
+                  'Any liquids/liquor > 100 ml bought here MUST stay sealed in an official STEB tamper-evident bag with receipt inside, AND counts toward your Sri Lanka Arrival limit.',
+                  'Remember cabin baggage is strictly 7 kg/pax on FD 140 — keep heavy duty-free liquor purchases for BIA Arrival instead!'
+                ]
+              },
+              {
+                heading: '🇱🇰 Colombo BIA Arrival Duty-Free & Sri Lanka Limits',
+                items: [
+                  '<strong>Best place to buy liquor, chocolates & electronics:</strong> Right after BIA Immigration (zero airplane weight hassle!).',
+                  '<strong>Liquor (Adults 18+):</strong> Up to <strong>1.5 L spirits</strong> + <strong>2 bottles of wine</strong> per adult.',
+                  '<strong>Goods Allowance (Sri Lankan Residents < 90 days abroad):</strong> Up to <strong>USD 187.50 per adult</strong> (foreign visitors: USD 250).',
+                  '<strong>Currency:</strong> Declare only if carrying ≥ USD 15,000 equivalent.'
+                ]
+              }
+            ],
+            warning: '<strong>⛔ Sri Lanka Customs Strict Ban:</strong> <strong>Cigarettes, cigars, tobacco, and vapes/e-cigarettes are STRICTLY PROHIBITED (0 allowance)</strong> when entering Sri Lanka — do NOT buy tobacco at DMK Duty-Free (confiscation + heavy fines at BIA Customs).'
+          }
+        }
       }
     ];
 
@@ -3801,14 +4133,69 @@
         day: 1,
         dayHeader: 'Day 1 — Sat, Dec 05',
         daySubtitle: 'Bangkok Arrival & Dream World Only',
-        time: '04:05 AM',
+        time: 'Fri Dec 04 22:20 Boarding → 04:05 AM Arrival',
         category: 'flight',
         categoryLabel: 'Flights & Transfers',
         transferIncluded: true,
-        title: 'Arrive Bangkok DMK Terminal 1 (FD 141) & Private Transfer to Hotel De Bangkok',
-        desc: 'Drop carry-on bags at reception and freshen up before heading to Dream World.',
+        title: 'Flight FD 141 (CMB → DMK T1) & Private Transfer to Hotel De Bangkok',
+        desc: 'Depart Colombo (BIA) Friday night (Dec 04, boarding 22:20), land at Bangkok DMK Terminal 1 at 04:05 AM Saturday, clear immigration, take your private transfer to Hotel De Bangkok, drop carry-on bags at reception, and freshen up before Dream World.',
         cost: 'Included',
-        maps: [{ label: '📍 Google Maps Directions', dest: 'Hotel De Bangkok, Ratchaprarop 12 Alley, Bangkok' }]
+        maps: [
+          { label: '📍 Hotel De Bangkok Maps', dest: 'Hotel De Bangkok, Ratchaprarop 12 Alley, Bangkok' },
+          { label: '📍 Colombo Airport (BIA) Maps', dest: 'Bandaranaike International Airport, Katunayake', secondary: true }
+        ],
+        flightInfo: {
+          flightNo: 'AirAsia FD 141 (CMB → DMK T1)',
+          statusType: 'warn',
+          statusLabel: '⚠️ Doc Verification Required',
+          boardingTime: '22:20 (Fri, Dec 04)',
+          seatsZone: '15A (Window) & 15B (Middle) • Zone 3',
+          terminalGate: 'Departs CMB • Arrives DMK T1 • Gate TBA',
+          baggage: 'Cabin only • Pax 1: Xtra Carry-On (CBWT) • Pax 2: 7 kg max',
+          alertType: 'warn',
+          alertText: '<strong>Action Required at Colombo BIA:</strong> Your e-boarding pass shows <strong>DOCUMENT VERIFICATION REQUIRED</strong> (<code>RQVS</code>). Do <strong>NOT</strong> skip straight to immigration — visit the AirAsia counter first! Pre-booked inflight meals/drinks are included for both passengers on this leg (keep your AirAsia receipt handy for Pax 1’s <code>CBWT</code> Xtra Carry-On).',
+          openByDefault: true,
+          steps: [
+            { title: 'Arrive at Colombo BIA (~19:30–20:00) & Terminal Entry', tags: [{ type: 'scan', label: '📡 Entrance Bag Scan Place' }], desc: 'Target arriving 2.5–3 hours before the 22:20 boarding time. Keep passports and your e-boarding pass PDF ready to enter the Departure Terminal and pass the initial entrance baggage X-ray scanner.' },
+            { title: 'Visit AirAsia Document Verification / Check-in Counter (Mandatory)', tags: [{ type: 'weight', label: '⚖️ Luggage Weight Place (Cabin Bags)' }], desc: 'Go straight to the AirAsia counter for FD 141. Staff will verify your passports, TDAC, hotel vouchers, return ticket (FD 140), weigh & tag your cabin bags (Pax 1: CBWT Xtra Carry-On; Pax 2: 7 kg max), and issue your verified boarding pass.' },
+            { title: 'Double-Check Cabin Bag Rules Before Immigration', tags: [{ type: 'weight', label: '⚖️ Weight Limit Check' }], desc: 'No checked bags on this flight. Keep Pax 1’s AirAsia CBWT receipt handy if questioned; Pax 2 is strictly 7 kg max (2 pieces combined). Keep liquids ≤ 100 ml per bottle and power banks inside cabin bags.' },
+            { title: 'Clear Sri Lanka Departure Immigration', desc: 'Queue at Departure Immigration with your passport and verified boarding pass. Once stamped, head into the Duty-Free / Departure Concourse.' },
+            { title: 'Check Departure Screens for Gate Number', desc: 'Your PDF shows Gate TBA — check the airport screens or AirAsia MOVE app for the FD 141 gate and walk toward it by ~21:30–21:45.' },
+            { title: 'Pass Gate Security Screening at BIA', tags: [{ type: 'scan', label: '📡 Body & Cabin Bag Scan Place' }], desc: 'At Colombo BIA, personal security screening (metal detector + cabin bag X-ray) happens right before entering the gate holding lounge. Remove laptops/tablets, belts, watches, and empty water bottles (refill inside).' },
+            { title: 'Board by 22:20 (Zone 3) → Take Seats 15A & 15B', tags: [{ type: 'weight', label: '⚖️ Possible Gate Weight Check' }], desc: 'Wait in the gate lounge until Zone 3 is called. Scan your boarding pass + passport at the gate, walk onto the plane, stow larger bags in the overhead bin (smaller bag under the seat in front), and sit in 15A (Window) & 15B (Middle). Your pre-booked meals will be served inflight!' }
+          ],
+          exitTitle: 'Arrival at Bangkok DMK Terminal 1 → Airport Exit',
+          exitSteps: [
+            { title: 'Disembark at DMK T1 (04:05 AM) & Follow “Immigration”', desc: 'Walk off the plane into Terminal 1 and follow “Immigration / Arrivals” signs (pass Health Control if active for your flight).' },
+            { title: 'Clear Thailand Immigration (Passport Control)', desc: 'Present your passport, Thailand Digital Arrival Card (TDAC) confirmation, hotel booking (Hotel De Bangkok), return flight (FD 140), and 20,000 THB/pax equivalent show money if asked.' },
+            { title: 'Skip Baggage Reclaim (Carry-On Only) & Optional Arrival Duty-Free', desc: 'Head down to Level 1 past International Carousels 1–6 (King Power Arrival Duty-Free is located here before Customs). Since you have no checked bags, walk straight toward Customs.' },
+            { title: 'Pass Thai Customs (Green vs. Red Channel)', tags: [{ type: 'scan', label: '📡 Customs Bag Scan Place' }], desc: 'Walk through the Green Channel (“Nothing to Declare”) if strictly within Thailand’s limits (1 L alcohol, 200 cigarettes/pax, ≤ 20,000 THB personal goods, ZERO vapes). Officers may direct bags through the Customs X-ray scanner. Each adult must carry their own allowance — never pool in one bag!' },
+            { title: 'Exit into DMK T1 Level 1 Public Arrival Hall & Meet Driver', desc: 'Step out into the Level 1 Arrival Hall (SIM/eSIM & exchange counters are here if needed) and look for your private transfer driver holding your name board for Hotel De Bangkok.' }
+          ],
+          dutyFree: {
+            title: 'Duty-Free Shopping Guide (Colombo BIA Departure & DMK T1 Arrival)',
+            cards: [
+              {
+                heading: '🇱🇰 Colombo BIA Departure Duty-Free',
+                items: [
+                  'Located past Sri Lanka Immigration, <strong>before BIA Gate Security</strong>.',
+                  'Any liquids/perfumes/liquor > 100 ml bought here MUST be sealed in an official STEB tamper-evident bag with receipt inside to clear gate security.',
+                  'Anything you buy here still counts toward Thailand’s strict arrival limits when you land at DMK.'
+                ]
+              },
+              {
+                heading: '🇹🇭 Bangkok DMK T1 Arrival (King Power) & Thailand Limits',
+                items: [
+                  '<strong>Alcohol (Adults 18+):</strong> Max <strong>1 liter</strong> total per adult.',
+                  '<strong>Cigarettes / Tobacco:</strong> Max <strong>200 cigarettes (1 carton)</strong> or 250g tobacco per adult.',
+                  '<strong>Personal Goods:</strong> Up to <strong>20,000 THB</strong> value per person.',
+                  '<strong>Smart Tip for This Trip:</strong> Avoid buying heavy bottles on arrival at DMK unless finishing them in Bangkok — you fly <strong>carry-on only</strong> to Phuket tomorrow (liquids > 100 ml are banned in cabin bags!).'
+                ]
+              }
+            ],
+            warning: '<strong>⛔ Thailand Customs Strict Bans:</strong> <strong>Vapes, e-cigarettes, e-liquids & IQOS are ILLEGAL</strong> in Thailand (heavy fines/arrest). Also <strong>NEVER pool</strong> two people’s alcohol/cigarette allowances into one bag — Thai Customs treats pooled bags as one person exceeding the limit!'
+          }
+        }
       },
       {
         id: 'stop-2',
@@ -3863,7 +4250,34 @@
         title: 'Flight FD 3037 (08:20–09:45) to Phuket & Transfer to The Ashlee Plaza Patong Hotel & Spa',
         desc: 'Early private airport pickup to DMK Terminal 2, flight to Phuket (HKT), and private transfer to Patong.',
         cost: 'Included',
-        maps: [{ label: '📍 Google Maps Directions', dest: 'The Ashlee Plaza Patong Hotel & Spa, Phuket' }]
+        maps: [
+          { label: '📍 The Ashlee Plaza (Patong) Maps', dest: 'The Ashlee Plaza Patong Hotel & Spa, Phuket' },
+          { label: '📍 DMK Terminal 2 Maps', dest: 'Don Mueang International Airport Terminal 2, Bangkok', secondary: true }
+        ],
+        flightInfo: {
+          flightNo: 'AirAsia FD 3037 (DMK T2 → HKT)',
+          statusType: 'ready',
+          statusLabel: '✅ Straight to Gate',
+          boardingTime: '07:40 (Sun, Dec 06)',
+          seatsZone: '18A (Window) & 18B (Middle) • Zone 3',
+          terminalGate: 'Departs DMK T2 (Domestic) • Gate TBA',
+          baggage: 'Cabin only • Pax 1: Xtra Carry-On (CBWT) • Pax 2: 7 kg max',
+          alertType: 'info',
+          alertText: '<strong>Skip the Check-in Queue:</strong> Green-check e-boarding passes with carry-on only — go straight to Domestic Security at <strong>DMK Terminal 2</strong> (no immigration on domestic flights). No pre-booked meals on this 1h 25m flight.',
+          steps: [
+            { title: 'Arrive at DMK Terminal 2 (Domestic) around 06:00–06:20', desc: 'Ensure your driver drops you at Terminal 2 (Domestic), NOT Terminal 1. If dropped at T1, follow the indoor walkway (~10 min) to T2.' },
+            { title: 'Skip Check-in Counters & Check Departure Screens', desc: 'Since you have green-check e-boarding passes and no checked luggage, bypass the AirAsia counters. Check the T2 departure screens for FD 3037’s Gate number.' },
+            { title: 'Go Straight to Domestic Departures & Security Screening', tags: [{ type: 'scan', label: '📡 Body & Cabin Bag Scan Place' }], desc: 'Show your passport and e-boarding pass PDF on your phone at the Domestic Departures entrance, then clear X-ray security (liquids ≤ 100 ml rule still applies; laptops/power banks easy to access).' },
+            { title: 'Walk to Your Gate (Allow 10–15 min)', desc: 'DMK Terminal 2 piers can be a brisk walk. Grab a quick coffee or breakfast near the gate and arrive before 07:40.' },
+            { title: 'Board by 07:40 (Zone 3) → Take Seats 18A & 18B', tags: [{ type: 'weight', label: '⚖️ Luggage Weight Place (Gate Check)' }], desc: 'Since you skip check-in counters, AirAsia may weigh carry-on bags right at the gate — keep Pax 1’s CBWT receipt handy (Pax 2 max 7 kg). Board when Zone 3 is called, scan passport + e-boarding pass, and settle into 18A (Window) & 18B (Middle).' }
+          ],
+          exitTitle: 'Arrival at Phuket Airport (HKT Domestic) → Airport Exit',
+          exitSteps: [
+            { title: 'Disembark at Phuket Domestic Terminal (09:45 AM)', desc: 'Walk into the Phuket Domestic Terminal and follow “Arrivals / Exit” signs down to Level 1. There is NO immigration and NO customs on domestic flights (and no duty-free).' },
+            { title: 'Skip Domestic Baggage Claim (Carry-On Only)', desc: 'Walk straight past the baggage carousels toward the Domestic Arrival Hall exit doors.' },
+            { title: 'Exit to Driver Meeting Area Outside Domestic Arrivals', desc: 'Step outside the Domestic Arrival exit doors (typically Gate 1 / curbside meeting zone) and look for your private transfer driver holding your name sign for the ~45–60 min drive to The Ashlee Plaza Patong.' }
+          ]
+        }
       },
       {
         id: 'stop-d2-decathlon',
@@ -3989,7 +4403,34 @@
         title: 'Flight FD 3035 (09:30–11:00) to DMK T2 & Transfer to Hotel De Bangkok',
         desc: 'Morning private airport transfer to Phuket Airport (HKT), flight to DMK T2, and private transfer to Hotel De Bangkok.',
         cost: 'Included',
-        maps: [{ label: '📍 Google Maps Directions', dest: 'Hotel De Bangkok, Bangkok' }]
+        maps: [
+          { label: '📍 Hotel De Bangkok Maps', dest: 'Hotel De Bangkok, Bangkok' },
+          { label: '📍 Phuket Airport Domestic Terminal Maps', dest: 'Phuket International Airport Domestic Terminal', secondary: true }
+        ],
+        flightInfo: {
+          flightNo: 'AirAsia FD 3035 (HKT → DMK T2)',
+          statusType: 'ready',
+          statusLabel: '✅ Straight to Gate',
+          boardingTime: '08:40 (Tue, Dec 08)',
+          seatsZone: '23F (Window) & 23E (Middle) • Zone 2',
+          terminalGate: 'Departs HKT Domestic • Arrives DMK T2 • Gate TBA',
+          baggage: 'Cabin only • Pax 1: Xtra Carry-On (CBWT) • Pax 2: 7 kg max',
+          alertType: 'info',
+          alertText: '<strong>Zone 2 Earlier Boarding & Straight to Gate:</strong> Green-check e-boarding passes with carry-on only — skip check-in counters at <strong>Phuket Domestic Terminal</strong>. Watch out for any liquid souvenirs/sunscreen > 100 ml bought in Phuket!',
+          steps: [
+            { title: 'Arrive at Phuket Airport (HKT) — Domestic Terminal (~07:15–07:30)', desc: 'Your private transfer from Patong takes ~45–60 min. Confirm drop-off is at the Domestic Terminal (separate building next to International).' },
+            { title: 'Skip Check-in Counters & Check Gate Number', desc: 'With green-check e-boarding passes and carry-on only, head straight for the Domestic Departures escalator/lifts and check the screens for FD 3035’s Gate.' },
+            { title: 'Clear Domestic Security Screening', tags: [{ type: 'scan', label: '📡 Body & Cabin Bag Scan Place' }], desc: 'Show passport + e-boarding pass PDF on your phone before the X-ray scanner. Ensure any sunscreen, aloe gel, or Phuket toiletries in carry-on are ≤ 100 ml per container.' },
+            { title: 'Reach Gate Before 08:40', desc: 'Wait in the domestic boarding lounge; keep Pax 1’s CBWT receipt handy if cabin bags are weighed (Pax 2 max 7 kg).' },
+            { title: 'Board by 08:40 (Zone 2) → Take Seats 23F & 23E', tags: [{ type: 'weight', label: '⚖️ Luggage Weight Place (Gate Check)' }], desc: 'Since you skip check-in counters, carry-on weight may be checked at the gate. Listen for Zone 2 (boards before Zone 3!), scan passport + e-boarding pass, walk down the aisle to row 23 on the right side (23F Window & 23E Middle), and stow bags overhead/under-seat.' }
+          ],
+          exitTitle: 'Arrival at Bangkok DMK Terminal 2 (Domestic) → Airport Exit',
+          exitSteps: [
+            { title: 'Disembark at DMK Terminal 2 (11:00 AM)', desc: 'Follow “Arrivals / Baggage Claim” signs down to Level 1 of Terminal 2 (Domestic). No immigration, customs, or duty-free on domestic arrivals.' },
+            { title: 'Skip Baggage Belts (Carry-On Only)', desc: 'Walk straight past the domestic baggage carousels out through the sliding exit doors into the DMK Terminal 2 Level 1 Public Arrival Hall.' },
+            { title: 'Meet Your Private Transfer Driver at Terminal 2', desc: 'Message your transfer driver on WhatsApp to confirm the exact T2 exit gate number (e.g., Gate 11/12), meet at the pickup lane, and head back to Hotel De Bangkok.' }
+          ]
+        }
       },
       {
         id: 'stop-10',
@@ -5979,6 +6420,99 @@
         </div>
       ` : '';
 
+      const flightGuideHTML = stop.flightInfo ? `
+        <div class="flight-guide-box">
+          <div class="flight-guide-head">
+            <span class="flight-guide-title">✈️ Boarding Pass • ${stop.flightInfo.flightNo}</span>
+            <span class="flight-status-pill ${stop.flightInfo.statusType}">${stop.flightInfo.statusLabel}</span>
+          </div>
+          <div class="flight-meta-grid">
+            <div class="flight-meta-item">
+              <span class="flight-meta-label">Boarding Time</span>
+              <span class="flight-meta-val">${stop.flightInfo.boardingTime}</span>
+            </div>
+            <div class="flight-meta-item">
+              <span class="flight-meta-label">Seats &amp; Zone</span>
+              <span class="flight-meta-val">${stop.flightInfo.seatsZone}</span>
+            </div>
+            <div class="flight-meta-item">
+              <span class="flight-meta-label">Terminal &amp; Gate</span>
+              <span class="flight-meta-val">${stop.flightInfo.terminalGate}</span>
+            </div>
+            <div class="flight-meta-item">
+              <span class="flight-meta-label">Baggage Allowance</span>
+              <span class="flight-meta-val">${stop.flightInfo.baggage}</span>
+            </div>
+          </div>
+          ${stop.flightInfo.alertText ? `<div class="flight-guide-alert ${stop.flightInfo.alertType || 'info'}">${stop.flightInfo.alertText}</div>` : ''}
+          ${Array.isArray(stop.flightInfo.steps) && stop.flightInfo.steps.length ? `
+            <details class="flight-steps-details" ${stop.flightInfo.openByDefault ? 'open' : ''}>
+              <summary>
+                <span>🧭 Departure: Airport Arrival → Plane Seat (${stop.flightInfo.steps.length} Steps)</span>
+                <span class="summary-toggle-hint">Tap to toggle</span>
+              </summary>
+              <ol class="flight-steps-list">
+                ${stop.flightInfo.steps.map((step, i) => `
+                  <li class="flight-step-item">
+                    <span class="flight-step-num">${i + 1}</span>
+                    <div class="flight-step-body">
+                      <div class="flight-step-title">
+                        <span>${step.title}</span>
+                        ${Array.isArray(step.tags) ? step.tags.map(t => `<span class="step-badge ${t.type}">${t.label}</span>`).join('') : ''}
+                      </div>
+                      <p class="flight-step-desc">${step.desc}</p>
+                    </div>
+                  </li>
+                `).join('')}
+              </ol>
+            </details>
+          ` : ''}
+          ${Array.isArray(stop.flightInfo.exitSteps) && stop.flightInfo.exitSteps.length ? `
+            <details class="flight-steps-details">
+              <summary>
+                <span>🚪 ${stop.flightInfo.exitTitle || 'Arrival: Plane Seat → Airport Exit'} (${stop.flightInfo.exitSteps.length} Steps)</span>
+                <span class="summary-toggle-hint">Tap to toggle</span>
+              </summary>
+              <ol class="flight-steps-list">
+                ${stop.flightInfo.exitSteps.map((step, i) => `
+                  <li class="flight-step-item">
+                    <span class="flight-step-num exit">${i + 1}</span>
+                    <div class="flight-step-body">
+                      <div class="flight-step-title">
+                        <span>${step.title}</span>
+                        ${Array.isArray(step.tags) ? step.tags.map(t => `<span class="step-badge ${t.type}">${t.label}</span>`).join('') : ''}
+                      </div>
+                      <p class="flight-step-desc">${step.desc}</p>
+                    </div>
+                  </li>
+                `).join('')}
+              </ol>
+            </details>
+          ` : ''}
+          ${stop.flightInfo.dutyFree ? `
+            <details class="flight-steps-details">
+              <summary>
+                <span>🛍️ ${stop.flightInfo.dutyFree.title}</span>
+                <span class="summary-toggle-hint">Tap to toggle</span>
+              </summary>
+              <div class="dutyfree-body">
+                <div class="dutyfree-grid">
+                  ${stop.flightInfo.dutyFree.cards.map(c => `
+                    <div class="dutyfree-card">
+                      <div class="dutyfree-card-title">${c.heading}</div>
+                      <ul>
+                        ${c.items.map(it => `<li>${it}</li>`).join('')}
+                      </ul>
+                    </div>
+                  `).join('')}
+                </div>
+                ${stop.flightInfo.dutyFree.warning ? `<div class="dutyfree-warn">${stop.flightInfo.dutyFree.warning}</div>` : ''}
+              </div>
+            </details>
+          ` : ''}
+        </div>
+      ` : '';
+
       return `
         <article class="stop-card ${isVisited ? 'visited' : ''} ${stop.highlight ? 'highlighted' : ''}">
           <div class="stop-card-top">
@@ -6009,6 +6543,7 @@
               ${isVisited ? '✓ Visited' : 'Mark as Visited'}
             </button>
           </div>
+          ${flightGuideHTML}
           ${renderStopSocialSection(stop.id)}
           ${bottomSectionHTML}
         </article>
