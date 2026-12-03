@@ -5130,6 +5130,9 @@
           cloudSync.db = db;
           cloudSync.fs = fsMod;
           return { db, fs: fsMod };
+        }).catch(err => {
+          cloudSync.sdkPromise = null;
+          throw err;
         });
       }
       return cloudSync.sdkPromise;
@@ -5410,13 +5413,33 @@
         disconnectBtn.addEventListener('click', () => disconnectTripCode());
       }
 
-      window.addEventListener('online', () => {
-        if (cloudSync.tripCode && !cloudSync.unsubscribe) {
-          connectTripCode(cloudSync.tripCode, { isAutoReconnect: true });
+      const tryResumeCloudSync = () => {
+        if (!navigator.onLine) return;
+        let savedCode = cloudSync.tripCode;
+        if (!savedCode) {
+          try { savedCode = localStorage.getItem(TRIP_CODE_STORAGE_KEY); } catch (e) {}
+        }
+        if (!savedCode || savedCode.trim().length < 8) return;
+        if (!cloudSync.unsubscribe) {
+          // Merge any offline local edits with cloud rather than overwriting them
+          connectTripCode(savedCode, { isAutoReconnect: false });
+        } else {
+          setSyncStatus('synced', 'Back online • Real-time sync active across your devices.');
+        }
+      };
+
+      window.addEventListener('online', tryResumeCloudSync);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          tryResumeCloudSync();
         }
       });
       window.addEventListener('offline', () => {
-        if (cloudSync.tripCode) {
+        let hasCode = Boolean(cloudSync.tripCode);
+        if (!hasCode) {
+          try { hasCode = Boolean(localStorage.getItem(TRIP_CODE_STORAGE_KEY)); } catch (e) {}
+        }
+        if (hasCode) {
           setSyncStatus('offline', 'Offline — changes saved locally and will sync when back online.');
         }
       });
@@ -5425,7 +5448,11 @@
       try {
         const savedCode = localStorage.getItem(TRIP_CODE_STORAGE_KEY);
         if (savedCode && savedCode.trim().length >= 8) {
-          connectTripCode(savedCode, { isAutoReconnect: true });
+          if (navigator.onLine) {
+            connectTripCode(savedCode, { isAutoReconnect: true });
+          } else {
+            setSyncStatus('offline', 'Offline — changes saved locally and will auto-sync when Wi-Fi/data returns.');
+          }
         }
       } catch (e) {}
     }
