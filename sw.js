@@ -1,4 +1,4 @@
-const CACHE_NAME = 'thailand-dec2026-v1';
+const CACHE_NAME = 'thailand-dec2026-v2';
 const PRECACHE_URLS = [
   './',
   './index.html',
