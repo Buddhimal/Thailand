@@ -8,6 +8,12 @@
   <meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)" />
   <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Thailand 26" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <script>
     try {
       const savedScheme = localStorage.getItem('color-scheme');
@@ -7108,6 +7114,14 @@
         renderCurrentView();
         resetBox.classList.remove('active');
       });
+      // Register Service Worker for 100% offline iOS PWA & fast updates
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(err => {
+            console.warn('Service worker registration skipped:', err);
+          });
+        });
+      }
     });
   </script>
 </body>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="55%" stop-color="#0d9488"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.5"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Full-bleed background (iOS applies its own squircle mask) -->
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+
+  <!-- Soft ambient glow -->
+  <circle cx="512" cy="400" r="320" fill="#ffffff" opacity="0.08"/>
+
+  <!-- Tropical sun -->
+  <circle cx="512" cy="395" r="210" fill="url(#sun)"/>
+
+  <!-- Wat Arun inspired temple spire silhouette -->
+  <g fill="#042f2e">
+    <!-- Main central prang -->
+    <path d="M512 220 L526 285 L542 300 L534 320 L562 360 L548 375 L588 430 L570 448 L618 525 L600 540 L638 610 L386 610 L424 540 L406 525 L454 448 L436 430 L476 375 L462 360 L490 320 L482 300 L498 285 Z"/>
+    <!-- Left minor prang -->
+    <path d="M342 385 L356 440 L376 470 L366 485 L398 555 L385 570 L405 610 L279 610 L299 570 L286 555 L318 485 L308 470 L328 440 Z" opacity="0.92"/>
+    <!-- Right minor prang -->
+    <path d="M682 385 L696 440 L716 470 L706 485 L738 555 L725 570 L745 610 L619 610 L639 570 L626 555 L658 485 L648 470 L668 440 Z" opacity="0.92"/>
+    <!-- Base terrace -->
+    <rect x="210" y="606" width="604" height="36" rx="10"/>
+  </g>
+
+  <!-- Chao Phraya / Phuket ocean waves -->
+  <path d="M0 670 Q256 625 512 670 T1024 670 L1024 1024 L0 1024 Z" fill="url(#wave)"/>
+  <path d="M0 735 Q256 690 512 735 T1024 735 L1024 1024 L0 1024 Z" fill="#042f2e" opacity="0.28"/>
+
+  <!-- Flight arc & airplane -->
+  <path d="M210 315 Q380 155 685 215" fill="none" stroke="#ffffff" stroke-width="10" stroke-dasharray="18 18" stroke-linecap="round" opacity="0.85"/>
+  <g transform="translate(725, 222) rotate(14) scale(1.35)">
+    <path d="M46 0 L8 -10 L-10 -44 L-22 -44 L-12 -10 L-36 -8 L-46 -22 L-55 -22 L-49 0 L-55 22 L-46 22 L-36 8 L-12 10 L-22 44 L-10 44 L8 10 Z" fill="#ffffff"/>
+  </g>
+
+  <!-- Crisp label pill at bottom -->
+  <rect x="252" y="756" width="520" height="122" rx="61" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-opacity="0.35" stroke-width="4"/>
+  <text x="512" y="838" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="68" font-weight="800" letter-spacing="4" fill="#ffffff">THAILAND</text>
+</svg>
